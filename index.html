@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D3E">
+<title>Mathematics with Mr Ahmed Attiya — Grade 6</title>
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --card:#FFFFFF;
+    --ink:#0F1E1D;
+    --muted:#5F6F6D;
+    --line:rgba(15,61,62,.10);
+    --teal:#0F3D3E;
+    --teal-2:#155B58;
+    --teal-3:#0A2B2C;
+    --gold:#C6A15B;
+    --gold-2:#E4CE9B;
+    --gold-soft:#F6EEDC;
+    --ok:#1D7A5C;
+    --ok-soft:#E8F4EE;
+    --bad:#B23A2E;
+    --bad-soft:#FBEDEA;
+    --shadow:0 10px 30px rgba(15,61,62,.08);
+    --shadow-sm:0 4px 14px rgba(15,61,62,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:15.5px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .app{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh;padding-bottom:40px}
+
+  /* ---------- brand header ---------- */
+  .brand{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(198,161,91,.22) 0%, rgba(198,161,91,0) 55%),
+      linear-gradient(160deg,#0A2B2C 0%,#0F3D3E 55%,#14524F 100%);
+    color:#fff;
+    padding:22px 20px 18px;
+    border-bottom:2px solid var(--gold);
+    overflow:hidden;
+  }
+  .brand::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:14px 14px;opacity:.5;pointer-events:none;
+  }
+  .brand-row{display:flex;align-items:center;gap:12px;direction:ltr;position:relative;z-index:1}
+  .mark{
+    flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+    border:1px solid rgba(198,161,91,.65);
+    background:linear-gradient(160deg,rgba(198,161,91,.20),rgba(198,161,91,.04));
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:23px;color:var(--gold-2);line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .brand-text{min-width:0}
+  .brand-name{
+    font-size:14.5px;font-weight:700;letter-spacing:.2px;line-height:1.35;
+    color:#FBF7EE;
+  }
+  .brand-sub{
+    margin-top:3px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--gold-2);font-weight:600;direction:ltr;text-align:left;
+  }
+  .brand-strip{
+    position:relative;z-index:1;
+    margin-top:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    font-size:11.5px;color:rgba(255,255,255,.78);font-weight:500;
+  }
+  .brand-strip .sep{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.9}
+  .brand-strip .live{
+    margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(29,122,92,.28);border:1px solid rgba(120,220,180,.35);
+    color:#CFF3E4;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;
+  }
+  .brand-strip .live i{width:5px;height:5px;border-radius:50%;background:#5FE0AE;display:block}
+
+  /* ---------- layout ---------- */
+  main{padding:16px 14px 0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.6px;
+    color:var(--teal-2);background:#EDF4F2;border:1px solid #DCEAE6;
+    padding:4px 11px;border-radius:999px;margin-bottom:12px;
+  }
+  h1{
+    font-size:21px;line-height:1.4;margin:0 0 6px;font-weight:800;letter-spacing:-.3px;
+    direction:ltr;text-align:right;text-wrap:balance;
+  }
+  .ar-title{margin:0 0 14px;color:var(--muted);font-size:14px;font-weight:500}
+  h2{
+    display:flex;align-items:center;gap:10px;
+    font-size:17.5px;margin:0 0 14px;font-weight:800;letter-spacing:-.1px;
+  }
+  h2::before{
+    content:"";width:4px;height:20px;border-radius:3px;flex:0 0 auto;
+    background:linear-gradient(180deg,var(--gold),#A8823C);
+  }
+  h3{font-size:14.5px;margin:0 0 8px;font-weight:700}
+  p{margin:0 0 12px}
+  .meta-row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:11.5px;font-weight:600;color:#4A5B59;
+    background:#F4F7F6;border:1px solid var(--line);
+    padding:5px 11px;border-radius:10px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .lead{color:#3C4A48;font-size:14.8px}
+  .muted{color:var(--muted);font-size:13px}
+  .lines{
+    direction:ltr;text-align:left;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:13.6px;font-weight:600;color:#2F4442;
+    background:#F2F7F6;border:1px solid #E1EDEA;border-radius:12px;
+    padding:10px 13px;margin:2px 0 12px;line-height:1.85;letter-spacing:.2px;
+  }
+  .lines div + div{border-top:1px dashed #DCE8E5;margin-top:4px;padding-top:4px}
+  .mline{
+    direction:ltr;text-align:left;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:12.9px;font-weight:700;color:var(--teal);letter-spacing:0;
+    background:#F4F8F7;border-radius:9px;padding:7px 10px;margin:2px 0 8px;line-height:1.75;
+  }
+  .why-ar{display:block;line-height:1.85}
+
+  /* ---------- term chips ---------- */
+  .terms{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 14px}
+  .term{
+    direction:ltr;font-size:11.5px;font-weight:700;color:var(--teal);
+    background:var(--gold-soft);border:1px solid #E9D9B6;
+    padding:4px 10px;border-radius:8px;
+  }
+  .note{
+    background:linear-gradient(180deg,#FBF7EE,#F8F2E4);
+    border:1px solid #EBDFC6;border-radius:14px;padding:13px 14px;margin:0 0 14px;
+    font-size:13.5px;color:#4A3F2A;
+  }
+  .note b{color:var(--teal)}
+
+  /* ---------- math ---------- */
+  .eq{
+    direction:ltr;text-align:center;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+    font-weight:700;font-size:14.6px;color:var(--teal);
+    background:#F2F7F6;border:1px solid #E1EDEA;border-radius:12px;
+    padding:11px 8px;margin:10px 0;letter-spacing:.2px;
+  }
+  .eq small{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:0}
+  sup{font-size:.72em;vertical-align:super}
+
+  /* ---------- steps ---------- */
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{position:relative;padding-inline-start:38px;margin-bottom:16px}
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    content:attr(data-n);
+    position:absolute;inset-inline-start:0;top:1px;
+    width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(160deg,var(--gold-2),var(--gold));
+    color:#2B2213;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(198,161,91,.35);
+  }
+  .steps li::after{
+    content:"";position:absolute;inset-inline-start:12.5px;top:30px;bottom:-14px;
+    width:1px;background:linear-gradient(180deg,#E7D8B8,transparent);
+  }
+  .steps li:last-child::after{display:none}
+  .step-t{font-weight:700;font-size:14px;display:block;margin-bottom:3px}
+  .step-b{font-size:13.8px;color:#41504E;display:block}
+
+  /* ---------- practice ---------- */
+  .practice{
+    border:1px solid var(--line);border-radius:16px;padding:15px 14px;margin-bottom:11px;
+    background:linear-gradient(180deg,#FCFDFC,#F8FAF9);
+  }
+  .practice .q{font-size:14px;font-weight:700;margin-bottom:10px;display:block}
+  .practice .q .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:21px;height:21px;border-radius:7px;background:var(--teal);color:#fff;
+    font-size:11px;font-weight:800;margin-inline-end:7px;vertical-align:middle;
+  }
+  .reveal-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid #D9E5E2;color:var(--teal);
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    padding:7px 13px;border-radius:10px;cursor:pointer;transition:.18s;
+  }
+  .reveal-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .reveal-btn[aria-expanded="true"]{background:#EDF4F2;border-color:#CBE0DA}
+  .answer{
+    display:none;margin-top:11px;padding:12px 13px;border-radius:12px;
+    background:#fff;border:1px dashed #D6C7A6;font-size:13.5px;color:#3E4C4A;
+    direction:ltr;text-align:left;line-height:1.8;
+  }
+  .answer.open{display:block}
+  .answer .ar{direction:rtl;text-align:right;display:block;margin-top:6px;color:#556361;font-size:12.5px;line-height:1.85}
+  .answer .res{font-weight:800;color:var(--teal);border-top:1px dashed #E0D2B2;margin-top:7px;padding-top:7px}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .qcount{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+  .bar{height:5px;border-radius:99px;background:#EBEFEE;overflow:hidden;margin:0 0 16px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal-2));transition:width .3s}
+  .qcard{border:1px solid var(--line);border-radius:16px;padding:15px 14px;margin-bottom:11px;background:#fff}
+  .qhead{display:flex;gap:10px;margin-bottom:10px}
+  .qnum{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#EFF4F3;color:var(--teal);
+    font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .qtext{font-size:14px;font-weight:700;line-height:1.7;margin:0}
+  .qtext .mono{direction:ltr;display:inline-block;font-family:"Segoe UI",Tahoma,sans-serif;letter-spacing:.3px}
+  .opts{display:grid;gap:7px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid #E4EBE9;background:#FCFDFD;border-radius:12px;
+    padding:9px 11px;cursor:pointer;transition:.15s;font-size:13.5px;font-weight:600;color:#3B4A48;
+  }
+  .opt .tick{
+    flex:0 0 auto;width:17px;height:17px;border-radius:50%;
+    border:1.6px solid #C7D3D0;background:#fff;position:relative;transition:.15s;
+  }
+  .opt .ol{flex:1 1 auto;min-width:0;text-align:start;line-height:1.6}
+  .opt .ol[dir="ltr"]{text-align:left}
+  .opt.sel{border-color:var(--teal-2);background:#F1F7F5;box-shadow:0 0 0 1px rgba(21,91,88,.12) inset}
+  .opt.sel .tick{border-color:var(--teal-2);background:var(--teal-2)}
+  .opt.sel .tick::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#fff}
+  .quiz.done .opt{cursor:default}
+  .opt.correct{border-color:#9FD3BE;background:var(--ok-soft)}
+  .opt.correct .tick{border-color:var(--ok);background:var(--ok)}
+  .opt.correct .tick::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#fff}
+  .opt.wrong{border-color:#E8B4AC;background:var(--bad-soft)}
+  .opt.wrong .tick{border-color:var(--bad);background:var(--bad)}
+  .opt.wrong .tick::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#fff}
+  .why{
+    display:none;margin-top:10px;font-size:12.8px;color:#4C5B59;
+    border-inline-start:3px solid var(--gold);padding:2px 0 2px 0;
+    padding-inline-start:10px;line-height:1.8;
+  }
+  .why.show{display:block}
+  .why b{color:var(--teal)}
+
+  .submit{
+    width:100%;border:0;border-radius:15px;padding:15px;
+    background:linear-gradient(160deg,#12494A,#0F3D3E);
+    color:#fff;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.2px;
+    cursor:pointer;box-shadow:0 10px 22px rgba(15,61,62,.24);transition:.2s;
+  }
+  .submit:active{transform:translateY(1px)}
+  .submit[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+  .submit.done{background:#EDF3F1;color:var(--teal);box-shadow:none;border:1px solid #D8E6E2}
+  .submit-hint{text-align:center;font-size:12px;color:var(--muted);margin:9px 0 0}
+
+  /* ---------- result ---------- */
+  #result{display:none}
+  #result.show{display:block}
+  .score-wrap{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .ring{flex:0 0 auto;position:relative;width:86px;height:86px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .val{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    direction:ltr;
+  }
+  .ring .val b{font-size:21px;font-weight:800;color:var(--teal);line-height:1}
+  .ring .val span{font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.5px;margin-top:2px}
+  .score-txt h3{margin:0 0 3px;font-size:16px}
+  .score-txt p{margin:0;font-size:13.2px;color:var(--muted);line-height:1.75}
+  .praise{
+    margin-top:12px;padding:13px 14px;border-radius:14px;font-size:13.5px;font-weight:600;
+    background:linear-gradient(160deg,#FBF7EE,#F5EEDD);border:1px solid #EBDFC6;color:#4A3F2A;
+  }
+  .again{
+    margin-top:12px;width:100%;background:#fff;border:1px solid #D9E5E2;color:var(--teal);
+    font-family:inherit;font-weight:700;font-size:13.5px;padding:12px;border-radius:13px;cursor:pointer;
+  }
+
+  /* ---------- locked lesson ---------- */
+  .locked{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);margin-bottom:14px}
+  .locked-inner{padding:20px 18px 150px;filter:blur(3.4px);opacity:.62;pointer-events:none;user-select:none}
+  .locked-veil{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    text-align:center;padding:22px 20px 26px;gap:4px;
+    background:linear-gradient(180deg,rgba(245,241,232,0) 0%,rgba(245,241,232,.10) 18%,rgba(245,241,232,.88) 42%,rgba(245,241,232,.985) 58%);
+  }
+  .lock-ic{
+    width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,#12494A,#0F3D3E);
+    display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+    box-shadow:0 8px 18px rgba(15,61,62,.22);
+  }
+  .locked-veil b{font-size:15px;color:var(--ink)}
+  .locked-veil p{margin:2px 0 12px;font-size:12.8px;color:var(--muted);max-width:270px;line-height:1.8}
+  .cta{
+    border:0;border-radius:13px;padding:13px 30px;cursor:pointer;
+    background:linear-gradient(160deg,var(--gold-2),var(--gold));color:#2B2213;
+    font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:.2px;
+    box-shadow:0 10px 22px rgba(198,161,91,.34);
+  }
+  .cta:active{transform:translateY(1px)}
+  .plan{display:flex;gap:8px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+  .plan span{font-size:10.8px;font-weight:700;color:#5A6A67;background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+
+  /* ---------- footer ---------- */
+  footer{text-align:center;padding:8px 22px 26px;color:#7A8886;font-size:11.5px;line-height:1.9}
+  footer .fn{font-weight:800;color:var(--teal);font-size:12.5px;direction:ltr}
+  footer .ph{direction:ltr;display:inline-block;letter-spacing:.6px;font-weight:700;color:#5A6A67}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(9,26,26,.55);backdrop-filter:blur(3px);
+    display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0;
+  }
+  .overlay.show{display:flex}
+  .sheet{
+    width:100%;max-width:460px;background:#fff;border-radius:24px 24px 0 0;
+    padding:22px 20px 26px;box-shadow:0 -20px 50px rgba(0,0,0,.28);
+    animation:up .28s cubic-bezier(.2,.8,.3,1);
+  }
+  @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet .handle{width:38px;height:4px;border-radius:99px;background:#E3E8E7;margin:0 auto 16px}
+  .sheet h3{font-size:17px;margin:0 0 4px;font-weight:800}
+  .sheet .price{
+    direction:ltr;text-align:right;font-size:13px;font-weight:800;color:var(--teal);margin:0 0 12px;
+  }
+  .sheet ul{list-style:none;padding:0;margin:0 0 14px}
+  .sheet li{font-size:13.2px;color:#43524F;padding-inline-start:22px;position:relative;margin-bottom:6px}
+  .sheet li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-weight:800}
+  .demo-note{
+    background:#FFF7E6;border:1px solid #F0DFB8;color:#6B5527;border-radius:12px;
+    padding:10px 12px;font-size:12.2px;line-height:1.8;margin:0 0 14px;
+  }
+  .sheet .close{width:100%;border:0;border-radius:13px;padding:13px;background:#0F3D3E;color:#fff;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <div class="brand-row">
+      <div class="mark">π</div>
+      <div class="brand-text">
+        <div class="brand-name">Mathematics with Mr Ahmed Attiya</div>
+        <div class="brand-sub">Grade 6 &middot; Math (Languages)</div>
+      </div>
+    </div>
+    <div class="brand-strip">
+      <span>الصف السادس الابتدائي</span><span class="sep"></span>
+      <span>الوحدة 2</span><span class="sep"></span>
+      <span>الدرس 1</span>
+      <span class="live"><i></i> نشط</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- lesson head -->
+    <section class="card">
+      <div class="kicker">الدرس 1 من 12 &middot; مفتوح للجميع</div>
+      <h1>Least Common Multiple (LCM)</h1>
+      <p class="ar-title">المضاعف المشترك الأصغر</p>
+      <div class="meta-row">
+        <span class="chip">12 دقيقة</span>
+        <span class="chip">3 تدريبات</span>
+        <span class="chip">امتحان 10 أسئلة</span>
+      </div>
+    </section>
+
+    <!-- concept -->
+    <section class="card">
+      <h2>الفكرة في سطرين</h2>
+      <p class="lead">
+        المضاعف المشترك الأصغر (<span dir="ltr" style="font-weight:700">LCM</span>) هو أصغر عدد يقبل القسمة على العددين مع بعض، من غير باقي.
+      </p>
+      <div class="terms">
+        <span class="term">Least Common Multiple</span>
+        <span class="term">Prime Factorization</span>
+        <span class="term">Multiple</span>
+      </div>
+      <div class="lines">
+        <div>Multiples of 4:&nbsp; 4, 8, 12, 16, 20, ...</div>
+        <div>Multiples of 6:&nbsp; 6, 12, 18, 24, ...</div>
+      </div>
+      <p class="muted">
+        أول عدد بيظهر في القائمتين هو <b>12</b>، وده معناه إن
+        <b dir="ltr">LCM (4, 6) = 12</b>، وأصغر مضاعف مشترك بين الاتنين.
+      </p>
+      <div class="note">
+        <b>القاعدة اللي هنستخدمها:</b> بنفكك كل عدد لعوامله الأولية (prime factorization)، وبعدين ناخد كل عامل أولي <b>بأكبر أُس</b> ظهر فيه، ونضربهم.
+      </div>
+    </section>
+
+    <!-- worked example -->
+    <section class="card">
+      <h2>مثال محلول خطوة بخطوة</h2>
+      <p style="font-size:14.5px;font-weight:700;margin-bottom:12px">
+        أوجد <span dir="ltr">LCM (12, 18)</span>
+      </p>
+
+      <ol class="steps">
+        <li data-n="1">
+          <span class="step-t">فكّك كل عدد لعوامله الأولية</span>
+          <span class="step-b">بنفكّك كل عدد لعوامله الأولية، والنتيجة في السطر اللي تحت.</span>
+          <div class="eq">12 = 2<sup>2</sup> × 3 &nbsp;&nbsp;&nbsp; 18 = 2 × 3<sup>2</sup></div>
+        </li>
+        <li data-n="2">
+          <span class="step-t">خُد كل عامل أولي بأكبر أُس</span>
+          <span class="step-b">العامل 2 أكبر أُس ليه هو 2، والعامل 3 أكبر أُس ليه هو 2.</span>
+          <div class="eq">2<sup>2</sup> &nbsp;&nbsp;·&nbsp;&nbsp; 3<sup>2</sup></div>
+        </li>
+        <li data-n="3">
+          <span class="step-t">اضربهم مع بعض</span>
+          <span class="step-b">اضرب الأُسس اللي خدناها مع بعض، والنتيجة في السطر اللي تحت.</span>
+          <div class="eq">LCM (12, 18) = 2<sup>2</sup> × 3<sup>2</sup> = 36</div>
+        </li>
+        <li data-n="4">
+          <span class="step-t">اتأكد من الحل</span>
+          <span class="step-b">اقسم الناتج على كل عدد من الاتنين: لازم يقبل القسمة عليهم من غير باقي. الحل صح.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- practice -->
+    <section class="card">
+      <h2>جرّب بنفسك</h2>
+      <p class="muted" style="margin-bottom:14px">حلّها بورقة وقلم الأول، وبعدين افتح الحل وقارن.</p>
+
+      <div class="practice">
+        <span class="q"><span class="n">1</span>أوجد <span dir="ltr">LCM (8, 12)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a1">اعرض الحل</button>
+        <div class="answer" id="a1">
+          <div>8 = 2<sup>3</sup></div>
+          <div>12 = 2<sup>2</sup> × 3</div>
+          <div class="res">LCM = 2<sup>3</sup> × 3 = 24</div>
+          <span class="ar">خدنا الـ 2 بأكبر أُس (3)، وضفنا الـ 3 مرة واحدة.</span>
+        </div>
+      </div>
+
+      <div class="practice">
+        <span class="q"><span class="n">2</span>أوجد <span dir="ltr">LCM (9, 15)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a2">اعرض الحل</button>
+        <div class="answer" id="a2">
+          <div>9 = 3<sup>2</sup></div>
+          <div>15 = 3 × 5</div>
+          <div class="res">LCM = 3<sup>2</sup> × 5 = 45</div>
+          <span class="ar">الـ 3 اتاخدت بأكبر أُس (2)، والـ 5 مرة واحدة.</span>
+        </div>
+      </div>
+
+      <div class="practice">
+        <span class="q"><span class="n">3</span>أوجد <span dir="ltr">LCM (16, 20)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a3">اعرض الحل</button>
+        <div class="answer" id="a3">
+          <div>16 = 2<sup>4</sup></div>
+          <div>20 = 2<sup>2</sup> × 5</div>
+          <div class="res">LCM = 2<sup>4</sup> × 5 = 80</div>
+          <span class="ar">أكبر أُس للـ 2 هو 4، وبنضيف الـ 5 اللي مش موجودة في 16.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- quiz -->
+    <section class="card quiz" id="quiz">
+      <h2>امتحان الدرس</h2>
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">0 / 10 تمت الإجابة</span>
+        <span class="chip">10 أسئلة</span>
+      </div>
+      <div class="bar"><i id="barfill"></i></div>
+      <div id="questions"></div>
+      <button class="submit" id="submit" disabled>صحّح الامتحان</button>
+      <p class="submit-hint" id="hint">جاوب على الـ 10 أسئلة الأول.</p>
+    </section>
+
+    <!-- result -->
+    <section class="card" id="result">
+      <div class="score-wrap">
+        <div class="ring">
+          <svg width="86" height="86" viewBox="0 0 86 86">
+            <circle cx="43" cy="43" r="34" fill="none" stroke="#E9EFED" stroke-width="7"></circle>
+            <circle id="ringbar" cx="43" cy="43" r="34" fill="none" stroke="#C6A15B" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+          </svg>
+          <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
+        </div>
+        <div class="score-txt">
+          <h3 id="restitle">النتيجة</h3>
+          <p id="restext"></p>
+        </div>
+      </div>
+      <div class="praise" id="praise"></div>
+      <button class="again" id="again">أعد المحاولة</button>
+    </section>
+
+    <!-- locked lesson -->
+    <section class="locked">
+      <div class="locked-inner" aria-hidden="true">
+        <div class="kicker">الدرس 2 من 12</div>
+        <h1>Greatest Common Factor (GCF)</h1>
+        <p class="ar-title">القاسم المشترك الأكبر</p>
+        <div class="eq">24 = 2<sup>3</sup> × 3 &nbsp;&nbsp; 36 = 2<sup>2</sup> × 3<sup>2</sup></div>
+        <p class="muted">خُد العامل المشترك بأصغر أُس … والنتيجة 12.</p>
+      </div>
+      <div class="locked-veil">
+        <div class="lock-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4CE9B" stroke-width="2" stroke-linecap="round">
+            <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
+          </svg>
+        </div>
+        <b>الدرس 2 مقفول للمشتركين</b>
+        <p>الاشتراك بيفتح الـ 12 درس، بنك الأسئلة الكامل، والامتحانات الشهرية.</p>
+        <button class="cta" id="subscribe">اشترك</button>
+        <div class="plan">
+          <span>شهري</span><span>شرح كامل</span><span>تصحيح فوري</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="fn">Mathematics with Mr Ahmed Attiya</div>
+    <div class="ph">0111 496 4994</div>
+    <div>مذكرة ودرس رقمي — الصف السادس الابتدائي</div>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="handle"></div>
+    <h3>اشترك في منصة الصف السادس</h3>
+    <p class="price">150 EGP / month per student</p>
+    <ul>
+      <li>12 درس كامل بالشرح والأمثلة المحلولة</li>
+      <li>بنك أسئلة وامتحانات بيتصحح فورًا</li>
+      <li>متابعة تقدم الطالب ورسائل لأولياء الأمور</li>
+    </ul>
+    <p class="demo-note">ده نموذج تجريبي للعرض بس — مفيش دفع حقيقي هنا ومفيش أي بيانات بتتسجل.</p>
+    <button class="close" id="closeSheet">تمام</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUIZ = [
+    { q: "أوجد LCM (6, 8)", opts: ["24","48","12","16"], correct: 0,
+      m: "6 = 2 × 3 &nbsp;·&nbsp; 8 = 2<sup>3</sup><br>→ 2<sup>3</sup> × 3 = 24",
+      a: "أكبر أُس للـ 2 هو 3، والـ 3 بتتاخد مرة واحدة." },
+    { q: "أوجد LCM (5, 7)", opts: ["12","35","70","1"], correct: 1,
+      m: "5 × 7 = 35",
+      a: "العددين أوليين ومفيش بينهم عامل مشترك، فبنضربهم في بعض." },
+    { q: "أوجد LCM (4, 10)", opts: ["20","40","2","14"], correct: 0,
+      m: "4 = 2<sup>2</sup> &nbsp;·&nbsp; 10 = 2 × 5<br>→ 2<sup>2</sup> × 5 = 20",
+      a: "خد بالك: 2 هو القاسم المشترك بينهم، مش المضاعف المشترك." },
+    { q: "أوجد LCM (12, 15)", opts: ["180","3","60","30"], correct: 2,
+      m: "12 = 2<sup>2</sup> × 3 &nbsp;·&nbsp; 15 = 3 × 5<br>→ 2<sup>2</sup> × 3 × 5 = 60",
+      a: "و30 مش من مضاعفات 12 أصلًا، فمش ينفع يكون هو الإجابة." },
+    { q: "أوجد LCM (9, 12)", opts: ["36","108","3","72"], correct: 0,
+      m: "9 = 3<sup>2</sup> &nbsp;·&nbsp; 12 = 2<sup>2</sup> × 3<br>→ 2<sup>2</sup> × 3<sup>2</sup> = 36",
+      a: "بناخد كل عامل أولي بأكبر أُس ظهر فيه، وبعدين بنضربهم في بعض." },
+    { q: "أي تحليل ده هو التحليل الصحيح للعدد 24؟", opts: ["2³ × 3","2² × 6","2 × 3³","4 × 6"], correct: 0,
+      m: "24 = 2 × 2 × 2 × 3 = 2<sup>3</sup> × 3",
+      a: "باقي الاختيارات فيها أعداد مش أولية زي 4 و 6." },
+    { q: "جرس بيرن كل 6 دقايق وجرس تاني كل 8 دقايق. رنّوا مع بعض الساعة 7:00. إمتى هيرنّوا مع بعض تاني؟",
+      opts: ["7:14","7:24","7:48","7:12"], correct: 1,
+      m: "LCM (6, 8) = 24<br>7:00 + 24 min = 7:24",
+      a: "المضاعف المشترك بيحدد إمتى الحدثين بيتزامنوا تاني، فهو اللي بنستخدمه هنا." },
+    { q: "أوجد LCM (18, 24)", opts: ["72","432","6","144"], correct: 0,
+      m: "18 = 2 × 3<sup>2</sup> &nbsp;·&nbsp; 24 = 2<sup>3</sup> × 3<br>→ 2<sup>3</sup> × 3<sup>2</sup> = 72",
+      a: "أكبر أُس للـ 2 هو 3، وأكبر أُس للـ 3 هو 2." },
+    { q: "أوجد LCM (7, 14)", opts: ["98","7","14","28"], correct: 2,
+      m: "14 = 2 × 7<br>LCM (7, 14) = 14",
+      a: "14 من مضاعفات 7، فأصغر عدد يقبل القسمة على الاتنين هو 14 نفسه." },
+    { q: "لو العدد a من مضاعفات العدد b، يبقى LCM (a, b) يساوي إيه؟",
+      opts: ["العدد الأكبر a","العدد الأصغر b","حاصل ضربهما a × b","1"], correct: 0,
+      m: "a = b × k<br>→ LCM (a, b) = a",
+      a: "لو a من مضاعفات b، فـ a بيقبل القسمة على b، يبقى هو أصغر مضاعف مشترك بينهم." }
+  ];
+
+  var answers = new Array(QUIZ.length).fill(-1);
+  var graded = false;
+
+  var qWrap = document.getElementById("questions");
+  var barfill = document.getElementById("barfill");
+  var qcount = document.getElementById("qcount");
+  var submitBtn = document.getElementById("submit");
+  var hint = document.getElementById("hint");
+  var quizEl = document.getElementById("quiz");
+
+  QUIZ.forEach(function(item, qi){
+    var card = document.createElement("div");
+    card.className = "qcard";
+    card.setAttribute("data-q", qi);
+
+    var head = document.createElement("div");
+    head.className = "qhead";
+    head.innerHTML = '<span class="qnum">' + (qi + 1) + '</span><p class="qtext">' + item.q + '</p>';
+    card.appendChild(head);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    var shortOpts = item.opts.every(function(o){ return o.length <= 9; });
+    if (shortOpts) opts.className = "opts two";
+    item.opts.forEach(function(o, oi){
+      var el = document.createElement("div");
+      el.className = "opt";
+      el.setAttribute("role", "radio");
+      el.setAttribute("data-o", oi);
+      var arabicOpt = /[\u0600-\u06FF]/.test(o);
+      el.innerHTML = '<span class="tick"></span><span class="ol" dir="' + (arabicOpt ? "rtl" : "ltr") + '">' + o + '</span>';
+      el.addEventListener("click", function(){
+        if (graded) return;
+        answers[qi] = oi;
+        Array.prototype.forEach.call(opts.children, function(c){ c.classList.remove("sel"); });
+        el.classList.add("sel");
+        refreshProgress();
+      });
+      opts.appendChild(el);
+    });
+    card.appendChild(opts);
+
+    var why = document.createElement("div");
+    why.className = "why";
+    why.innerHTML = '<div class="mline">' + item.m + '</div><span class="why-ar"><b>ليه؟</b> ' + item.a + '</span>';
+    card.appendChild(why);
+
+    qWrap.appendChild(card);
+  });
+
+  function refreshProgress(){
+    var n = answers.filter(function(a){ return a > -1; }).length;
+    qcount.textContent = n + " / 10 تمت الإجابة";
+    barfill.style.width = (n / QUIZ.length * 100) + "%";
+    submitBtn.disabled = n < QUIZ.length;
+    hint.textContent = n < QUIZ.length
+      ? ("فاضل " + (QUIZ.length - n) + " سؤال وجاوب على الكل.")
+      : "جاهز؟ اضغط صحّح.";
+  }
+  refreshProgress();
+
+  // practice reveal
+  Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.getElementById(btn.getAttribute("data-target"));
+      var open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "اقفل الحل" : "اعرض الحل";
+    });
+  });
+
+  // grading
+  submitBtn.addEventListener("click", function(){
+    if (graded) return;
+    graded = true;
+    quizEl.classList.add("done");
+
+    var score = 0;
+    QUIZ.forEach(function(item, qi){
+      var card = qWrap.querySelector('[data-q="' + qi + '"]');
+      var opts = card.querySelectorAll(".opt");
+      Array.prototype.forEach.call(opts, function(o){ o.classList.remove("sel"); });
+      var chosen = answers[qi];
+      var correctEl = opts[item.correct];
+      correctEl.classList.add("correct");
+      if (chosen === item.correct) {
+        score++;
+      } else if (chosen > -1) {
+        opts[chosen].classList.add("wrong");
+      }
+      card.querySelector(".why").classList.add("show");
+    });
+
+    showResult(score);
+  });
+
+  function showResult(score){
+    var pct = score / QUIZ.length;
+    var result = document.getElementById("result");
+    document.getElementById("scoreval").textContent = score + "/10";
+
+    var ring = document.getElementById("ringbar");
+    ring.style.transition = "stroke-dashoffset .9s cubic-bezier(.2,.8,.3,1)";
+    ring.style.stroke = pct >= 0.8 ? "#1D7A5C" : (pct >= 0.5 ? "#C6A15B" : "#B23A2E");
+    setTimeout(function(){ ring.style.strokeDashoffset = String(213.6 * (1 - pct)); }, 60);
+
+    var title, text, praise;
+    if (score === 10) {
+      title = "كامل العدد!";
+      text = "10 من 10. ده مستوى امتحان آخر السنة، مش درس أول.";
+      praise = "شغلك مظبوط في كل سؤال. الدرس اللي بعده هيكمل على نفس الأساس.";
+    } else if (score >= 8) {
+      title = "شغل قوي";
+      text = score + " من 10. فاضل تفصيلة صغيرة وراجعها تحت.";
+      praise = "غلطة أو اتنين بس. راجع السؤال اللي جابه غلط، والباقي متكامل.";
+    } else if (score >= 5) {
+      title = "الأساس موجود";
+      text = score + " من 10. الفكرة وصلتلك، محتاج تدريب أكتر.";
+      praise = "راجع قاعدة «خُد كل عامل أولي بأكبر أُس» وارجع حل الـ 3 تدريبات تاني، وبعدها أعد الامتحان.";
+    } else {
+      title = "لسه في الأول";
+      text = score + " من 10. متزعلش، ده أول تدريب على الدرس.";
+      praise = "اقرا المثال المحلول تاني بهدوء، وبعدها افتح حلول التدريبات التلاتة، وبعدها أعد الامتحان.";
+    }
+    document.getElementById("restitle").textContent = title;
+    document.getElementById("restext").textContent = text;
+    document.getElementById("praise").textContent = praise;
+
+    result.classList.add("show");
+    submitBtn.disabled = true;
+    submitBtn.classList.add("done");
+    submitBtn.textContent = "تم التصحيح";
+    hint.textContent = "شوف الإجابات الصح تحت كل سؤال.";
+
+    setTimeout(function(){
+      result.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }
+
+  // retry
+  document.getElementById("again").addEventListener("click", function(){
+    graded = false;
+    answers = new Array(QUIZ.length).fill(-1);
+    quizEl.classList.remove("done");
+    Array.prototype.forEach.call(qWrap.querySelectorAll(".opt"), function(o){
+      o.classList.remove("sel","correct","wrong");
+    });
+    Array.prototype.forEach.call(qWrap.querySelectorAll(".why"), function(w){ w.classList.remove("show"); });
+    document.getElementById("result").classList.remove("show");
+    document.getElementById("ringbar").style.strokeDashoffset = "213.6";
+    submitBtn.textContent = "صحّح الامتحان";
+    submitBtn.classList.remove("done");
+    refreshProgress();
+    quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // subscribe sheet
+  var overlay = document.getElementById("overlay");
+  document.getElementById("subscribe").addEventListener("click", function(){ overlay.classList.add("show"); });
+  document.getElementById("closeSheet").addEventListener("click", function(){ overlay.classList.remove("show"); });
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) overlay.classList.remove("show"); });
+})();
+</script>
+</body>
+</html>
