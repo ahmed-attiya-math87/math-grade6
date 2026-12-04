@@ -79,8 +79,9 @@
     font-size:11.5px;color:rgba(255,255,255,.78);font-weight:500;
   }
   .brand-strip .sep{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.9}
+  .brand-strip .strip-end{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px}
   .brand-strip .live{
-    margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;
+    display:inline-flex;align-items:center;gap:6px;
     background:rgba(29,122,92,.28);border:1px solid rgba(120,220,180,.35);
     color:#CFF3E4;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;
   }
@@ -341,6 +342,50 @@
     padding:10px 12px;font-size:12.2px;line-height:1.8;margin:0 0 14px;
   }
   .sheet .close{width:100%;border:0;border-radius:13px;padding:13px;background:#0F3D3E;color:#fff;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+
+  /* ---------- sound, streak, celebration ---------- */
+  .mute{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:.15s;
+  }
+  .mute:active{transform:scale(.94)}
+  .mute svg{display:block}
+  .mute .slash{display:none}
+  .mute.off{background:rgba(178,58,46,.3);border-color:rgba(240,154,142,.55)}
+  .mute.off .slash{display:block}
+  .mute.off .wave{opacity:.25}
+  .streak{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+    color:#8A6A2F;background:#FBF3E2;border:1px solid #EFE0BF;
+    padding:4px 10px;border-radius:999px;transition:.2s;
+  }
+  .streak b{font-size:12.5px;color:#7A5A1F}
+  .streak.hot{background:#FFF1D6;border-color:#E7C57B;color:#8A5A0F}
+  .streak.pop{animation:pop .34s ease}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .qcard.locked .opt{cursor:default}
+  .qcard.shake{animation:shake .46s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .qcard.good{animation:glow .55s ease}
+  @keyframes glow{0%{box-shadow:0 0 0 0 rgba(29,122,92,.4)}100%{box-shadow:0 0 0 15px rgba(29,122,92,0)}}
+  .opt{transition:transform .12s,border-color .15s,background .15s}
+  .opt:active{transform:scale(.985)}
+  .stars{display:flex;justify-content:center;gap:12px;margin:16px 0 2px;direction:ltr}
+  .star{font-size:31px;line-height:1;color:#E7E2D6;transform:scale(.9);transition:color .25s}
+  .star.on{color:#E0B34C;text-shadow:0 4px 12px rgba(224,179,76,.45)}
+  .star.pop{animation:starpop .5s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes starpop{0%{transform:scale(.35) rotate(-20deg)}60%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+  .best{text-align:center;font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 0}
+  .confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:80}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;
+    background:rgba(15,61,62,.96);color:#FBF7EE;font-size:12.5px;font-weight:700;
+    padding:8px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);
+    opacity:0;pointer-events:none;transition:.35s;max-width:74vw;text-align:center;line-height:1.6;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast svg{vertical-align:-2px;margin-inline-end:5px}
 </style>
 </head>
 <body>
@@ -358,7 +403,17 @@
       <span>الصف السادس الابتدائي</span><span class="sep"></span>
       <span>الوحدة 2</span><span class="sep"></span>
       <span>الدرس 1</span>
+      <span class="strip-end">
       <span class="live"><i></i> نشط</span>
+      <button class="mute" id="muteBtn" aria-pressed="false" aria-label="كتم الصوت">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E4CE9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path class="wave" d="M15.6 8.6a5 5 0 0 1 0 6.8"></path>
+          <path class="wave" d="M18.6 6a9 9 0 0 1 0 12"></path>
+          <line class="slash" x1="4" y1="4" x2="20" y2="20" stroke="#F09A8E"></line>
+        </svg>
+      </button>
+      </span>
     </div>
   </header>
 
@@ -474,12 +529,11 @@
       <h2>امتحان الدرس</h2>
       <div class="quiz-top">
         <span class="qcount" id="qcount">0 / 10 تمت الإجابة</span>
-        <span class="chip">10 أسئلة</span>
+        <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
       <div id="questions"></div>
-      <button class="submit" id="submit" disabled>صحّح الامتحان</button>
-      <p class="submit-hint" id="hint">جاوب على الـ 10 أسئلة الأول.</p>
+      <p class="submit-hint" id="hint">دوس على الإجابة اللي تختارها، وهتعرف صح ولا غلط على طول.</p>
     </section>
 
     <!-- result -->
@@ -498,6 +552,8 @@
           <p id="restext"></p>
         </div>
       </div>
+      <div class="stars" id="stars" aria-hidden="true"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="best" id="best"></p>
       <div class="praise" id="praise"></div>
       <button class="again" id="again">أعد المحاولة</button>
     </section>
@@ -551,11 +607,98 @@
   </div>
 </div>
 
+<div class="toast" id="soundToast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E4CE9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="M15.6 8.6a5 5 0 0 1 0 6.8"></path><path d="M18.6 6a9 9 0 0 1 0 12"></path></svg> الصوت شغال — تقدر تكتمه من فوق</div>
+
 <script>
 (function(){
   "use strict";
 
-  var QUIZ = [
+  /* ================= sound engine: Web Audio only, no files, no network ================= */
+  var SFX = (function(){
+    var ctx = null, master = null, muted = false, log = [], toastShown = false;
+    try { muted = localStorage.getItem("attiya_muted") === "1"; } catch(e){}
+
+    function ensure(){
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch(e){ return null; }
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.6;
+      master.connect(ctx.destination);
+      return ctx;
+    }
+    function unlock(){
+      var c = ensure();
+      if (c && c.state === "suspended") { try { c.resume(); } catch(e){} }
+    }
+    function tone(freq, delay, dur, type, vol, slideTo){
+      var c = ensure();
+      if (!c || !master) return;
+      var t0 = c.currentTime + (delay || 0);
+      var osc = c.createOscillator(), g = c.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) { try { osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); } catch(e){} }
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(vol || 0.3, 0.001), t0 + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); osc.stop(t0 + dur + 0.03);
+    }
+    function play(name){
+      log.push(name); if (log.length > 12) log.shift();
+      if (muted) return;
+      if (!ensure()) return;
+      if (name === "correct") { tone(784, 0, 0.13, "triangle", 0.34); tone(1174.7, 0.085, 0.2, "triangle", 0.3); }
+      else if (name === "streak") { tone(880, 0, 0.1, "triangle", 0.28); tone(1108.7, 0.08, 0.1, "triangle", 0.28); tone(1318.5, 0.16, 0.24, "triangle", 0.32); }
+      else if (name === "wrong") { tone(196, 0, 0.24, "sawtooth", 0.2, 108); tone(146.8, 0.05, 0.2, "square", 0.09, 98); }
+      else if (name === "tap") { tone(1046.5, 0, 0.05, "sine", 0.14); }
+      else if (name === "win") { [523.3, 659.3, 784, 1046.5].forEach(function(f, i){ tone(f, i * 0.11, 0.34, "triangle", 0.3); }); }
+      showToastOnce();
+    }
+    function showToastOnce(){
+      if (toastShown) return;
+      toastShown = true;
+      var t = document.getElementById("soundToast");
+      if (!t) return;
+      t.classList.add("show");
+      setTimeout(function(){ t.classList.remove("show"); }, 3600);
+    }
+    function vibrate(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+    return {
+      unlock: unlock, play: play, vibrate: vibrate,
+      setMuted: function(m){
+        muted = !!m;
+        try { localStorage.setItem("attiya_muted", muted ? "1" : "0"); } catch(e){}
+        if (master) master.gain.value = muted ? 0 : 0.6;
+      },
+      isMuted: function(){ return muted; },
+      debug: function(){ return { state: ctx ? ctx.state : "none", muted: muted, log: log.slice() }; }
+    };
+  })();
+  window.__sfx = SFX;
+
+  document.addEventListener("pointerdown", function once(){ SFX.unlock(); document.removeEventListener("pointerdown", once); }, { passive: true });
+
+  /* ================= mute button ================= */
+  var muteBtn = document.getElementById("muteBtn");
+  function paintMute(){
+    var m = SFX.isMuted();
+    muteBtn.setAttribute("aria-pressed", m ? "true" : "false");
+    muteBtn.classList.toggle("off", m);
+    muteBtn.setAttribute("aria-label", m ? "تشغيل الصوت" : "كتم الصوت");
+  }
+  paintMute();
+  muteBtn.addEventListener("click", function(){
+    SFX.unlock();
+    SFX.setMuted(!SFX.isMuted());
+    paintMute();
+    if (!SFX.isMuted()) SFX.play("tap");
+  });
+
+  /* ================= quiz data ================= */
+    var QUIZ = [
     { q: "أوجد LCM (6, 8)", opts: ["24","48","12","16"], correct: 0,
       m: "6 = 2 × 3 &nbsp;·&nbsp; 8 = 2<sup>3</sup><br>→ 2<sup>3</sup> × 3 = 24",
       a: "أكبر أُس للـ 2 هو 3، والـ 3 بتتاخد مرة واحدة." },
@@ -590,16 +733,21 @@
       a: "لو a من مضاعفات b، فـ a بيقبل القسمة على b، يبقى هو أصغر مضاعف مشترك بينهم." }
   ];
 
-  var answers = new Array(QUIZ.length).fill(-1);
-  var graded = false;
+  /* ================= state ================= */
+  var answers = new Array(QUIZ.length).fill(false);
+  var cards = [], optSets = [];
+  var streak = 0, bestStreak = 0, doneCount = 0, finished = false;
 
   var qWrap = document.getElementById("questions");
   var barfill = document.getElementById("barfill");
   var qcount = document.getElementById("qcount");
-  var submitBtn = document.getElementById("submit");
   var hint = document.getElementById("hint");
   var quizEl = document.getElementById("quiz");
+  var streakEl = document.getElementById("streak");
+  var streakNum = document.getElementById("streakNum");
+  var resultEl = document.getElementById("result");
 
+  /* ================= build cards ================= */
   QUIZ.forEach(function(item, qi){
     var card = document.createElement("div");
     card.className = "qcard";
@@ -611,9 +759,8 @@
     card.appendChild(head);
 
     var opts = document.createElement("div");
-    opts.className = "opts";
     var shortOpts = item.opts.every(function(o){ return o.length <= 9; });
-    if (shortOpts) opts.className = "opts two";
+    opts.className = shortOpts ? "opts two" : "opts";
     item.opts.forEach(function(o, oi){
       var el = document.createElement("div");
       el.className = "opt";
@@ -621,13 +768,7 @@
       el.setAttribute("data-o", oi);
       var arabicOpt = /[\u0600-\u06FF]/.test(o);
       el.innerHTML = '<span class="tick"></span><span class="ol" dir="' + (arabicOpt ? "rtl" : "ltr") + '">' + o + '</span>';
-      el.addEventListener("click", function(){
-        if (graded) return;
-        answers[qi] = oi;
-        Array.prototype.forEach.call(opts.children, function(c){ c.classList.remove("sel"); });
-        el.classList.add("sel");
-        refreshProgress();
-      });
+      el.addEventListener("click", function(){ pick(qi, oi); });
       opts.appendChild(el);
     });
     card.appendChild(opts);
@@ -638,58 +779,77 @@
     card.appendChild(why);
 
     qWrap.appendChild(card);
+    cards.push(card);
+    optSets.push(opts);
   });
 
-  function refreshProgress(){
-    var n = answers.filter(function(a){ return a > -1; }).length;
-    qcount.textContent = n + " / 10 تمت الإجابة";
-    barfill.style.width = (n / QUIZ.length * 100) + "%";
-    submitBtn.disabled = n < QUIZ.length;
-    hint.textContent = n < QUIZ.length
-      ? ("فاضل " + (QUIZ.length - n) + " سؤال وجاوب على الكل.")
-      : "جاهز؟ اضغط صحّح.";
+  function paintProgress(){
+    qcount.textContent = doneCount + " / " + QUIZ.length + " تمت الإجابة";
+    barfill.style.width = (doneCount / QUIZ.length * 100) + "%";
+    if (finished) return;
+    hint.textContent = doneCount === 0
+      ? "دوس على الإجابة اللي تختارها، وهتعرف صح ولا غلط على طول."
+      : (doneCount < QUIZ.length
+        ? ("فاضل " + (QUIZ.length - doneCount) + " سؤال.")
+        : "خلصت! بنحسب نتيجتك…");
   }
-  refreshProgress();
 
-  // practice reveal
-  Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function(btn){
-    btn.addEventListener("click", function(){
-      var box = document.getElementById(btn.getAttribute("data-target"));
-      var open = box.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "اقفل الحل" : "اعرض الحل";
-    });
-  });
+  function paintStreak(){
+    streakNum.textContent = streak;
+    streakEl.classList.toggle("hot", streak > 0);
+    streakEl.classList.remove("pop");
+    void streakEl.offsetWidth;
+    streakEl.classList.add("pop");
+  }
 
-  // grading
-  submitBtn.addEventListener("click", function(){
-    if (graded) return;
-    graded = true;
-    quizEl.classList.add("done");
+  /* ================= answer ================= */
+  function pick(qi, oi){
+    if (finished) return;
+    var card = cards[qi];
+    if (card.classList.contains("locked")) return;
 
-    var score = 0;
-    QUIZ.forEach(function(item, qi){
-      var card = qWrap.querySelector('[data-q="' + qi + '"]');
-      var opts = card.querySelectorAll(".opt");
-      Array.prototype.forEach.call(opts, function(o){ o.classList.remove("sel"); });
-      var chosen = answers[qi];
-      var correctEl = opts[item.correct];
-      correctEl.classList.add("correct");
-      if (chosen === item.correct) {
-        score++;
-      } else if (chosen > -1) {
-        opts[chosen].classList.add("wrong");
-      }
-      card.querySelector(".why").classList.add("show");
-    });
+    SFX.unlock();
+    card.classList.add("locked");
+    var item = QUIZ[qi];
+    var opts = optSets[qi].children;
+    var ok = (oi === item.correct);
 
+    opts[oi].classList.add(ok ? "correct" : "wrong");
+    if (!ok) opts[item.correct].classList.add("correct");
+    card.querySelector(".why").classList.add("show");
+
+    if (ok){
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      SFX.play(streak % 3 === 0 ? "streak" : "correct");
+      SFX.vibrate(15);
+      card.classList.add("good");
+    } else {
+      streak = 0;
+      SFX.play("wrong");
+      SFX.vibrate([35, 45, 35]);
+      card.classList.add("shake");
+      setTimeout(function(){ card.classList.remove("shake"); }, 500);
+    }
+
+    answers[qi] = ok;
+    doneCount++;
+    paintStreak();
+    paintProgress();
+
+    if (doneCount === QUIZ.length) setTimeout(finish, 700);
+  }
+
+  /* ================= result ================= */
+  function finish(){
+    finished = true;
+    var score = answers.filter(Boolean).length;
     showResult(score);
-  });
+  }
 
   function showResult(score){
     var pct = score / QUIZ.length;
-    var result = document.getElementById("result");
-    document.getElementById("scoreval").textContent = score + "/10";
+    document.getElementById("scoreval").textContent = score + "/" + QUIZ.length;
 
     var ring = document.getElementById("ringbar");
     ring.style.transition = "stroke-dashoffset .9s cubic-bezier(.2,.8,.3,1)";
@@ -717,41 +877,118 @@
     document.getElementById("restitle").textContent = title;
     document.getElementById("restext").textContent = text;
     document.getElementById("praise").textContent = praise;
+    document.getElementById("best").textContent = "أطول سلسلة صح متتالية: " + bestStreak + " من " + QUIZ.length;
 
-    result.classList.add("show");
-    submitBtn.disabled = true;
-    submitBtn.classList.add("done");
-    submitBtn.textContent = "تم التصحيح";
+    var stars = score === 10 ? 3 : (score >= 8 ? 2 : (score >= 5 ? 1 : 0));
+    var starEls = document.querySelectorAll("#stars .star");
+    Array.prototype.forEach.call(starEls, function(s, i){
+      s.classList.remove("on", "pop");
+      if (i < stars) {
+        setTimeout(function(){ s.classList.add("on"); s.classList.add("pop"); }, 240 + i * 170);
+      }
+    });
+
+    resultEl.classList.add("show");
     hint.textContent = "شوف الإجابات الصح تحت كل سؤال.";
 
+    if (score >= 5) {
+      setTimeout(function(){ SFX.play("win"); confetti(stars); }, 380);
+    }
+
     setTimeout(function(){
-      result.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 420);
   }
 
-  // retry
+  /* ================= confetti (canvas, no library) ================= */
+  function confetti(stars){
+    var c = document.createElement("canvas");
+    c.className = "confetti-canvas";
+    document.body.appendChild(c);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    c.width = Math.floor(W * dpr); c.height = Math.floor(H * dpr);
+    c.style.width = W + "px"; c.style.height = H + "px";
+    var g = c.getContext("2d");
+    var colors = ["#C6A15B", "#1D7A5C", "#E4CE9B", "#0F3D3E", "#E86A5B", "#F2C14E"];
+    var count = 46 + (stars || 1) * 16;
+    var parts = [];
+    for (var i = 0; i < count; i++){
+      parts.push({
+        x: Math.random() * c.width,
+        y: -20 * dpr - Math.random() * c.height * 0.25,
+        vx: (Math.random() - 0.5) * 2.6 * dpr,
+        vy: (2.2 + Math.random() * 3.2) * dpr,
+        s: (3 + Math.random() * 4) * dpr,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.32,
+        col: colors[i % colors.length],
+        shape: i % 3
+      });
+    }
+    var start = performance.now();
+    function frame(t){
+      var el = t - start;
+      g.clearRect(0, 0, c.width, c.height);
+      for (var i = 0; i < parts.length; i++){
+        var p = parts[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.055 * dpr; p.rot += p.vr;
+        g.save();
+        g.translate(p.x, p.y); g.rotate(p.rot);
+        g.fillStyle = p.col;
+        g.globalAlpha = Math.max(0, 1 - el / 2100);
+        if (p.shape === 0) g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+        else if (p.shape === 1) { g.beginPath(); g.arc(0, 0, p.s / 2, 0, 6.283); g.fill(); }
+        else { g.beginPath(); g.moveTo(0, -p.s / 2); g.lineTo(p.s / 2, p.s / 2); g.lineTo(-p.s / 2, p.s / 2); g.closePath(); g.fill(); }
+        g.restore();
+      }
+      if (el < 2200) requestAnimationFrame(frame);
+      else if (c.parentNode) c.parentNode.removeChild(c);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= retry ================= */
   document.getElementById("again").addEventListener("click", function(){
-    graded = false;
-    answers = new Array(QUIZ.length).fill(-1);
-    quizEl.classList.remove("done");
-    Array.prototype.forEach.call(qWrap.querySelectorAll(".opt"), function(o){
-      o.classList.remove("sel","correct","wrong");
+    finished = false;
+    answers = new Array(QUIZ.length).fill(false);
+    doneCount = 0; streak = 0; bestStreak = 0;
+    cards.forEach(function(card){
+      card.classList.remove("locked", "good", "shake");
+      Array.prototype.forEach.call(card.querySelectorAll(".opt"), function(o){ o.classList.remove("sel", "correct", "wrong"); });
+      card.querySelector(".why").classList.remove("show");
     });
-    Array.prototype.forEach.call(qWrap.querySelectorAll(".why"), function(w){ w.classList.remove("show"); });
-    document.getElementById("result").classList.remove("show");
+    resultEl.classList.remove("show");
     document.getElementById("ringbar").style.strokeDashoffset = "213.6";
-    submitBtn.textContent = "صحّح الامتحان";
-    submitBtn.classList.remove("done");
-    refreshProgress();
+    Array.prototype.forEach.call(document.querySelectorAll("#stars .star"), function(s){ s.classList.remove("on", "pop"); });
+    document.getElementById("best").textContent = "";
+    paintStreak();
+    paintProgress();
     quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // subscribe sheet
+  /* ================= practice reveal ================= */
+  Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.getElementById(btn.getAttribute("data-target"));
+      var open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "اقفل الحل" : "اعرض الحل";
+      SFX.unlock();
+      SFX.play("tap");
+    });
+  });
+
+  /* ================= subscribe sheet ================= */
   var overlay = document.getElementById("overlay");
   document.getElementById("subscribe").addEventListener("click", function(){ overlay.classList.add("show"); });
   document.getElementById("closeSheet").addEventListener("click", function(){ overlay.classList.remove("show"); });
   overlay.addEventListener("click", function(e){ if (e.target === overlay) overlay.classList.remove("show"); });
+
+  paintProgress();
+  paintStreak();
 })();
+
 </script>
 </body>
 </html>
