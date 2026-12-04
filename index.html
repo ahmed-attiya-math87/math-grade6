@@ -378,6 +378,22 @@
   @keyframes starpop{0%{transform:scale(.35) rotate(-20deg)}60%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
   .best{text-align:center;font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 0}
   .confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:80}
+  .diag{
+    position:fixed;left:50%;bottom:14px;transform:translate(-50%,26px);z-index:95;
+    width:calc(100% - 28px);max-width:430px;background:#7A2A22;color:#FFF4F1;
+    border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:11px 13px;
+    box-shadow:0 14px 34px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:.3s;
+    font-size:12.4px;line-height:1.75;display:flex;gap:9px;align-items:center;direction:rtl;
+  }
+  .diag.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .diag p{margin:0;flex:1 1 auto}
+  .diag b{color:#FFD9CF}
+  .diag button{
+    flex:0 0 auto;background:#FFF4F1;color:#7A2A22;border:0;border-radius:10px;
+    padding:7px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  }
+  .diag button:active{transform:scale(.96)}
+  .diag .x{background:transparent;color:#FFD9CF;font-size:17px;padding:0 4px;line-height:1}
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;
     background:rgba(15,61,62,.96);color:#FBF7EE;font-size:12.5px;font-weight:700;
@@ -607,79 +623,240 @@
   </div>
 </div>
 
-<div class="toast" id="soundToast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E4CE9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="M15.6 8.6a5 5 0 0 1 0 6.8"></path><path d="M18.6 6a9 9 0 0 1 0 12"></path></svg> الصوت شغال — تقدر تكتمه من فوق</div>
+<div class="toast" id="soundToast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E4CE9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="M15.6 8.6a5 5 0 0 1 0 6.8"></path><path d="M18.6 6a9 9 0 0 1 0 12"></path></svg><span id="toastText">الصوت شغال — تقدر تكتمه من فوق</span></div>
+
+<div class="diag" id="soundDiag" role="status">
+  <p><b>مش سامع الأصوات؟</b> افتح اللينك في <b>كروم</b> وزوّد صوت الموبايل — متصفح واتساب بيسكّت الأصوات. وبعدين دوس «جرّب».</p>
+  <button id="diagRetry">جرّب</button>
+  <button class="x" id="diagClose" aria-label="إغلاق">×</button>
+</div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ================= sound engine: Web Audio only, no files, no network ================= */
+  /* ================= sound engine: in-page WAV clips (HTMLAudioElement) + Web Audio fallback ================= */
   var SFX = (function(){
-    var ctx = null, master = null, muted = false, log = [], toastShown = false;
+    var muted = false, log = [], toastShown = false, diagShown = false, muteHintShown = false, firstChecked = false;
+    var cache = {}, primed = false, lastFail = "", usedAudio = false, usedWeb = false, lastPath = "";
+    var inApp = /wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Twitter/i.test(navigator.userAgent || "");
     try { muted = localStorage.getItem("attiya_muted") === "1"; } catch(e){}
 
+    /* iOS Safari: declare this page as media playback so the ring/silent switch does not silence it */
+    try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch(e){}
+
+    var RATE = 16000;
+    var NOTES = {
+      correct: [{t:0, d:0.11, f:784, w:"tri", v:0.9}, {t:0.075, d:0.19, f:1174.7, w:"tri", v:0.8}],
+      streak:  [{t:0, d:0.09, f:880, w:"tri", v:0.85}, {t:0.075, d:0.09, f:1108.7, w:"tri", v:0.85}, {t:0.15, d:0.22, f:1318.5, w:"tri", v:0.9}],
+      wrong:   [{t:0, d:0.26, f:196, f2:104, w:"saw", v:0.55}, {t:0.05, d:0.22, f:146.8, f2:96, w:"saw", v:0.4}],
+      tap:     [{t:0, d:0.055, f:1046.5, w:"sin", v:0.5}],
+      win:     [{t:0, d:0.3, f:523.3, w:"tri", v:0.8}, {t:0.11, d:0.3, f:659.3, w:"tri", v:0.8}, {t:0.22, d:0.3, f:784, w:"tri", v:0.8}, {t:0.33, d:0.42, f:1046.5, w:"tri", v:0.9}]
+    };
+
+    function b64(bytes){
+      var s = "", CH = 0x4000;
+      for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+      return btoa(s);
+    }
+
+    function wavURI(notes){
+      var total = 0, i, k, n, s, e, p, f, f2, ph, v, env, rel, peak = 0, a, x;
+      for (k = 0; k < notes.length; k++) total = Math.max(total, notes[k].t + notes[k].d);
+      var len = Math.ceil((total + 0.02) * RATE);
+      var buf = new Float32Array(len);
+      for (k = 0; k < notes.length; k++){
+        n = notes[k];
+        s = Math.floor(n.t * RATE);
+        e = Math.min(len, Math.floor((n.t + n.d) * RATE));
+        ph = 0;
+        f2 = n.f2 || n.f;
+        for (i = s; i < e; i++){
+          p = (i - s) / ((e - s) || 1);
+          f = n.f + (f2 - n.f) * p;
+          ph += 2 * Math.PI * f / RATE;
+          if (n.w === "tri") v = 0.78 * Math.sin(ph) + 0.16 * Math.sin(3 * ph);
+          else if (n.w === "saw") v = 0.6 * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.33 * Math.sin(3 * ph) + 0.25 * Math.sin(4 * ph));
+          else v = Math.sin(ph);
+          env = Math.min(1, (i - s) / (0.010 * RATE));
+          rel = Math.min(1, (e - i) / (Math.min(0.07, n.d * 0.6) * RATE));
+          buf[i] += v * env * rel * n.v;
+        }
+      }
+      for (i = 0; i < len; i++){ a = Math.abs(buf[i]); if (a > peak) peak = a; }
+      var norm = peak > 0 ? 0.92 / peak : 1;
+      var out = new Uint8Array(44 + len * 2);
+      var dv = new DataView(out.buffer);
+      function put(off, str){ for (var j = 0; j < str.length; j++) out[off + j] = str.charCodeAt(j); }
+      put(0, "RIFF"); dv.setUint32(4, 36 + len * 2, true); put(8, "WAVE");
+      put(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, RATE, true); dv.setUint32(28, RATE * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+      put(36, "data"); dv.setUint32(40, len * 2, true);
+      for (i = 0; i < len; i++){
+        x = Math.max(-1, Math.min(1, buf[i] * norm));
+        dv.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7FFF, true);
+      }
+      return "data:audio/wav;base64," + b64(out);
+    }
+
+    function elFor(name){
+      if (cache[name]) return cache[name];
+      if (!NOTES[name]) return null;
+      try {
+        var el = document.createElement("audio");
+        el.preload = "auto";
+        el.volume = 0.95;
+        el.setAttribute("playsinline", "");
+        el.src = wavURI(NOTES[name]);
+        try { el.load(); } catch(e){}
+        cache[name] = el;
+        return el;
+      } catch(e){ lastFail = "build:" + ((e && e.name) || "err"); return null; }
+    }
+
+    /* ---- fallback path: Web Audio oscillators (kept for when an audio element cannot play) ---- */
+    var ctx = null, master = null;
     function ensure(){
       if (ctx) return ctx;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try { ctx = new AC(); } catch(e){ return null; }
       master = ctx.createGain();
-      master.gain.value = muted ? 0 : 0.6;
-      master.connect(ctx.destination);
+      master.gain.value = 0.75;
+      try { master.connect(ctx.destination); } catch(e){}
       return ctx;
     }
+    function playWeb(name){
+      var c = ensure();
+      if (!c || !master) { lastFail = "no-webaudio"; return false; }
+      if (c.state === "suspended") { try { c.resume(); } catch(e){} }
+      var notes = NOTES[name] || [];
+      for (var k = 0; k < notes.length; k++){
+        var n = notes[k];
+        var t0 = c.currentTime + n.t;
+        var osc = c.createOscillator(), g = c.createGain();
+        osc.type = n.w === "saw" ? "sawtooth" : (n.w === "tri" ? "triangle" : "sine");
+        try { osc.frequency.setValueAtTime(n.f, t0); } catch(e){}
+        if (n.f2) { try { osc.frequency.exponentialRampToValueAtTime(n.f2, t0 + n.d); } catch(e){} }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.001, n.v * 0.45), t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
+        osc.connect(g); g.connect(master);
+        osc.start(t0); osc.stop(t0 + n.d + 0.04);
+      }
+      usedWeb = true; lastPath = "webaudio";
+      return true;
+    }
+
     function unlock(){
       var c = ensure();
       if (c && c.state === "suspended") { try { c.resume(); } catch(e){} }
+      if (primed) return;
+      primed = true;
+      /* warm every clip inside this gesture so later programmatic plays are allowed (iOS) */
+      Object.keys(NOTES).forEach(function(k){
+        var el = elFor(k);
+        if (!el) return;
+        try {
+          el.volume = 0;
+          var p = el.play();
+          if (p && p.then) {
+            p.then(function(){ try { el.pause(); el.currentTime = 0; el.volume = 0.95; } catch(e){} })
+             .catch(function(){ try { el.volume = 0.95; } catch(e){} });
+          } else { try { el.pause(); el.currentTime = 0; el.volume = 0.95; } catch(e){} }
+        } catch(e){ try { el.volume = 0.95; } catch(e2){} }
+      });
     }
-    function tone(freq, delay, dur, type, vol, slideTo){
-      var c = ensure();
-      if (!c || !master) return;
-      var t0 = c.currentTime + (delay || 0);
-      var osc = c.createOscillator(), g = c.createGain();
-      osc.type = type || "sine";
-      osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo) { try { osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); } catch(e){} }
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(Math.max(vol || 0.3, 0.001), t0 + 0.014);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(g); g.connect(master);
-      osc.start(t0); osc.stop(t0 + dur + 0.03);
-    }
+
     function play(name){
-      log.push(name); if (log.length > 12) log.shift();
-      if (muted) return;
-      if (!ensure()) return;
-      if (name === "correct") { tone(784, 0, 0.13, "triangle", 0.34); tone(1174.7, 0.085, 0.2, "triangle", 0.3); }
-      else if (name === "streak") { tone(880, 0, 0.1, "triangle", 0.28); tone(1108.7, 0.08, 0.1, "triangle", 0.28); tone(1318.5, 0.16, 0.24, "triangle", 0.32); }
-      else if (name === "wrong") { tone(196, 0, 0.24, "sawtooth", 0.2, 108); tone(146.8, 0.05, 0.2, "square", 0.09, 98); }
-      else if (name === "tap") { tone(1046.5, 0, 0.05, "sine", 0.14); }
-      else if (name === "win") { [523.3, 659.3, 784, 1046.5].forEach(function(f, i){ tone(f, i * 0.11, 0.34, "triangle", 0.3); }); }
+      log.push(name); if (log.length > 14) log.shift();
+      if (muted) { muteHint(); return; }
+      var el = elFor(name), started = false;
+      if (el) {
+        try {
+          el.currentTime = 0;
+          var p = el.play();
+          started = true;
+          if (p && p.then) {
+            p.then(function(){ usedAudio = true; lastPath = "audio"; })
+             .catch(function(err){ lastFail = "audio:" + ((err && err.name) || "rejected"); if (!playWeb(name)) showDiag(); });
+          } else { usedAudio = true; lastPath = "audio"; }
+        } catch(e){ lastFail = "audio-threw"; started = false; }
+      }
+      if (!started && !playWeb(name)) showDiag();
       showToastOnce();
+      if (!firstChecked) {
+        firstChecked = true;
+        setTimeout(function(){
+          if (!usedAudio && !usedWeb) showDiag();
+          else if (inApp) showToast("لو مش سامع صوت: افتح اللينك في كروم — متصفح واتساب بيسكّت الأصوات");
+        }, 900);
+      }
+    }
+
+    function showToast(msg){
+      var t = document.getElementById("soundToast");
+      var txt = document.getElementById("toastText");
+      if (!t) return;
+      if (msg && txt) txt.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function(){ t.classList.remove("show"); }, 3800);
     }
     function showToastOnce(){
       if (toastShown) return;
       toastShown = true;
-      var t = document.getElementById("soundToast");
-      if (!t) return;
-      t.classList.add("show");
-      setTimeout(function(){ t.classList.remove("show"); }, 3600);
+      showToast(inApp ? "لو مش سامع صوت: افتح اللينك في كروم — متصفح واتساب بيسكّت الأصوات" : "الصوت شغال — تقدر تكتمه من فوق");
+    }
+    function muteHint(){
+      if (muteHintShown) return;
+      muteHintShown = true;
+      showToast("الصوت مكتوم — دوس على أيقونة السماعة فوق");
+    }
+    function showDiag(){
+      if (diagShown) return;
+      diagShown = true;
+      var d = document.getElementById("soundDiag");
+      if (d) d.classList.add("show");
     }
     function vibrate(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+
     return {
-      unlock: unlock, play: play, vibrate: vibrate,
+      unlock: unlock, play: play, vibrate: vibrate, toast: showToast,
+      retry: function(){
+        diagShown = false;
+        var d = document.getElementById("soundDiag");
+        if (d) d.classList.remove("show");
+        unlock();
+        play("streak");
+      },
       setMuted: function(m){
         muted = !!m;
         try { localStorage.setItem("attiya_muted", muted ? "1" : "0"); } catch(e){}
-        if (master) master.gain.value = muted ? 0 : 0.6;
+        if (master) master.gain.value = muted ? 0 : 0.75;
       },
       isMuted: function(){ return muted; },
-      debug: function(){ return { state: ctx ? ctx.state : "none", muted: muted, log: log.slice() }; }
+      debug: function(){
+        return {
+          mode: lastPath || (usedAudio ? "audio" : (usedWeb ? "webaudio" : "none")),
+          state: ctx ? ctx.state : "none",
+          muted: muted, primed: primed, fail: lastFail,
+          session: (function(){ try { return navigator.audioSession ? navigator.audioSession.type : "no-api"; } catch(e){ return "err"; } })(),
+          inApp: inApp,
+          el: (function(){ var e = cache.correct; if (!e) return null;
+            return {paused:e.paused, t:Math.round(e.currentTime*1000)/1000, dur:isFinite(e.duration)?Math.round(e.duration*1000)/1000:-1, ready:e.readyState, err:e.error?e.error.code:null}; })(),
+          log: log.slice()
+        };
+      },
+      wav: function(name){ var el = elFor(name); return el ? el.src : ""; }
     };
   })();
   window.__sfx = SFX;
 
-  document.addEventListener("pointerdown", function once(){ SFX.unlock(); document.removeEventListener("pointerdown", once); }, { passive: true });
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(function(ev){
+    document.addEventListener(ev, function(){ SFX.unlock(); }, { passive: true });
+  });
+  window.addEventListener("scroll", function(){ SFX.unlock(); }, { passive: true });
 
   /* ================= mute button ================= */
   var muteBtn = document.getElementById("muteBtn");
@@ -695,6 +872,14 @@
     SFX.setMuted(!SFX.isMuted());
     paintMute();
     if (!SFX.isMuted()) SFX.play("tap");
+  });
+
+  /* ================= sound diagnostic ================= */
+  var diagRetryBtn = document.getElementById("diagRetry");
+  var diagCloseBtn = document.getElementById("diagClose");
+  if (diagRetryBtn) diagRetryBtn.addEventListener("click", function(){ SFX.retry(); });
+  if (diagCloseBtn) diagCloseBtn.addEventListener("click", function(){
+    var d = document.getElementById("soundDiag"); if (d) d.classList.remove("show");
   });
 
   /* ================= quiz data ================= */
