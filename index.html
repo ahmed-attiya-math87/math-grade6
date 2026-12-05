@@ -394,6 +394,55 @@
   }
   .diag button:active{transform:scale(.96)}
   .diag .x{background:transparent;color:#FFD9CF;font-size:17px;padding:0 4px;line-height:1}
+  /* ---------- english content ---------- */
+  main{text-align:left}
+  h1{text-align:left}
+  .tip{display:block;direction:rtl;text-align:right;color:#6A7A77;font-size:12.5px;margin-top:3px;font-weight:500;line-height:1.8}
+  .step-b .tip{display:block}
+  .answer .ar{direction:ltr;text-align:left}
+  .why-ar{direction:ltr;text-align:left}
+  .qhead{direction:ltr}
+  .qtext{text-align:left}
+  .locked{direction:rtl;text-align:center}
+  /* ---------- snap your work ---------- */
+  .snap-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .sp{
+    background:#fff;border:1px solid #D9E5E2;border-radius:12px;padding:9px 6px;cursor:pointer;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:var(--teal);text-align:center;transition:.15s;
+  }
+  .sp small{display:block;font-weight:600;font-size:10.5px;color:#6A7A77;margin-top:2px;direction:ltr}
+  .sp.on{background:var(--gold-soft);border-color:var(--gold);box-shadow:0 0 0 2px rgba(198,161,91,.25)}
+  .sp:active{transform:scale(.97)}
+  .snap-btn{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;cursor:pointer;
+    background:linear-gradient(135deg,#0F3D3E,#1D7A5C);color:#fff;border-radius:14px;padding:14px 16px;
+    font-weight:800;font-size:15px;box-shadow:0 8px 20px rgba(15,61,62,.28);transition:.15s;
+  }
+  .snap-btn:active{transform:translateY(1px) scale(.99)}
+  .snap-btn small{font-weight:600;font-size:12px;opacity:.85}
+  .snap-alt{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:var(--teal);text-decoration:underline;cursor:pointer}
+  .snap-prev{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #D9E5E2;background:#fff;text-align:center}
+  .snap-prev img{display:block;max-width:100%;max-height:230px;margin:0 auto}
+  .snap-busy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-weight:700;color:var(--teal);font-size:14px}
+  .snap-busy[hidden],.snap-prev[hidden],.snap-res[hidden]{display:none}
+  .snap-busy i{width:18px;height:18px;border-radius:50%;border:3px solid #CBE0DA;border-top-color:var(--teal);animation:spin .8s linear infinite;display:block}
+  .snap-busy small{font-weight:600;color:#6A7A77}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .snap-res{margin-top:14px;border-radius:14px;padding:14px;border:1px solid #D9E5E2;background:#fff;font-size:13.8px;line-height:1.75;animation:glow .55s ease}
+  .snap-res .vd{display:inline-block;font-weight:800;font-size:15px;padding:5px 13px;border-radius:999px;margin-bottom:8px}
+  .snap-res.correct{border-color:#9ED3BE;background:#F2FAF6}
+  .snap-res.correct .vd{background:#1D7A5C;color:#fff}
+  .snap-res.almost{border-color:#E4CE9B;background:#FFFAEE}
+  .snap-res.almost .vd{background:#C6A15B;color:#fff}
+  .snap-res.incorrect{border-color:#EBB4AB;background:#FFF5F3}
+  .snap-res.incorrect .vd{background:#B23A2E;color:#fff}
+  .snap-res.unreadable,.snap-res.error{border-color:#CFCFCF;background:#F7F7F6}
+  .snap-res.unreadable .vd,.snap-res.error .vd{background:#6B7573;color:#fff}
+  .snap-res h4{margin:10px 0 3px;font-size:12.5px;letter-spacing:.3px;color:var(--teal);text-transform:uppercase}
+  .snap-res ul{margin:0;padding-left:20px}
+  .snap-res li{margin:2px 0}
+  .snap-res .seen{font-size:12.5px;color:#556361}
+  .snap-res .ar-sum{direction:rtl;text-align:right;margin-top:10px;padding-top:9px;border-top:1px dashed #D6C7A6;font-size:13.2px;color:#3E4C4A;line-height:1.9}
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;
     background:rgba(15,61,62,.96);color:#FBF7EE;font-size:12.5px;font-weight:700;
@@ -433,25 +482,26 @@
     </div>
   </header>
 
-  <main>
+  <main dir="ltr">
 
     <!-- lesson head -->
     <section class="card">
-      <div class="kicker">الدرس 1 من 12 &middot; مفتوح للجميع</div>
+      <div class="kicker">Lesson 1 of 12 &middot; Free for everyone</div>
       <h1>Least Common Multiple (LCM)</h1>
       <p class="ar-title">المضاعف المشترك الأصغر</p>
       <div class="meta-row">
-        <span class="chip">12 دقيقة</span>
-        <span class="chip">3 تدريبات</span>
-        <span class="chip">امتحان 10 أسئلة</span>
+        <span class="chip">12 min</span>
+        <span class="chip">3 practice problems</span>
+        <span class="chip">10-question quiz</span>
       </div>
     </section>
 
     <!-- concept -->
     <section class="card">
-      <h2>الفكرة في سطرين</h2>
+      <h2>The idea in two lines</h2>
       <p class="lead">
-        المضاعف المشترك الأصغر (<span dir="ltr" style="font-weight:700">LCM</span>) هو أصغر عدد يقبل القسمة على العددين مع بعض، من غير باقي.
+        The <b>Least Common Multiple (LCM)</b> is the smallest number that both numbers can divide into, with no remainder.
+        <span class="tip">أصغر عدد يقبل القسمة على العددين</span>
       </p>
       <div class="terms">
         <span class="term">Least Common Multiple</span>
@@ -463,93 +513,117 @@
         <div>Multiples of 6:&nbsp; 6, 12, 18, 24, ...</div>
       </div>
       <p class="muted">
-        أول عدد بيظهر في القائمتين هو <b>12</b>، وده معناه إن
-        <b dir="ltr">LCM (4, 6) = 12</b>، وأصغر مضاعف مشترك بين الاتنين.
+        The first number in both lists is <b>12</b>. So <b>LCM (4, 6) = 12</b>.
       </p>
       <div class="note">
-        <b>القاعدة اللي هنستخدمها:</b> بنفكك كل عدد لعوامله الأولية (prime factorization)، وبعدين ناخد كل عامل أولي <b>بأكبر أُس</b> ظهر فيه، ونضربهم.
+        <b>Our rule:</b> Break each number into prime factors. Take each prime with its <b>biggest power</b>. Then multiply.
       </div>
     </section>
 
     <!-- worked example -->
     <section class="card">
-      <h2>مثال محلول خطوة بخطوة</h2>
+      <h2>Worked example, step by step</h2>
       <p style="font-size:14.5px;font-weight:700;margin-bottom:12px">
-        أوجد <span dir="ltr">LCM (12, 18)</span>
+        Find <span dir="ltr">LCM (12, 18)</span>
       </p>
 
       <ol class="steps">
         <li data-n="1">
-          <span class="step-t">فكّك كل عدد لعوامله الأولية</span>
-          <span class="step-b">بنفكّك كل عدد لعوامله الأولية، والنتيجة في السطر اللي تحت.</span>
+          <span class="step-t">Break each number into prime factors</span>
+          <span class="step-b">Write each number as a product of primes. <span class="tip">فكّك كل عدد لعوامله الأولية</span></span>
           <div class="eq">12 = 2<sup>2</sup> × 3 &nbsp;&nbsp;&nbsp; 18 = 2 × 3<sup>2</sup></div>
         </li>
         <li data-n="2">
-          <span class="step-t">خُد كل عامل أولي بأكبر أُس</span>
-          <span class="step-b">العامل 2 أكبر أُس ليه هو 2، والعامل 3 أكبر أُس ليه هو 2.</span>
+          <span class="step-t">Take each prime with its biggest power</span>
+          <span class="step-b">For 2, the biggest power is 2<sup>2</sup>. For 3, the biggest power is 3<sup>2</sup>.</span>
           <div class="eq">2<sup>2</sup> &nbsp;&nbsp;·&nbsp;&nbsp; 3<sup>2</sup></div>
         </li>
         <li data-n="3">
-          <span class="step-t">اضربهم مع بعض</span>
-          <span class="step-b">اضرب الأُسس اللي خدناها مع بعض، والنتيجة في السطر اللي تحت.</span>
+          <span class="step-t">Multiply them</span>
+          <span class="step-b">Multiply the powers you chose. <span class="tip">اضرب</span></span>
           <div class="eq">LCM (12, 18) = 2<sup>2</sup> × 3<sup>2</sup> = 36</div>
         </li>
         <li data-n="4">
-          <span class="step-t">اتأكد من الحل</span>
-          <span class="step-b">اقسم الناتج على كل عدد من الاتنين: لازم يقبل القسمة عليهم من غير باقي. الحل صح.</span>
+          <span class="step-t">Check your answer</span>
+          <span class="step-b">Divide 36 by 12, and then by 18. Both have no remainder. So the answer is correct.</span>
         </li>
       </ol>
     </section>
 
     <!-- practice -->
     <section class="card">
-      <h2>جرّب بنفسك</h2>
-      <p class="muted" style="margin-bottom:14px">حلّها بورقة وقلم الأول، وبعدين افتح الحل وقارن.</p>
+      <h2>Try it yourself</h2>
+      <p class="muted" style="margin-bottom:14px">Solve on paper first. Then open the answer and compare.</p>
 
       <div class="practice">
-        <span class="q"><span class="n">1</span>أوجد <span dir="ltr">LCM (8, 12)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a1">اعرض الحل</button>
+        <span class="q"><span class="n">1</span>Find <span dir="ltr">LCM (8, 12)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a1">Show answer</button>
         <div class="answer" id="a1">
           <div>8 = 2<sup>3</sup></div>
           <div>12 = 2<sup>2</sup> × 3</div>
           <div class="res">LCM = 2<sup>3</sup> × 3 = 24</div>
-          <span class="ar">خدنا الـ 2 بأكبر أُس (3)، وضفنا الـ 3 مرة واحدة.</span>
+          <span class="ar">Take 2 with the biggest power (3). Add the 3 once.</span>
         </div>
       </div>
 
       <div class="practice">
-        <span class="q"><span class="n">2</span>أوجد <span dir="ltr">LCM (9, 15)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a2">اعرض الحل</button>
+        <span class="q"><span class="n">2</span>Find <span dir="ltr">LCM (9, 15)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a2">Show answer</button>
         <div class="answer" id="a2">
           <div>9 = 3<sup>2</sup></div>
           <div>15 = 3 × 5</div>
           <div class="res">LCM = 3<sup>2</sup> × 5 = 45</div>
-          <span class="ar">الـ 3 اتاخدت بأكبر أُس (2)، والـ 5 مرة واحدة.</span>
+          <span class="ar">Take 3 with the biggest power (2). Add the 5 once.</span>
         </div>
       </div>
 
       <div class="practice">
-        <span class="q"><span class="n">3</span>أوجد <span dir="ltr">LCM (16, 20)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a3">اعرض الحل</button>
+        <span class="q"><span class="n">3</span>Find <span dir="ltr">LCM (16, 20)</span></span>
+        <button class="reveal-btn" aria-expanded="false" data-target="a3">Show answer</button>
         <div class="answer" id="a3">
           <div>16 = 2<sup>4</sup></div>
           <div>20 = 2<sup>2</sup> × 5</div>
           <div class="res">LCM = 2<sup>4</sup> × 5 = 80</div>
-          <span class="ar">أكبر أُس للـ 2 هو 4، وبنضيف الـ 5 اللي مش موجودة في 16.</span>
+          <span class="ar">The biggest power of 2 is 4. Add the 5, because 16 does not have it.</span>
         </div>
       </div>
     </section>
 
+    <!-- snap your work -->
+    <section class="card" id="snap">
+      <h2>Show your work</h2>
+      <p class="muted" style="margin-bottom:12px">
+        Solve a practice problem on paper. Take a photo of your steps. We will check them and tell you what is right and what to fix.
+        <span class="tip">صوّر حلك وهنصححه لك خطوة بخطوة</span>
+      </p>
+      <div class="snap-pick" id="snapPick" role="radiogroup" aria-label="Choose the problem">
+        <button type="button" class="sp on" data-p="1" role="radio" aria-checked="true">Problem 1<small>LCM (8, 12)</small></button>
+        <button type="button" class="sp" data-p="2" role="radio" aria-checked="false">Problem 2<small>LCM (9, 15)</small></button>
+        <button type="button" class="sp" data-p="3" role="radio" aria-checked="false">Problem 3<small>LCM (16, 20)</small></button>
+      </div>
+      <label class="snap-btn" for="snapCam">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13.2" r="3.6"></circle></svg>
+        <span>Snap your solution</span>
+        <small>صوّر حلك</small>
+      </label>
+      <input type="file" id="snapCam" accept="image/*" capture="environment" hidden>
+      <label class="snap-alt" for="snapFile">or choose a photo from your gallery</label>
+      <input type="file" id="snapFile" accept="image/*" hidden>
+      <div class="snap-prev" id="snapPrev" hidden><img id="snapImg" alt="Your solution photo"></div>
+      <div class="snap-busy" id="snapBusy" hidden><i></i><span>Checking your work… <small>بنصحح حلك</small></span></div>
+      <div class="snap-res" id="snapRes" hidden></div>
+    </section>
+
     <!-- quiz -->
     <section class="card quiz" id="quiz">
-      <h2>امتحان الدرس</h2>
+      <h2>Lesson Quiz</h2>
       <div class="quiz-top">
-        <span class="qcount" id="qcount">0 / 10 تمت الإجابة</span>
+        <span class="qcount" id="qcount">0 / 10 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
       <div id="questions"></div>
-      <p class="submit-hint" id="hint">دوس على الإجابة اللي تختارها، وهتعرف صح ولا غلط على طول.</p>
+      <p class="submit-hint" id="hint">Tap your answer. You will know right away.</p>
     </section>
 
     <!-- result -->
@@ -564,18 +638,18 @@
           <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
         </div>
         <div class="score-txt">
-          <h3 id="restitle">النتيجة</h3>
+          <h3 id="restitle">Your result</h3>
           <p id="restext"></p>
         </div>
       </div>
       <div class="stars" id="stars" aria-hidden="true"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
       <p class="best" id="best"></p>
       <div class="praise" id="praise"></div>
-      <button class="again" id="again">أعد المحاولة</button>
+      <button class="again" id="again">Try again</button>
     </section>
 
     <!-- locked lesson -->
-    <section class="locked">
+    <section class="locked" dir="rtl">
       <div class="locked-inner" aria-hidden="true">
         <div class="kicker">الدرس 2 من 12</div>
         <h1>Greatest Common Factor (GCF)</h1>
@@ -884,38 +958,38 @@
 
   /* ================= quiz data ================= */
     var QUIZ = [
-    { q: "أوجد LCM (6, 8)", opts: ["24","48","12","16"], correct: 0,
+    { q: "Find LCM (6, 8)", opts: ["24","48","12","16"], correct: 0,
       m: "6 = 2 × 3 &nbsp;·&nbsp; 8 = 2<sup>3</sup><br>→ 2<sup>3</sup> × 3 = 24",
-      a: "أكبر أُس للـ 2 هو 3، والـ 3 بتتاخد مرة واحدة." },
-    { q: "أوجد LCM (5, 7)", opts: ["12","35","70","1"], correct: 1,
+      a: "The biggest power of 2 is 2<sup>3</sup>. Take the 3 once." },
+    { q: "Find LCM (5, 7)", opts: ["12","35","70","1"], correct: 1,
       m: "5 × 7 = 35",
-      a: "العددين أوليين ومفيش بينهم عامل مشترك، فبنضربهم في بعض." },
-    { q: "أوجد LCM (4, 10)", opts: ["20","40","2","14"], correct: 0,
+      a: "5 and 7 are prime. They share no factor, so multiply them." },
+    { q: "Find LCM (4, 10)", opts: ["20","40","2","14"], correct: 0,
       m: "4 = 2<sup>2</sup> &nbsp;·&nbsp; 10 = 2 × 5<br>→ 2<sup>2</sup> × 5 = 20",
-      a: "خد بالك: 2 هو القاسم المشترك بينهم، مش المضاعف المشترك." },
-    { q: "أوجد LCM (12, 15)", opts: ["180","3","60","30"], correct: 2,
+      a: "Careful: 2 is the common factor, not the common multiple." },
+    { q: "Find LCM (12, 15)", opts: ["180","3","60","30"], correct: 2,
       m: "12 = 2<sup>2</sup> × 3 &nbsp;·&nbsp; 15 = 3 × 5<br>→ 2<sup>2</sup> × 3 × 5 = 60",
-      a: "و30 مش من مضاعفات 12 أصلًا، فمش ينفع يكون هو الإجابة." },
-    { q: "أوجد LCM (9, 12)", opts: ["36","108","3","72"], correct: 0,
+      a: "30 is not a multiple of 12, so it cannot be the answer." },
+    { q: "Find LCM (9, 12)", opts: ["36","108","3","72"], correct: 0,
       m: "9 = 3<sup>2</sup> &nbsp;·&nbsp; 12 = 2<sup>2</sup> × 3<br>→ 2<sup>2</sup> × 3<sup>2</sup> = 36",
-      a: "بناخد كل عامل أولي بأكبر أُس ظهر فيه، وبعدين بنضربهم في بعض." },
-    { q: "أي تحليل ده هو التحليل الصحيح للعدد 24؟", opts: ["2³ × 3","2² × 6","2 × 3³","4 × 6"], correct: 0,
+      a: "Take each prime with its biggest power. Then multiply." },
+    { q: "Which is the correct prime factorization of 24?", opts: ["2³ × 3","2² × 6","2 × 3³","4 × 6"], correct: 0,
       m: "24 = 2 × 2 × 2 × 3 = 2<sup>3</sup> × 3",
-      a: "باقي الاختيارات فيها أعداد مش أولية زي 4 و 6." },
-    { q: "جرس بيرن كل 6 دقايق وجرس تاني كل 8 دقايق. رنّوا مع بعض الساعة 7:00. إمتى هيرنّوا مع بعض تاني؟",
+      a: "The other choices use numbers that are not prime, like 4 and 6." },
+    { q: "One bell rings every 6 minutes. Another bell rings every 8 minutes. They ring together at 7:00. When will they ring together again?",
       opts: ["7:14","7:24","7:48","7:12"], correct: 1,
       m: "LCM (6, 8) = 24<br>7:00 + 24 min = 7:24",
-      a: "المضاعف المشترك بيحدد إمتى الحدثين بيتزامنوا تاني، فهو اللي بنستخدمه هنا." },
-    { q: "أوجد LCM (18, 24)", opts: ["72","432","6","144"], correct: 0,
+      a: "LCM tells us when two repeating events happen together again." },
+    { q: "Find LCM (18, 24)", opts: ["72","432","6","144"], correct: 0,
       m: "18 = 2 × 3<sup>2</sup> &nbsp;·&nbsp; 24 = 2<sup>3</sup> × 3<br>→ 2<sup>3</sup> × 3<sup>2</sup> = 72",
-      a: "أكبر أُس للـ 2 هو 3، وأكبر أُس للـ 3 هو 2." },
-    { q: "أوجد LCM (7, 14)", opts: ["98","7","14","28"], correct: 2,
+      a: "The biggest power of 2 is 2<sup>3</sup>. The biggest power of 3 is 3<sup>2</sup>." },
+    { q: "Find LCM (7, 14)", opts: ["98","7","14","28"], correct: 2,
       m: "14 = 2 × 7<br>LCM (7, 14) = 14",
-      a: "14 من مضاعفات 7، فأصغر عدد يقبل القسمة على الاتنين هو 14 نفسه." },
-    { q: "لو العدد a من مضاعفات العدد b، يبقى LCM (a, b) يساوي إيه؟",
-      opts: ["العدد الأكبر a","العدد الأصغر b","حاصل ضربهما a × b","1"], correct: 0,
+      a: "14 is a multiple of 7. So the smallest number both divide into is 14." },
+    { q: "If a is a multiple of b, what is LCM (a, b)?",
+      opts: ["The bigger number a","The smaller number b","Their product a × b","1"], correct: 0,
       m: "a = b × k<br>→ LCM (a, b) = a",
-      a: "لو a من مضاعفات b، فـ a بيقبل القسمة على b، يبقى هو أصغر مضاعف مشترك بينهم." }
+      a: "If a is a multiple of b, then b divides a. So a is the smallest common multiple." }
   ];
 
   /* ================= state ================= */
@@ -960,7 +1034,7 @@
 
     var why = document.createElement("div");
     why.className = "why";
-    why.innerHTML = '<div class="mline">' + item.m + '</div><span class="why-ar"><b>ليه؟</b> ' + item.a + '</span>';
+    why.innerHTML = '<div class="mline">' + item.m + '</div><span class="why-ar"><b>Why?</b> ' + item.a + '</span>';
     card.appendChild(why);
 
     qWrap.appendChild(card);
@@ -969,14 +1043,14 @@
   });
 
   function paintProgress(){
-    qcount.textContent = doneCount + " / " + QUIZ.length + " تمت الإجابة";
+    qcount.textContent = doneCount + " / " + QUIZ.length + " answered";
     barfill.style.width = (doneCount / QUIZ.length * 100) + "%";
     if (finished) return;
     hint.textContent = doneCount === 0
-      ? "دوس على الإجابة اللي تختارها، وهتعرف صح ولا غلط على طول."
+      ? "Tap your answer. You will know right away."
       : (doneCount < QUIZ.length
-        ? ("فاضل " + (QUIZ.length - doneCount) + " سؤال.")
-        : "خلصت! بنحسب نتيجتك…");
+        ? ((QUIZ.length - doneCount) + (QUIZ.length - doneCount === 1 ? " question left." : " questions left."))
+        : "Done! Calculating your score…");
   }
 
   function paintStreak(){
@@ -1043,26 +1117,26 @@
 
     var title, text, praise;
     if (score === 10) {
-      title = "كامل العدد!";
-      text = "10 من 10. ده مستوى امتحان آخر السنة، مش درس أول.";
-      praise = "شغلك مظبوط في كل سؤال. الدرس اللي بعده هيكمل على نفس الأساس.";
+      title = "Perfect score!";
+      text = "10 out of 10. This is end-of-year exam level.";
+      praise = "Every answer is right. The next lesson builds on this.";
     } else if (score >= 8) {
-      title = "شغل قوي";
-      text = score + " من 10. فاضل تفصيلة صغيرة وراجعها تحت.";
-      praise = "غلطة أو اتنين بس. راجع السؤال اللي جابه غلط، والباقي متكامل.";
+      title = "Strong work";
+      text = score + " out of 10. Just one small detail left. Check it below.";
+      praise = "One or two mistakes only. Review the question you missed.";
     } else if (score >= 5) {
-      title = "الأساس موجود";
-      text = score + " من 10. الفكرة وصلتلك، محتاج تدريب أكتر.";
-      praise = "راجع قاعدة «خُد كل عامل أولي بأكبر أُس» وارجع حل الـ 3 تدريبات تاني، وبعدها أعد الامتحان.";
+      title = "You have the basics";
+      text = score + " out of 10. You got the idea. You need a little more practice.";
+      praise = "Review the rule: take each prime with its biggest power. Redo the 3 practice problems. Then retake the quiz.";
     } else {
-      title = "لسه في الأول";
-      text = score + " من 10. متزعلش، ده أول تدريب على الدرس.";
-      praise = "اقرا المثال المحلول تاني بهدوء، وبعدها افتح حلول التدريبات التلاتة، وبعدها أعد الامتحان.";
+      title = "Just starting";
+      text = score + " out of 10. Do not worry. This is your first try at this lesson.";
+      praise = "Read the worked example again, slowly. Open the 3 practice answers. Then retake the quiz.";
     }
     document.getElementById("restitle").textContent = title;
     document.getElementById("restext").textContent = text;
     document.getElementById("praise").textContent = praise;
-    document.getElementById("best").textContent = "أطول سلسلة صح متتالية: " + bestStreak + " من " + QUIZ.length;
+    document.getElementById("best").textContent = "Longest correct streak: " + bestStreak + " of " + QUIZ.length;
 
     var stars = score === 10 ? 3 : (score >= 8 ? 2 : (score >= 5 ? 1 : 0));
     var starEls = document.querySelectorAll("#stars .star");
@@ -1074,7 +1148,7 @@
     });
 
     resultEl.classList.add("show");
-    hint.textContent = "شوف الإجابات الصح تحت كل سؤال.";
+    hint.textContent = "Check the correct answers under each question.";
 
     if (score >= 5) {
       setTimeout(function(){ SFX.play("win"); confetti(stars); }, 380);
@@ -1084,6 +1158,89 @@
       resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 420);
   }
+
+
+  /* ================= snap your solution (photo check) ================= */
+  var CHECK_URL = "https://mathcheck.ahmed-attiya-math87.workers.dev/";
+  (function(){
+    var pick = document.getElementById("snapPick");
+    var cam = document.getElementById("snapCam"), gal = document.getElementById("snapFile");
+    var prev = document.getElementById("snapPrev"), img = document.getElementById("snapImg");
+    var busy = document.getElementById("snapBusy"), res = document.getElementById("snapRes");
+    if (!pick || !cam) return;
+    var problem = 1, working = false;
+
+    pick.addEventListener("click", function(e){
+      var b = e.target.closest(".sp"); if (!b) return;
+      SFX.unlock();
+      problem = +b.getAttribute("data-p");
+      [].forEach.call(pick.querySelectorAll(".sp"), function(x){
+        var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      res.hidden = true; prev.hidden = true;
+    });
+
+    function shrink(file){
+      return new Promise(function(ok, bad){
+        var url = URL.createObjectURL(file), im = new Image();
+        im.onload = function(){
+          var max = 1280, w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+          var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+          var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          ok(c.toDataURL("image/jpeg", 0.82));
+        };
+        im.onerror = function(){ URL.revokeObjectURL(url); bad(new Error("bad image")); };
+        im.src = url;
+      });
+    }
+    function li(arr){ return (arr || []).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join(""); }
+    function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+    function show(r){
+      var v = r.verdict, label = {correct:"Correct! ✓", almost:"Almost there", incorrect:"Not yet. Let's fix it", unreadable:"I can't read the photo"}[v] || "Result";
+      var cls = {correct:1, almost:1, incorrect:1, unreadable:1}[v] ? v : "error";
+      var h = '<span class="vd">' + label + '</span>';
+      if (r.answer_seen) h += '<div class="seen">Your answer: <b>' + esc(r.answer_seen) + '</b></div>';
+      if (r.right && r.right.length) h += '<h4>What you did right</h4><ul>' + li(r.right) + '</ul>';
+      if (r.fix && r.fix.length) h += '<h4>What to fix</h4><ul>' + li(r.fix) + '</ul>';
+      if (r.next) h += '<h4>Next step</h4><div>' + esc(r.next) + '</div>';
+      if (r.ar) h += '<div class="ar-sum">' + esc(r.ar) + '</div>';
+      res.className = "snap-res " + cls; res.innerHTML = h; res.hidden = false;
+      res.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (v === "correct") { SFX.play("win"); SFX.vibrate(15); }
+      else if (v === "almost") { SFX.play("correct"); }
+      else if (v === "incorrect") { SFX.play("wrong"); SFX.vibrate([35,45,35]); }
+    }
+    function fail(msg, ar){
+      res.className = "snap-res error";
+      res.innerHTML = '<span class="vd">Something went wrong</span><div>' + esc(msg) + '</div>' + (ar ? '<div class="ar-sum">' + esc(ar) + '</div>' : '');
+      res.hidden = false;
+    }
+
+    function go(file){
+      if (!file || working) return;
+      working = true; res.hidden = true; busy.hidden = false; SFX.unlock();
+      shrink(file).then(function(dataUrl){
+        img.src = dataUrl; prev.hidden = false;
+        var ctl = new AbortController(), t = setTimeout(function(){ ctl.abort(); }, 60000);
+        return fetch(CHECK_URL, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+          body: JSON.stringify({ problem: problem, image: dataUrl })
+        }).then(function(r){ clearTimeout(t); return r.json().then(function(j){ return { ok: r.ok, j: j }; }); });
+      }).then(function(o){
+        busy.hidden = true; working = false;
+        if (o.ok && o.j && o.j.verdict) show(o.j);
+        else if (o.j && o.j.busy) fail("The checker has reached today's free limit. Please try again tomorrow.", "المصحح وصل للحد المجاني النهارده. جرّب تاني بكرة.");
+        else fail((o.j && o.j.error) || "The checker could not read the answer. Try a clearer photo.", "جرّب صورة أوضح وفي ضوء كويس.");
+      }).catch(function(){
+        busy.hidden = true; working = false;
+        fail("No connection to the checker. Check your internet and try again.", "مفيش اتصال بالمصحح. اتأكد من الإنترنت وجرّب تاني.");
+      });
+    }
+    cam.addEventListener("change", function(){ go(cam.files && cam.files[0]); cam.value = ""; });
+    gal.addEventListener("change", function(){ go(gal.files && gal.files[0]); gal.value = ""; });
+  })();
 
   /* ================= confetti (canvas, no library) ================= */
   function confetti(stars){
@@ -1158,7 +1315,7 @@
       var box = document.getElementById(btn.getAttribute("data-target"));
       var open = box.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "اقفل الحل" : "اعرض الحل";
+      btn.textContent = open ? "Hide answer" : "Show answer";
       SFX.unlock();
       SFX.play("tap");
     });
