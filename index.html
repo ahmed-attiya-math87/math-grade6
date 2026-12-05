@@ -484,109 +484,163 @@
 
   <main dir="ltr">
 
-    <!-- lesson head -->
+    <!-- units index -->
     <section class="card">
-      <div class="kicker">Lesson 1 of 12 &middot; Free for everyone</div>
-      <h1>Least Common Multiple (LCM)</h1>
-      <p class="ar-title">المضاعف المشترك الأصغر</p>
+      <div class="kicker">PONY Math &middot; Primary 6 &middot; First Term</div>
+      <h1>Units in the book</h1>
+      <p class="lead">These are the seven units of the first term, in the same order as your book. Unit 1 is open now.<span class="tip">الوحدات زي ما هي في الكتاب بالترتيب</span></p>
+      <div class="lines" dir="ltr">
+        <div><b>Unit 1</b> &middot; Divisibility, Factors, and Multiples &nbsp;<span class="chip">Open now</span></div>
+        <div class="muted">Concept 1.1: Divisibility, GCF, and LCM &middot; 4 lessons</div>
+        <div><b>Unit 2</b> &middot; Rational Numbers</div>
+        <div class="muted">Concepts 2.1&ndash;2.3: Number line, rational numbers, absolute value</div>
+        <div><b>Unit 3</b> &middot; Algebraic Expressions</div>
+        <div class="muted">Concepts 3.1&ndash;3.2: Expressions, exponents, evaluating</div>
+        <div><b>Unit 4</b> &middot; Equations and Inequalities</div>
+        <div class="muted">Concept 4.1: Write and solve equations and inequalities</div>
+        <div><b>Unit 5</b> &middot; Dependent and Independent Variables</div>
+        <div class="muted">Concept 5.1: Relationship between two variables</div>
+        <div><b>Unit 6</b> &middot; Data Distributions</div>
+        <div class="muted">Concept 6.1: Collecting and representing data, histograms, box plot</div>
+        <div><b>Unit 7</b> &middot; Measures of Central Tendency and Spread</div>
+        <div class="muted">Concept 7.1: Mean, median, mode, outliers, range</div>
+      </div>
+      <div class="note">Unit 1 has <b>4 lessons</b>. Read them in order, then take the quiz.<span class="tip">اقرأ الدروس بالترتيب وبعدها امتحن</span></div>
+    </section>
+
+    <!-- unit head -->
+    <section class="card">
+      <div class="kicker">Unit 1 &middot; Concept 1.1 &middot; 4 lessons</div>
+      <h1>Divisibility, Factors, and Multiples</h1>
+      <p class="ar-title">القسمة والعوامل والمضاعفات</p>
       <div class="meta-row">
-        <span class="chip">12 min</span>
-        <span class="chip">3 practice problems</span>
+        <span class="chip">Divisibility, GCF, and LCM</span>
+        <span class="chip">4 lessons</span>
         <span class="chip">10-question quiz</span>
       </div>
     </section>
 
-    <!-- concept -->
+    <!-- lesson 1 -->
     <section class="card">
-      <h2>The idea in two lines</h2>
-      <p class="lead">
-        The <b>Least Common Multiple (LCM)</b> is the smallest number that both numbers can divide into, with no remainder.
-        <span class="tip">أصغر عدد يقبل القسمة على العددين</span>
-      </p>
-      <div class="terms">
-        <span class="term">Least Common Multiple</span>
-        <span class="term">Prime Factorization</span>
-        <span class="term">Multiple</span>
+      <div class="kicker">Lesson 1</div>
+      <h2>Divisibility</h2>
+      <p class="lead">A number is divisible by another number if the remainder of the division is zero.<span class="tip">لو الباقي صفر، العدد يقبل القسمة</span></p>
+      <div class="lines" dir="ltr">
+        <div>15 &divide; 3 = 5 &nbsp;R 0 &nbsp;&rarr;&nbsp; 15 is <b>divisible</b> by 3</div>
+        <div>15 &divide; 2 = 7 &nbsp;R 1 &nbsp;&rarr;&nbsp; 15 is <b>not divisible</b> by 2</div>
       </div>
-      <div class="lines">
-        <div>Multiples of 4:&nbsp; 4, 8, 12, 16, 20, ...</div>
-        <div>Multiples of 6:&nbsp; 6, 12, 18, 24, ...</div>
-      </div>
-      <p class="muted">
-        The first number in both lists is <b>12</b>. So <b>LCM (4, 6) = 12</b>.
-      </p>
-      <div class="note">
-        <b>Our rule:</b> Break each number into prime factors. Take each prime with its <b>biggest power</b>. Then multiply.
-      </div>
+      <h2 style="margin-top:18px">Determine divisibility without performing division</h2>
+      <div class="note"><b>Divisible by 2:</b> the Ones digit is 0, 2, 4, 6 or 8 (an even number).<br>Example: 78, 292 and 1,654 are divisible by 2.</div>
+      <div class="note"><b>Divisible by 3:</b> the sum of its digits is divisible by 3.<br>Example: 582 is divisible by 3, because 5 + 8 + 2 = 15, and 15 is a multiple of 3.</div>
+      <div class="note"><b>Divisible by 4:</b> the Ones and Tens digits form a number divisible by 4, or the number ends with 00.<br>Example: 5,124 is divisible by 4, because 24 is divisible by 4. &nbsp;300 is divisible by 4, because it ends with 00.</div>
+      <div class="note"><b>Divisible by 5:</b> the Ones digit is 0 or 5.<br>Example: 870 is divisible by 5, because its Ones digit is 0. &nbsp;2,635 is divisible by 5, because its Ones digit is 5.</div>
+      <div class="note"><b>Divisible by 10:</b> the Ones digit is 0.<br>Example: 360 and 2,130 are divisible by 10.</div>
+      <div class="note"><b>Divisible by 6:</b> the number is divisible by 2 <b>and</b> by 3.<br>Example: 102 is divisible by 6, because its Ones digit is 2 (even) and 1 + 0 + 2 = 3. &nbsp;375 is not divisible by 6, because its Ones digit is odd.</div>
+      <p class="muted">Remember: the factors of 12 are 1, 2, 3, 4, 6 and 12. So 12 is divisible by any of them. The multiples of 5 are 0, 5, 10, 15, 20, ... and each one is divisible by 5.<span class="tip">العوامل والمضاعفات بيساعدوك تعرف القسمة</span></p>
     </section>
 
-    <!-- worked example -->
+    <!-- lesson 2 -->
     <section class="card">
-      <h2>Worked example, step by step</h2>
-      <p style="font-size:14.5px;font-weight:700;margin-bottom:12px">
-        Find <span dir="ltr">LCM (12, 18)</span>
-      </p>
-
+      <div class="kicker">Lesson 2</div>
+      <h2>Factoring a Number to Its Prime Factors</h2>
+      <p class="lead">A <b>prime number</b> is greater than one and has only two factors: one and the number itself.<span class="tip">العدد الأولي له عاملين بس</span></p>
+      <div class="lines" dir="ltr">
+        <div>The smallest prime number is <b>2</b>. It is the only even prime number.</div>
+        <div>The smallest odd prime number is <b>3</b>. &nbsp;1 is neither prime nor composite.</div>
+        <div>Prime numbers less than 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.</div>
+      </div>
+      <h2 style="margin-top:18px">Prime factorization</h2>
+      <p class="muted">Prime factorization means writing the composite number as a product of prime numbers.</p>
       <ol class="steps">
         <li data-n="1">
-          <span class="step-t">Break each number into prime factors</span>
-          <span class="step-b">Write each number as a product of primes. <span class="tip">فكّك كل عدد لعوامله الأولية</span></span>
-          <div class="eq">12 = 2<sup>2</sup> × 3 &nbsp;&nbsp;&nbsp; 18 = 2 × 3<sup>2</sup></div>
+          <span class="step-t">Choose two numbers whose product is the number</span>
+          <span class="step-b">Do not use 1. Here we start 24 as 4 &times; 6.<span class="tip">اختار رقمين حاصل ضربهم العدد</span></span>
         </li>
         <li data-n="2">
-          <span class="step-t">Take each prime with its biggest power</span>
-          <span class="step-b">For 2, the biggest power is 2<sup>2</sup>. For 3, the biggest power is 3<sup>2</sup>.</span>
-          <div class="eq">2<sup>2</sup> &nbsp;&nbsp;·&nbsp;&nbsp; 3<sup>2</sup></div>
+          <span class="step-t">Circle the prime numbers</span>
+          <span class="step-b">Leave them, and keep factoring the composite numbers.</span>
+          <div class="eq">4 = 2 &times; 2 &nbsp;&nbsp; 6 = 2 &times; 3</div>
         </li>
         <li data-n="3">
-          <span class="step-t">Multiply them</span>
-          <span class="step-b">Multiply the powers you chose. <span class="tip">اضرب</span></span>
-          <div class="eq">LCM (12, 18) = 2<sup>2</sup> × 3<sup>2</sup> = 36</div>
-        </li>
-        <li data-n="4">
-          <span class="step-t">Check your answer</span>
-          <span class="step-b">Divide 36 by 12, and then by 18. Both have no remainder. So the answer is correct.</span>
+          <span class="step-t">Stop when all numbers are prime</span>
+          <span class="step-b">Then write the product.<span class="tip">كل الأرقام بقت أولية، خلاص</span></span>
+          <div class="eq">24 = 2 &times; 2 &times; 2 &times; 3</div>
         </li>
       </ol>
+      <h2 style="margin-top:18px">Find the GCF and LCM using a Venn diagram</h2>
+      <p class="muted">Example: find the GCF and LCM of 18 and 12.</p>
+      <ol class="steps">
+        <li data-n="1">
+          <span class="step-t">Factorize both numbers</span>
+          <div class="eq">18 = 2 &times; 3 &times; 3 &nbsp;&nbsp;&nbsp; 12 = 2 &times; 2 &times; 3</div>
+        </li>
+        <li data-n="2">
+          <span class="step-t">Draw two circles and put the common factors in the middle</span>
+          <span class="step-b">The common prime factors of 18 and 12 are 2 and 3.<span class="tip">العوامل المشتركة في النص</span></span>
+        </li>
+        <li data-n="3">
+          <span class="step-t">The GCF is the product of the common part</span>
+          <div class="eq">GCF = 2 &times; 3 = 6</div>
+        </li>
+        <li data-n="4">
+          <span class="step-t">The LCM is the product of all the factors in the two circles</span>
+          <div class="eq">LCM = 2 &times; 3 &times; 2 &times; 3 = 36</div>
+        </li>
+      </ol>
+      <div class="note"><b>Relatively prime numbers</b> are numbers whose only common factor is 1.<br>Example: 4 = 2 &times; 2 and 9 = 3 &times; 3. Nothing is common, so GCF = 1. Then 4 and 9 are relatively prime numbers, and their LCM is their product: 4 &times; 9 = 36.<span class="tip">لو مفيش عامل مشترك غير ١، يبقوا أوليين بالنسبة لبعض</span></div>
     </section>
 
-    <!-- practice -->
+    <!-- lesson 3 -->
     <section class="card">
-      <h2>Try it yourself</h2>
-      <p class="muted" style="margin-bottom:14px">Solve on paper first. Then open the answer and compare.</p>
-
-      <div class="practice">
-        <span class="q"><span class="n">1</span>Find <span dir="ltr">LCM (8, 12)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a1">Show answer</button>
-        <div class="answer" id="a1">
-          <div>8 = 2<sup>3</sup></div>
-          <div>12 = 2<sup>2</sup> × 3</div>
-          <div class="res">LCM = 2<sup>3</sup> × 3 = 24</div>
-          <span class="ar">Take 2 with the biggest power (3). Add the 3 once.</span>
-        </div>
+      <div class="kicker">Lesson 3</div>
+      <h2>Writing Expressions Using the GCF</h2>
+      <p class="lead">The <b>Distributive Property</b> says that multiplying a number by the sum of two addends is the same as multiplying the number by each addend and then adding.<span class="tip">خاصية التوزيع</span></p>
+      <div class="lines" dir="ltr">
+        <div>7 &times; (3 + 9) = (7 &times; 3) + (7 &times; 9)</div>
       </div>
+      <p class="muted">The greatest common factor is used to solve real-word problems that usually involve dividing, cutting things into pieces, separating things into groups, or distributing equally.</p>
+      <ol class="steps">
+        <li data-n="1">
+          <span class="step-t">Read the problem</span>
+          <span class="step-b">A student collected 12 bags of legumes and 8 boxes of cheese. Write a numerical expression for the largest number of cartons so that all cartons include the same number of the two types of food.</span>
+        </li>
+        <li data-n="2">
+          <span class="step-t">Find the GCF</span>
+          <div class="eq">12 = 2 &times; 2 &times; 3 &nbsp;&nbsp; 8 = 2 &times; 2 &times; 2 &nbsp;&rarr;&nbsp; GCF = 2 &times; 2 = 4</div>
+        </li>
+        <li data-n="3">
+          <span class="step-t">Divide each amount by the GCF</span>
+          <span class="step-b">12 &divide; 4 = 3 bags in each carton, and 8 &divide; 4 = 2 boxes in each carton.<span class="tip">اقسم كل كمية على العامل المشترك</span></span>
+        </li>
+        <li data-n="4">
+          <span class="step-t">Write the expression</span>
+          <div class="eq">(4 &times; 3) + (4 &times; 2) = 4 &times; (3 + 2)</div>
+        </li>
+      </ol>
+      <div class="note"><b>Another example:</b> Malak cooked 30 dishes of Umm Ali and 48 pieces of baklava. The GCF of 30 and 48 is 6, so the largest number of boxes is 6, and the expression is (6 &times; 5) + (6 &times; 8) = 6 &times; (5 + 8).</div>
+    </section>
 
-      <div class="practice">
-        <span class="q"><span class="n">2</span>Find <span dir="ltr">LCM (9, 15)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a2">Show answer</button>
-        <div class="answer" id="a2">
-          <div>9 = 3<sup>2</sup></div>
-          <div>15 = 3 × 5</div>
-          <div class="res">LCM = 3<sup>2</sup> × 5 = 45</div>
-          <span class="ar">Take 3 with the biggest power (2). Add the 5 once.</span>
-        </div>
-      </div>
-
-      <div class="practice">
-        <span class="q"><span class="n">3</span>Find <span dir="ltr">LCM (16, 20)</span></span>
-        <button class="reveal-btn" aria-expanded="false" data-target="a3">Show answer</button>
-        <div class="answer" id="a3">
-          <div>16 = 2<sup>4</sup></div>
-          <div>20 = 2<sup>2</sup> × 5</div>
-          <div class="res">LCM = 2<sup>4</sup> × 5 = 80</div>
-          <span class="ar">The biggest power of 2 is 4. Add the 5, because 16 does not have it.</span>
-        </div>
-      </div>
+    <!-- lesson 4 -->
+    <section class="card">
+      <div class="kicker">Lesson 4</div>
+      <h2>Analyzing Least Common Multiples</h2>
+      <p class="lead">We use the LCM to add and subtract fractions with unlike denominators.<span class="tip">بنستخدم المضاعف المشترك في جمع وطرح الكسور</span></p>
+      <ol class="steps">
+        <li data-n="1">
+          <span class="step-t">Find the LCM of the denominators</span>
+          <span class="step-b">For 8 and 6, the LCM is 24.<span class="tip">هات المضاعف المشترك للمقامات</span></span>
+        </li>
+        <li data-n="2">
+          <span class="step-t">Replace the fractions with equivalent fractions</span>
+          <span class="step-b">Use the same denominator for both fractions.</span>
+          <div class="eq">3 3/8 = 3 9/24 &nbsp;&nbsp;&nbsp; 9 1/6 = 9 4/24</div>
+        </li>
+        <li data-n="3">
+          <span class="step-t">Add or subtract, then simplify</span>
+          <div class="eq">3 9/24 + 9 4/24 = 12 13/24</div>
+        </li>
+      </ol>
+      <div class="note"><b>Subtracting:</b> 9 4/9 &minus; 6 1/3. The LCM of 9 and 3 is 9, so 6 1/3 = 6 3/9, and 9 4/9 &minus; 6 3/9 = 3 1/9.</div>
     </section>
 
     <!-- snap your work -->
@@ -616,7 +670,7 @@
 
     <!-- quiz -->
     <section class="card quiz" id="quiz">
-      <h2>Lesson Quiz</h2>
+      <h2>Unit 1 Quiz</h2>
       <div class="quiz-top">
         <span class="qcount" id="qcount">0 / 10 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
@@ -958,38 +1012,46 @@
 
   /* ================= quiz data ================= */
     var QUIZ = [
-    { q: "Find LCM (6, 8)", opts: ["24","48","12","16"], correct: 0,
-      m: "6 = 2 × 3 &nbsp;·&nbsp; 8 = 2<sup>3</sup><br>→ 2<sup>3</sup> × 3 = 24",
-      a: "The biggest power of 2 is 2<sup>3</sup>. Take the 3 once." },
-    { q: "Find LCM (5, 7)", opts: ["12","35","70","1"], correct: 1,
-      m: "5 × 7 = 35",
-      a: "5 and 7 are prime. They share no factor, so multiply them." },
-    { q: "Find LCM (4, 10)", opts: ["20","40","2","14"], correct: 0,
-      m: "4 = 2<sup>2</sup> &nbsp;·&nbsp; 10 = 2 × 5<br>→ 2<sup>2</sup> × 5 = 20",
-      a: "Careful: 2 is the common factor, not the common multiple." },
-    { q: "Find LCM (12, 15)", opts: ["180","3","60","30"], correct: 2,
-      m: "12 = 2<sup>2</sup> × 3 &nbsp;·&nbsp; 15 = 3 × 5<br>→ 2<sup>2</sup> × 3 × 5 = 60",
-      a: "30 is not a multiple of 12, so it cannot be the answer." },
-    { q: "Find LCM (9, 12)", opts: ["36","108","3","72"], correct: 0,
-      m: "9 = 3<sup>2</sup> &nbsp;·&nbsp; 12 = 2<sup>2</sup> × 3<br>→ 2<sup>2</sup> × 3<sup>2</sup> = 36",
-      a: "Take each prime with its biggest power. Then multiply." },
-    { q: "Which is the correct prime factorization of 24?", opts: ["2³ × 3","2² × 6","2 × 3³","4 × 6"], correct: 0,
-      m: "24 = 2 × 2 × 2 × 3 = 2<sup>3</sup> × 3",
-      a: "The other choices use numbers that are not prime, like 4 and 6." },
-    { q: "One bell rings every 6 minutes. Another bell rings every 8 minutes. They ring together at 7:00. When will they ring together again?",
-      opts: ["7:14","7:24","7:48","7:12"], correct: 1,
-      m: "LCM (6, 8) = 24<br>7:00 + 24 min = 7:24",
-      a: "LCM tells us when two repeating events happen together again." },
-    { q: "Find LCM (18, 24)", opts: ["72","432","6","144"], correct: 0,
-      m: "18 = 2 × 3<sup>2</sup> &nbsp;·&nbsp; 24 = 2<sup>3</sup> × 3<br>→ 2<sup>3</sup> × 3<sup>2</sup> = 72",
-      a: "The biggest power of 2 is 2<sup>3</sup>. The biggest power of 3 is 3<sup>2</sup>." },
-    { q: "Find LCM (7, 14)", opts: ["98","7","14","28"], correct: 2,
-      m: "14 = 2 × 7<br>LCM (7, 14) = 14",
-      a: "14 is a multiple of 7. So the smallest number both divide into is 14." },
-    { q: "If a is a multiple of b, what is LCM (a, b)?",
-      opts: ["The bigger number a","The smaller number b","Their product a × b","1"], correct: 0,
-      m: "a = b × k<br>→ LCM (a, b) = a",
-      a: "If a is a multiple of b, then b divides a. So a is the smallest common multiple." }
+    { q: "Which number is divisible by 3?",
+      opts: ["2,134","1,026","146","37"], correct: 1,
+      m: "1 + 0 + 2 + 6 = 9, and 9 is a multiple of 3.",
+      a: "Add the digits. If the sum is divisible by 3, the number is divisible by 3." },
+    { q: "Which number is divisible by 10?",
+      opts: ["1,024","2,009","6,900","105"], correct: 2,
+      m: "Its Ones digit is 0.",
+      a: "A number is divisible by 10 only if its Ones digit is 0." },
+    { q: "Which number is divisible by 4?",
+      opts: ["54,653","7,593","836","4,414"], correct: 2,
+      m: "The Ones and Tens digits are 36, and 36 is divisible by 4.",
+      a: "Look at the last two digits only, not the whole number." },
+    { q: "Which number is divisible by 6?",
+      opts: ["102","130","225","340"], correct: 0,
+      m: "102 is even, and 1 + 0 + 2 = 3, so it is divisible by 2 and by 3.",
+      a: "A number is divisible by 6 if it is divisible by 2 and by 3." },
+    { q: "A prime number has only ... factors.",
+      opts: ["1","2","3","4"], correct: 1,
+      m: "One and the number itself.",
+      a: "That is the definition of a prime number. 1 is not prime." },
+    { q: "Write 20 as a product of prime factors.",
+      opts: ["2 × 2 × 5","2 × 5 × 5","4 × 5","2 × 2 × 2 × 5"], correct: 0,
+      m: "20 = 4 × 5 = 2 × 2 × 5",
+      a: "Keep factoring until every number is prime. 4 is not prime." },
+    { q: "Find the GCF of 16 and 20.",
+      opts: ["2","4","8","40"], correct: 1,
+      m: "16 = 2 × 2 × 2 × 2 &nbsp;·&nbsp; 20 = 2 × 2 × 5 &rarr; GCF = 2 × 2 = 4",
+      a: "Multiply the prime factors that are in the common part only." },
+    { q: "Find the LCM of 16 and 20.",
+      opts: ["40","80","160","320"], correct: 1,
+      m: "LCM = 2 × 2 × 2 × 2 × 5 = 80",
+      a: "Multiply all the factors in the two circles, common and not common." },
+    { q: "Two numbers are relatively prime if their GCF is ...",
+      opts: ["0","1","2","the bigger number"], correct: 1,
+      m: "Their only common factor is 1.",
+      a: "Example: 4 and 9. Nothing is common, so GCF = 1." },
+    { q: "The LCM of two relatively prime numbers is ...",
+      opts: ["their sum","their product","their GCF","1"], correct: 1,
+      m: "Example: 4 and 9 are relatively prime, and LCM = 4 × 9 = 36.",
+      a: "They share no prime factor, so you multiply them." }
   ];
 
   /* ================= state ================= */
