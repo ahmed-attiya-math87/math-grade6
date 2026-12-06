@@ -452,64 +452,6 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast svg{vertical-align:-2px;margin-inline-end:5px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-body{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-     font-size:15.5px;line-height:1.9;color:#12211F;background:#F5F1E8;letter-spacing:0}
-.app{max-width:700px;background:#F5F1E8;padding-bottom:56px}
-.brand{padding:0;border-bottom:1px solid rgba(15,61,62,.10);border-radius:0;overflow:visible;position:sticky;top:0;z-index:60;width:100vw;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 350px))}
-.brand::after{display:none}
-.brand-row{padding:13px 0;gap:11px;align-items:center}
-.mark{width:34px;height:34px;border-radius:11px;font-size:17px;border:0}
-.brand-name{font-size:13px;font-weight:600;letter-spacing:.005em}
-.brand-sub{font-size:10px;letter-spacing:.16em;margin-top:2px}
-.brand-strip{margin-top:0;padding:0 0 12px;gap:7px;font-size:11px}
-.brand-strip>span:not(.sep):not(.strip-end){background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-     padding:4px 9px;border-radius:999px;line-height:1.4}
-.brand-strip .sep{display:none}
-.brand-strip .live{background:transparent;border:0;padding:0}
-.strip-end{margin-inline-start:auto}
-.card{background:#fff;border:1px solid rgba(15,61,62,.08);border-radius:20px;
-      box-shadow:0 3px 14px rgba(15,61,62,.045);padding:22px 20px;margin-bottom:14px}
-.kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#155B58;
-        background:#EFF5F3;border:1px solid #DFEAE7;padding:5px 11px;border-radius:999px;margin-bottom:14px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-h2{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;gap:9px}
-h3{font-size:15.5px;font-weight:700;letter-spacing:-.005em}
-.ar-title{font-size:14px;color:#5F6F6D;margin:0 0 16px}
-.lead{font-size:15.5px;line-height:1.95;color:#2C3A38}
-p{color:#2C3A38}
-b,strong{color:#0F1E1D}
-.chip{font-size:11.5px;font-weight:600;color:#3F5451;background:#F6F8F7;border:1px solid rgba(15,61,62,.09);
-      padding:5px 11px;border-radius:999px}
-.meta-row{gap:6px}
-.note{background:linear-gradient(180deg,#FCF8EF,#F8F2E4);border:1px solid #ECE0C8;border-radius:16px;color:#4A3F2A;font-size:13.5px}
-.tip{color:#8A7A57}
-.muted{color:#5F6F6D}
-.opts{gap:9px}
-.opt{border:1px solid rgba(15,61,62,.10);background:#fff;border-radius:14px;padding:12px 14px;
-     font-size:14px;font-weight:600;color:#22312F;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
-.opt:hover{border-color:rgba(15,61,62,.22);box-shadow:0 4px 14px rgba(15,61,62,.07)}
-.reveal-btn{border-radius:999px;padding:9px 16px;font-size:12.5px;border-color:rgba(15,61,62,.16)}
-.cta{border-radius:999px;padding:14px 32px;font-size:15px;letter-spacing:.01em}
-a{color:#155B58}
-footer{background:#071426;color:rgba(255,255,255,.62);margin-top:26px;padding:26px 20px;text-align:center}
-footer .fn{color:#fff;font-weight:600}
-footer .ph{color:#E4CE9B}
-@media(max-width:560px){
-  .app{max-width:none}
-  h1{font-size:26px} h2{font-size:19px}
-  .card{padding:20px 17px;border-radius:18px}
-}
-
-.brand{background:rgba(7,20,38,.96);backdrop-filter:saturate(1.2) blur(12px);color:#fff;border-bottom:1px solid rgba(228,206,155,.25)}
-.mark{background:linear-gradient(160deg,#F2E2B9,#C6A15B);color:#0B1B33}
-.brand-name{color:#fff}
-.brand-sub{color:#E4CE9B}
-.brand-strip{color:rgba(255,255,255,.75)}
-
-</style>
 </head>
 <body>
 <div class="app">
@@ -556,28 +498,33 @@ footer .ph{color:#E4CE9B}
       <div class="meta-row">
         <span class="chip">Mean, mode, median</span>
         <span class="chip">4 lessons</span>
-        <span class="chip">10-question quiz</span>
+        <span class="chip">20-question quiz</span>
       </div>
     </section>
 
     <!-- lesson 1 -->
     <section class="card">
-      <div class="kicker">Lesson 1 &middot; Concept 7.1</div>
+      <div class="kicker">Lessons 1&amp;2 &middot; Concept 7.1</div>
       <h2>The Mean as a Balance Point</h2>
-      <p class="lead">A <b>measure of central tendency</b> is a single value that describes the middle of a data set. The <b>mean</b> is the value every piece of data would have if the total were shared equally.<span class="tip">المتوسط هو الرقم اللي لو قسمنا المجموع على كل القيم بالتساوي نوصله</span></p>
+      <p class="lead">A <b>measure of central tendency</b> is a single value that describes the center of a data set. There are three of them: the <b>mean</b>, the <b>median</b> and the <b>mode</b>. The mean is the value every piece of data would have if the total were shared equally.<span class="tip">مقاييس النزعة المركزية ثلاثة: المتوسط والوسيط والمنوال. المتوسط هو الرقم اللي بنوصله لو قسمنا المجموع بالتساوي</span></p>
       <div class="lines" dir="ltr">
-        <div><b>Mean:</b> the sum of all values divided by the number of values. &nbsp;Mean = sum &divide; count</div>
-        <div><b>Balance point:</b> on a dot plot the mean is the point where the dots on the left balance the dots on the right.</div>
-        <div><b>Example:</b> the dot plot shows 1, 2, 4, 4, 4, 5, 8. The total is 28 and there are 7 values, so the mean is 4, and the dot plot balances at 4.</div>
+        <div><b>The mean:</b> the sum of all the values divided by the number of values.</div>
+        <div><b>The balance point:</b> on a dot plot, the mean is the point where the dots on one side balance the dots on the other side.</div>
       </div>
       <h2 style="margin-top:18px">The balance game</h2>
-      <p class="muted">Move one dot from one side to the other and watch the mean move with it.</p>
+      <p class="muted">Add coins to the sides of the balance and watch the mean move with them.</p>
       <div class="lines" dir="ltr">
-        <div>Start with 2, 4, 12, 18. The sum is 36 and there are 4 values, so the mean is <b>9</b>. The dots balance at 9.</div>
-        <div>Move a dot from 12 to 8: the set becomes 2, 4, 8, 18. The sum is 32, so the mean is <b>8</b>. It moved left with the dot.</div>
-        <div>Move a dot from 18 to 10: the set becomes 2, 4, 12, 10. The sum is 28, so the mean is <b>7</b>. The balance point follows the data, not the middle of the line.</div>
+        <div><b>2 and 18:</b> the total is 20 and there are 2 values, so the mean is <b>10</b>. The balance point sits at 10.</div>
+        <div><b>Add 4:</b> 2, 4, 18 &rarr; total 24, 3 values, mean <b>8</b>. The mean moved left, toward the new coin.</div>
+        <div><b>Add 12:</b> 2, 4, 12, 18 &rarr; total 36, 4 values, mean <b>9</b>. The balance point followed the data.</div>
       </div>
-      <div class="note">The mean is <b>not</b> always one of the values in the data set. It can be a fraction, and it can sit between two dots.<span class="tip">المتوسط مش لازم يكون من ضمن الأرقام، ممكن يطلع كسر</span></div>
+      <h2 style="margin-top:18px">Why it balances</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Example:</b> the dot plot shows 7, 6, 3, 3, 1. The total is 20 and there are 5 values, so the mean is <b>4</b>.</div>
+        <div>The distances from 4 are 3, 2, 1, 1 and 3: the total distance on the left equals the total distance on the right.</div>
+        <div>That is what makes 4 the balance point of this dot plot.</div>
+      </div>
+      <div class="note">The mean is <b>not</b> always one of the values in the set, and it does not have to be a whole number.<span class="tip">المتوسط مش لازم يكون من ضمن الأرقام، وممكن يطلع كسر</span></div>
     </section>
 
     <!-- lesson 2 -->
@@ -586,11 +533,11 @@ footer .ph{color:#E4CE9B}
       <h2>Computing the Mean and Finding a Missing Value</h2>
       <p class="lead">To find the mean: add all the values, then divide by how many values there are. Two steps, every time.<span class="tip">اجمع كل القيم الأول، وبعدين اقسم على عددها</span></p>
       <div class="lines" dir="ltr">
-        <div><b>Example 1:</b> 25 pens shared equally between 5 students &rarr; 25 &divide; 5 = <b>5</b> pens each.</div>
-        <div><b>Example 2:</b> 48 marbles shared equally between 6 children &rarr; 48 &divide; 6 = <b>8</b> marbles each.</div>
-        <div><b>Example 3:</b> the mean of 4, 11, 16, 20 &rarr; sum 51, count 4, mean = 51 &divide; 4 = <b>12.75</b> (that is 12&#190;).</div>
+        <div><b>Pens:</b> 6 + 7 + 2 + 3 + 7 = 25 pens shared equally between 5 students &rarr; 25 &divide; 5 = <b>5</b> pens each.</div>
+        <div><b>Marbles:</b> 8 + 9 + 12 + 7 + 3 + 9 = 48 marbles shared equally between 6 children &rarr; 48 &divide; 6 = <b>8</b> marbles each.</div>
+        <div><b>Four values:</b> the mean of 4, 11, 16, 20 &rarr; 51 &divide; 4 = <b>12&#190;</b> (that is 12.75).</div>
       </div>
-      <h2 style="margin-top:18px">Mean from a graph</h2>
+      <h2 style="margin-top:18px">The mean from a graph</h2>
       <p class="muted">Read every value off the graph first, then add and divide.</p>
       <div class="lines" dir="ltr">
         <div>Dot plot a &rarr; the mean is <b>6</b></div>
@@ -598,67 +545,68 @@ footer .ph{color:#E4CE9B}
         <div>Dot plot c &rarr; the mean is <b>7</b></div>
         <div>Dot plot d &rarr; the mean is <b>7</b></div>
       </div>
-      <h2 style="margin-top:18px">Practice</h2>
+      <h2 style="margin-top:18px">Book exercises</h2>
       <div class="lines" dir="ltr">
-        <div>a) the mean of 30, 34, 38, 40, 38 &rarr; 180 &divide; 5 = <b>36</b></div>
-        <div>b) the mean of 12, 14, 15, 17 &rarr; 58 &divide; 4 = <b>14.5</b></div>
-        <div>c) the mean of 3, 3, 4, 7 &rarr; 17 &divide; 4 = <b>4.25</b></div>
-        <div>d) the mean of 62, 74, 68, 76 &rarr; 280 &divide; 4 = <b>70</b></div>
+        <div>a) 40, 38, 36, 34, 32 &rarr; 180 &divide; 5 = <b>36</b></div>
+        <div>b) 25, 12, 3, 18 &rarr; 58 &divide; 4 = <b>14.5</b></div>
+        <div>c) 3, 3, 5, 7, 2, 4, 7, 3 &rarr; 34 &divide; 8 = <b>4.25</b></div>
+        <div>d) 52, 98, 60 &rarr; 210 &divide; 3 = <b>70</b></div>
       </div>
       <h2 style="margin-top:18px">Finding a missing value</h2>
-      <p class="muted">Work backwards: multiply the mean by the count to get the total, then subtract the values you know.</p>
+      <p class="muted">Work backwards: multiply the mean by the number of values to get the total, then subtract the values you know.</p>
       <div class="lines" dir="ltr">
-        <div>6, 7, x, 3, 3 with mean 5 &rarr; total 5 &times; 5 = 25, known values 19, so <b>x = 6</b></div>
-        <div>6, x, 7, 9, 7, 8 with mean 7 &rarr; total 7 &times; 6 = 42, known values 37, so <b>x = 5</b></div>
-        <div>x, 5, 4, 9, 8 with mean 6 &rarr; total 6 &times; 5 = 30, known values 26, so <b>x = 4</b></div>
+        <div>6, 7, x, 3, 3 with mean 5 &rarr; total 5 &times; 5 = 25, the known values add to 19, so <b>x = 6</b>.</div>
+        <div>a) 6, x, 7, 9, 7, 8 with mean 7 &rarr; total 42, known 37, so <b>x = 5</b></div>
+        <div>b) x, 5, 4, 9, 8 with mean 6 &rarr; total 30, known 26, so <b>x = 4</b></div>
       </div>
-      <div class="note">Mean &times; count = total. That one line turns any missing-value question into a subtraction.<span class="tip">المتوسط × العدد = المجموع، وبعدين اطرح اللي انت عارفه</span></div>
+      <div class="note">The book prints <b>x = 4</b> for the first one, because it counts the set as 4 values (x + 16 = 20). The set has five values, so a mean of 5 gives x = 6. Use the total line below and check which count your question uses.<span class="tip">الكتاب كتب x = 4 لأنه عدّ الأرقام ٤ بدل ٥. الطريقة الصح: المتوسط × العدد = المجموع</span></div>
+      <div class="note"><b>Mean &times; number of values = sum.</b> That one line turns any missing-value question into a subtraction.<span class="tip">المتوسط × العدد = المجموع، وبعدين اطرح اللي انت عارفه</span></div>
     </section>
 
     <!-- lesson 3 -->
     <section class="card">
       <div class="kicker">Lesson 3 &middot; Concept 7.1</div>
       <h2>Mode, Outliers, and Choosing Mean or Median</h2>
-      <p class="lead">The <b>mode</b> is the value that appears most often. An <b>outlier</b> is a value far away from the rest of the data, and it decides whether the mean or the median describes the data better.<span class="tip">المنوال هو الرقم اللي بيتكرر أكتر، والشاذ هو الرقم البعيد عن الباقي</span></p>
+      <p class="lead">The <b>mode</b> is the value that appears most often. An <b>outlier</b> is a value that is far away from the rest of the data, and it decides whether the mean or the median describes the data better.<span class="tip">المنوال هو الرقم اللي بيتكرر أكتر، والشاذ هو الرقم البعيد عن الباقي</span></p>
       <div class="lines" dir="ltr">
-        <div><b>A data set can have one mode</b> &mdash; 2, 3, 3, 5, 8 &rarr; mode 3.</div>
-        <div><b>More than one mode</b> &mdash; 10, 13, 8, 10, 13 &rarr; modes 10 and 13.</div>
-        <div><b>No mode</b> &mdash; when every value appears the same number of times.</div>
-        <div><b>The mode of categorical data</b> is the category that appears most often, such as the most chosen means of transport.</div>
+        <div><b>One mode:</b> 6, 8, 3, 8, 5, 8, 3 &rarr; mode <b>8</b> (it appears three times).</div>
+        <div><b>More than one mode:</b> 10, 13, 8, 10, 13 &rarr; modes <b>10 and 13</b>.</div>
+        <div><b>No mode:</b> when every value appears the same number of times.</div>
+        <div><b>Categorical data:</b> the mode is the category that appears most often, such as the most used way of travelling to school.</div>
       </div>
-      <h2 style="margin-top:18px">Mode practice</h2>
+      <h2 style="margin-top:18px">Book exercises: find the mode</h2>
       <div class="lines" dir="ltr">
         <div>a) 8, 8, 6, 4, 8, 2 &rarr; <b>8</b></div>
         <div>b) 7, 7, 7, 9, 9, 4 &rarr; <b>7</b></div>
-        <div>c) the most frequent way of travelling to school &rarr; the category <b>plane</b> if it is the one repeated most</div>
+        <div>c) car, plane, bus, bike, plane &rarr; <b>plane</b></div>
         <div>d) 2, 2, 3, 4, 5 &rarr; <b>2</b></div>
         <div>e) 1, 2, 3, 4, 5 &rarr; <b>no mode</b></div>
         <div>f) 12, 12, 11, 13, 12, 14 &rarr; <b>12</b></div>
         <div>g) 10, 13, 10, 13, 8 &rarr; <b>10 and 13</b></div>
       </div>
+      <h2 style="margin-top:18px">Outliers: find them</h2>
+      <div class="lines" dir="ltr">
+        <div>a) 6, 8, 7, 5, 19 &rarr; outlier <b>19</b></div>
+        <div>b) 16, 17, 15, 18, 2 &rarr; outlier <b>2</b></div>
+        <div>c) 3, 2, 5, 6, 4, 5 &rarr; <b>no outlier</b></div>
+        <div>d) 24, 25, 3, 2, 27, 22 &rarr; outliers <b>2 and 3</b></div>
+        <div>e) 122, 118, 120, 119, 124 &rarr; <b>no outlier</b></div>
+        <div>f) 55, 65, 58, 11, 69 &rarr; outlier <b>11</b></div>
+      </div>
       <h2 style="margin-top:18px">Outliers change the mean, not the median</h2>
       <div class="lines" dir="ltr">
         <div><b>The set:</b> 10, 12, 12, 15, 12, 16, 14 &rarr; the mean is <b>13</b> and the median is <b>12</b>.</div>
-        <div><b>Replace 16 with 56:</b> 10, 12, 12, 15, 12, 58, 14 &rarr; the mean becomes <b>19</b>, the median stays <b>12</b>.</div>
+        <div><b>Replace 16 with 58:</b> 10, 12, 12, 15, 12, 58, 14 &rarr; the mean becomes <b>19</b>, the median stays <b>12</b>.</div>
         <div><b>Replace 10 with 3:</b> 3, 12, 12, 15, 12, 16, 14 &rarr; the mean becomes <b>12</b>, the median stays <b>12</b>.</div>
       </div>
-      <div class="note">The mean <b>is affected</b> by outliers: it increases when the outlier is greater than the other values, and decreases when it is smaller. The median <b>is not affected</b>.<span class="tip">الشاذ بيحرك المتوسط، لكن الوسيط بيفضل ثابت</span></div>
+      <div class="note">The mean <b>is affected</b> by an outlier: it increases when the outlier is greater than the other values, and decreases when it is smaller. The median <b>is not affected</b>.<span class="tip">الشاذ بيحرك المتوسط، لكن الوسيط بيفضل زي ما هو</span></div>
       <h2 style="margin-top:18px">Which measure of center to use?</h2>
       <div class="lines" dir="ltr">
         <div>Data with outliers on one side &rarr; use the <b>median</b>.</div>
         <div>Data with no outliers &rarr; use the <b>mean</b>.</div>
-        <div>Dot plot <b>skewed to one side</b> &rarr; the <b>median</b> is the best choice.</div>
-        <div>Dot plot <b>evenly distributed</b> &rarr; the <b>mean</b> is the best choice.</div>
+        <div>Dot plot <b>skewed to one side</b> &rarr; the <b>median</b>.</div>
+        <div>Dot plot <b>evenly distributed</b> &rarr; the <b>mean</b>.</div>
         <div>Dot plot <b>symmetrical</b> &rarr; <b>either</b> the mean or the median.</div>
-      </div>
-      <h2 style="margin-top:18px">Outlier practice</h2>
-      <div class="lines" dir="ltr">
-        <div>a) 6, 8, 7, 5, 19 &rarr; outlier <b>19</b></div>
-        <div>b) 16, 17, 15, 18, 2 &rarr; outlier <b>2</b></div>
-        <div>c) 4, 5, 6, 7, 8 &rarr; <b>no outlier</b></div>
-        <div>d) 24, 25, 3, 2, 27, 22 &rarr; outliers <b>2 and 3</b></div>
-        <div>e) 9, 10, 11, 12 &rarr; <b>no outlier</b></div>
-        <div>f) 11, 12, 13, 12, 11, 12 &rarr; <b>no outlier</b> (12 is just the mode)</div>
       </div>
     </section>
 
@@ -668,34 +616,71 @@ footer .ph{color:#E4CE9B}
       <h2>Exploring the Range</h2>
       <p class="lead">A <b>measure of variability</b> is a single value that shows how spread out a data set is. The <b>range</b> is the amount of spread among all the data collected.<span class="tip">المدى بيقيس إزاي البيانات متفرقة، وهو أكبر قيمة ناقص أصغر قيمة</span></p>
       <div class="lines" dir="ltr">
-        <div><b>The Range = The Maximum Value &minus; The Minimum Value</b></div>
+        <div><b>The range = the maximum value &minus; the minimum value</b></div>
         <div><b>Example:</b> the range of 6, 3, 7, 2, 9, 5 is 9 &minus; 2 = <b>7</b>.</div>
       </div>
       <h2 style="margin-top:18px">Finding the range from a graph</h2>
       <div class="lines" dir="ltr">
         <div>It is easier with a <b>dot plot</b> or a <b>box plot</b>, because each one shows the greatest and the least value.</div>
-        <div>Box plot a &rarr; range = 14 &minus; 4 = <b>10</b></div>
-        <div>Dot plot b &rarr; range = 34 &minus; 26 = <b>8</b></div>
+        <div>Box plot &rarr; range = 14 &minus; 4 = <b>10</b></div>
+        <div>Dot plot &rarr; range = 34 &minus; 26 = <b>8</b></div>
         <div>A <b>histogram</b> does not show individual data points, so the range cannot be found from it.</div>
         <div>A <b>table</b> can be trickier, because the values are not ordered from smallest to largest.</div>
+        <div><b>Nour&rsquo;s quiz scores:</b> 18, 15, 17, 20, 18, 19, 18, 15 &rarr; 20 &minus; 15 = <b>5</b></div>
       </div>
-      <h2 style="margin-top:18px">Range practice</h2>
+      <h2 style="margin-top:18px">Book exercises: find the range</h2>
       <div class="lines" dir="ltr">
         <div>a) 6, 3, 5, 9, 2, 2 &rarr; 9 &minus; 2 = <b>7</b></div>
         <div>b) 25, 36, 75, 15, 36, 14 &rarr; 75 &minus; 14 = <b>61</b></div>
         <div>c) 9, 25, 78, 6, 14 &rarr; 78 &minus; 6 = <b>72</b></div>
         <div>d) 5, 2, 7, 13, 9, 12 &rarr; 13 &minus; 2 = <b>11</b></div>
         <div>e) 55, 40, 12, 11, 45 &rarr; 55 &minus; 11 = <b>44</b></div>
-        <div>f) Nour&rsquo;s quiz scores 18, 15, 17, 20, 18, 19, 18, 15 &rarr; 20 &minus; 15 = <b>5</b></div>
-        <div>g) temperatures 25, 28, 30, 22, 24, 26, 25 &rarr; 30 &minus; 22 = <b>8</b></div>
-        <div>h) Hatem&rsquo;s study hours 4, 5, 6, 3, 5 &rarr; 6 &minus; 3 = <b>3</b></div>
       </div>
-      <h2 style="margin-top:18px">Outliers and range</h2>
+      <h2 style="margin-top:18px">Range from graphs and tables</h2>
       <div class="lines" dir="ltr">
-        <div><b>Running club ages</b> &rarr; range 40 &minus; 15 = <b>25</b>, median <b>25</b>. The range describes the data well.</div>
-        <div><b>Hiking club ages</b> &rarr; range 60 &minus; 10 = <b>50</b>, median <b>20.5</b>. One outlier makes the range huge while most members are much younger.</div>
+        <div>a) box plot &rarr; 19 &minus; 10 = <b>9</b></div>
+        <div>b) dot plot &rarr; 10 &minus; 1 = <b>9</b></div>
+        <div>c) box plot &rarr; 18 &minus; 9 = <b>9</b></div>
+        <div>d) dot plot &rarr; 30 &minus; 20 = <b>10</b></div>
+        <div><b>Hatem&rsquo;s study hours</b> 4, 5, 6, 3, 5 &rarr; 6 &minus; 3 = <b>3</b></div>
       </div>
-      <div class="note">The range <b>is affected</b> by outliers. So when the data has outliers, read the range together with the median.<span class="tip">المدى بيتأثر بالشاذ، فاقرأه مع الوسيط</span></div>
+      <div class="note">The book prints the temperature range as 30 &minus; 20 = 10, but 20 is not in that table (the lowest day is Tuesday, 22). The table&rsquo;s own numbers give 30 &minus; 22 = <b>8</b>.<span class="tip">الكتاب كتب 20 وهي مش موجودة في الجدول. أقل قيمة في الجدول 22، فالمدى 8</span></div>
+      <h2 style="margin-top:18px">Outliers and the range</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Running club ages:</b> range 40 &minus; 15 = <b>25</b>, median <b>25</b>.</div>
+        <div><b>Hiking club ages:</b> range 60 &minus; 10 = <b>50</b>, median <b>20.5</b>.</div>
+        <div>One outlier makes the range huge while most members are close in age, so the range describes the running club well and the hiking club badly.</div>
+      </div>
+      <div class="note">The range <b>is affected</b> by outliers. When the data has outliers, read the range together with the median.<span class="tip">المدى بيتأثر بالشاذ، فاقرأه مع الوسيط</span></div>
+    </section>
+
+    <section class="card" id="summary">
+      <div class="kicker">Unit 7 summary &middot; كل الوحدة في صفحة</div>
+      <h2>Summary card</h2>
+      <p class="lead">Center tells you what is typical, spread tells you how far the data travels.<span class="tip">النزعة المركزية بتقولك الرقم النموذجي، والمدى بيقولك البيانات متفرقة قد إيه</span></p>
+
+      <h2 style="margin-top:18px">Measures of central tendency</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Mean:</b> sum &divide; number of values. It is the balance point of the data.</div>
+        <div><b>Median:</b> the middle value after arranging the data in order; with an even count, half the sum of the two middle values.</div>
+        <div><b>Mode:</b> the value that appears most often. There can be one, more than one, or none.</div>
+        <div><b>Missing value:</b> mean &times; number of values = sum, then subtract the values you know.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Outliers</h2>
+      <div class="lines" dir="ltr">
+        <div>An <b>outlier</b> is a value far from the rest of the data.</div>
+        <div>An outlier <b>moves the mean</b> and leaves the <b>median</b> almost unchanged.</div>
+        <div>Outliers present &rarr; report the <b>median</b>. No outliers &rarr; the <b>mean</b> is fine. Symmetrical data &rarr; either one.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Measures of variability</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Range = maximum &minus; minimum.</b></div>
+        <div>Read the range straight off a <b>dot plot</b> or a <b>box plot</b>; a <b>histogram</b> groups the data, so it cannot give the range.</div>
+        <div>The range <b>is affected</b> by outliers, so quote it with the median when the data is skewed.</div>
+      </div>
+      <div class="note"><b>One line to remember:</b> the mean is built from the total, so anything that changes the total changes the mean.<span class="tip">المتوسط مبني على المجموع، فأي رقم شاذ بيغيّره</span></div>
     </section>
     <!-- snap your work -->
     <section class="card" id="snap">
@@ -726,7 +711,7 @@ footer .ph{color:#E4CE9B}
     <section class="card quiz" id="quiz">
       <h2>Unit 7 Quiz</h2>
       <div class="quiz-top">
-        <span class="qcount" id="qcount">0 / 10 answered</span>
+        <span class="qcount" id="qcount">0 / 20 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
@@ -743,7 +728,7 @@ footer .ph{color:#E4CE9B}
             <circle id="ringbar" cx="43" cy="43" r="34" fill="none" stroke="#C6A15B" stroke-width="7"
                     stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
           </svg>
-          <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
+          <div class="val"><b id="scoreval">0/20</b><span>SCORE</span></div>
         </div>
         <div class="score-txt">
           <h3 id="restitle">Your result</h3>
@@ -1067,124 +1052,244 @@ footer .ph{color:#E4CE9B}
   /* ================= quiz data ================= */
     var QUIZ = [
     {
-        "q": "The mean of the values 6, 9, 11, 14 is ...",
+        "q": "The mean of the values 45, 15, 40, 70, 80 is ...",
         "opts": [
+            "40",
+            "50",
+            "60",
+            "70"
+        ],
+        "correct": 1,
+        "m": "45 + 15 + 40 + 70 + 80 = 250, and 250 &divide; 5 = 50.",
+        "a": "Add first, divide by the number of values second."
+    },
+    {
+        "q": "The mean of the values 12, 15, x, 8 is 10. The value of x is ...",
+        "opts": [
+            "5",
             "8",
-            "9",
             "10",
             "12"
         ],
-        "correct": 2,
-        "m": "The sum is 6 + 9 + 11 + 14 = 40, and 40 &divide; 4 = 10.",
-        "a": "Add all the values, then divide by how many there are."
+        "correct": 0,
+        "m": "The total is 10 &times; 4 = 40, and 12 + 15 + 8 = 35, so x = 5.",
+        "a": "Mean &times; number of values gives the total."
     },
     {
-        "q": "The mean of the values 2, 4, 12, 18 is ...",
+        "q": "The sum of 8 values is 48. Their mean is ...",
         "opts": [
-            "6",
-            "9",
-            "12",
-            "18"
-        ],
-        "correct": 1,
-        "m": "The sum is 36, and 36 &divide; 4 = 9. The dots balance at 9.",
-        "a": "The mean is the balance point of the data."
-    },
-    {
-        "q": "The values 6, 7, x, 3, 3 have a mean of 5. The value of x is ...",
-        "opts": [
-            "3",
             "4",
             "6",
-            "7"
-        ],
-        "correct": 2,
-        "m": "The total is 5 &times; 5 = 25. The known values add to 19, so x = 25 &minus; 19 = 6.",
-        "a": "Mean &times; count gives the total; then subtract what you know."
-    },
-    {
-        "q": "Which measure of central tendency is affected by outliers?",
-        "opts": [
-            "the median",
-            "the mode",
-            "the mean",
-            "the range of the middle values"
-        ],
-        "correct": 2,
-        "m": "An outlier pulls the total, and the total is what the mean is built from.",
-        "a": "The measure built from the total is the one an outlier moves."
-    },
-    {
-        "q": "Which measure of central tendency is NOT affected by outliers?",
-        "opts": [
-            "the mean",
-            "the median",
-            "the total",
-            "the sum of the values"
+            "8",
+            "48"
         ],
         "correct": 1,
-        "m": "The median only depends on the middle position, so a far value does not move it.",
-        "a": "Position in the ordered list, not size, decides the median."
+        "m": "48 &divide; 8 = 6.",
+        "a": "The mean is the sum shared equally between the values."
+    },
+    {
+        "q": "The sum of a set of values is 36 and their mean is 6. The number of values is ...",
+        "opts": [
+            "5",
+            "6",
+            "7",
+            "36"
+        ],
+        "correct": 1,
+        "m": "36 &divide; 6 = 6 values.",
+        "a": "Sum &divide; mean gives the count."
+    },
+    {
+        "q": "The mean of 9 values is 5. Their sum is ...",
+        "opts": [
+            "14",
+            "45",
+            "54",
+            "95"
+        ],
+        "correct": 1,
+        "m": "5 &times; 9 = 45.",
+        "a": "Sum = mean &times; number of values."
+    },
+    {
+        "q": "The mode of the values 2, 6, 7, 23, 2, 1, 8 is ...",
+        "opts": [
+            "1",
+            "2",
+            "7",
+            "23"
+        ],
+        "correct": 1,
+        "m": "2 appears twice and every other value appears once.",
+        "a": "The mode is the value that repeats most."
+    },
+    {
+        "q": "The median of the values 2, 6, 7, 23, 2, 1, 8 is ...",
+        "opts": [
+            "2",
+            "6",
+            "7",
+            "8"
+        ],
+        "correct": 1,
+        "m": "In order: 1, 2, 2, 6, 7, 8, 23. The middle value, the fourth of seven, is 6.",
+        "a": "Arrange the values in order before you look for the middle."
+    },
+    {
+        "q": "The mean of the values 2, 6, 7, 23, 2, 1, 8 is ...",
+        "opts": [
+            "6",
+            "7",
+            "7.5",
+            "8"
+        ],
+        "correct": 1,
+        "m": "2 + 6 + 7 + 23 + 2 + 1 + 8 = 49, and 49 &divide; 7 = 7.",
+        "a": "One large value raises the total, so it raises the mean."
+    },
+    {
+        "q": "The outlier in the values 2, 6, 7, 23, 2, 1, 8 is ...",
+        "opts": [
+            "1",
+            "2",
+            "8",
+            "23"
+        ],
+        "correct": 3,
+        "m": "23 is far above every other value, which all sit between 1 and 8.",
+        "a": "An outlier is far away from the rest of the data."
+    },
+    {
+        "q": "The range of the values 12, 16, 2, 15, 12, 14, 13 is ...",
+        "opts": [
+            "12",
+            "13",
+            "14",
+            "16"
+        ],
+        "correct": 2,
+        "m": "The maximum is 16 and the minimum is 2, so the range is 16 &minus; 2 = 14.",
+        "a": "Range = maximum &minus; minimum."
+    },
+    {
+        "q": "The mode of the values 12, 16, 2, 15, 12, 14, 13 is ...",
+        "opts": [
+            "2",
+            "12",
+            "13",
+            "14"
+        ],
+        "correct": 1,
+        "m": "12 appears twice, and every other value appears once.",
+        "a": "Count how many times each value appears."
+    },
+    {
+        "q": "The median of the values 12, 16, 2, 15, 12, 14, 13 is ...",
+        "opts": [
+            "12",
+            "13",
+            "14",
+            "15"
+        ],
+        "correct": 1,
+        "m": "In order: 2, 12, 12, 13, 14, 15, 16. The middle value is 13.",
+        "a": "Order the values first, then take the middle one."
+    },
+    {
+        "q": "The mean of the values 12, 16, 2, 15, 12, 14, 13 is ...",
+        "opts": [
+            "12",
+            "13",
+            "14",
+            "15"
+        ],
+        "correct": 0,
+        "m": "The sum is 84 and there are 7 values, so 84 &divide; 7 = 12.",
+        "a": "Divide the total by how many values there are."
+    },
+    {
+        "q": "In the values 12, 16, 2, 15, 12, 14, 13, the outlier is ...",
+        "opts": [
+            "2",
+            "12",
+            "13",
+            "16"
+        ],
+        "correct": 0,
+        "m": "2 sits far below every other value.",
+        "a": "Look for the value that is far from the group."
+    },
+    {
+        "q": "The range of the values 6, 3, 5, 9, 2, 2 is ...",
+        "opts": [
+            "2",
+            "5",
+            "7",
+            "9"
+        ],
+        "correct": 2,
+        "m": "9 &minus; 2 = 7.",
+        "a": "Find the largest and the smallest value first."
     },
     {
         "q": "The range of the values 25, 36, 75, 15, 36, 14 is ...",
         "opts": [
+            "36",
             "50",
-            "60",
             "61",
             "75"
         ],
         "correct": 2,
-        "m": "The largest value is 75 and the smallest is 14, so the range is 75 &minus; 14 = 61.",
-        "a": "Largest minus smallest, not largest alone."
+        "m": "75 &minus; 14 = 61.",
+        "a": "The range uses only the two extreme values."
     },
     {
-        "q": "The range of the values 55, 40, 12, 11, 45 is ...",
+        "q": "The students travel by car, plane, bus, bike and plane. The mode is ...",
         "opts": [
-            "34",
-            "43",
-            "44",
-            "55"
-        ],
-        "correct": 2,
-        "m": "The largest is 55 and the smallest is 11, so the range is 55 &minus; 11 = 44.",
-        "a": "Find the smallest value first, even if it is written in the middle."
-    },
-    {
-        "q": "The mode of the values 10, 13, 8, 10, 13, 8, 10 is ...",
-        "opts": [
-            "8",
-            "10",
-            "11",
-            "13"
+            "car",
+            "plane",
+            "bus",
+            "bike"
         ],
         "correct": 1,
-        "m": "10 appears three times, 13 twice and 8 twice, so the mode is 10.",
-        "a": "Count how many times each value appears."
+        "m": "plane appears twice and each other answer once, so it is the mode.",
+        "a": "The mode of categorical data is the most frequent category."
     },
     {
-        "q": "A data set in which every value appears exactly once has ...",
+        "q": "The outliers in the values 24, 25, 3, 2, 27, 22 are ...",
         "opts": [
-            "one mode",
-            "two modes",
-            "no mode",
-            "a mode of zero"
+            "2 and 3",
+            "24 and 27",
+            "22 and 24",
+            "there are none"
         ],
-        "correct": 2,
-        "m": "No value appears more often than the others, so there is no mode.",
-        "a": "A mode needs a value that repeats most."
+        "correct": 0,
+        "m": "2 and 3 sit far below the group, which runs from 22 to 27.",
+        "a": "A set can have more than one outlier."
     },
     {
-        "q": "A dot plot is skewed to one side because of one outlier. The best measure of center is ...",
+        "q": "The mean of the values 4, 11, 16, 20 is ...",
         "opts": [
-            "the mean",
-            "the median",
-            "the range",
-            "the total"
+            "12",
+            "12.75",
+            "13",
+            "51"
         ],
         "correct": 1,
-        "m": "Skewed data has outliers on one side, and the median is not affected by them.",
-        "a": "Skewed to one side points to the measure outliers cannot move."
+        "m": "51 &divide; 4 = 12.75, which is 12&#190;.",
+        "a": "A mean does not have to be a whole number."
+    },
+    {
+        "q": "The mean of the values x, 5, 4, 9, 8 is 6. The value of x is ...",
+        "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+        ],
+        "correct": 1,
+        "m": "The total is 6 &times; 5 = 30, and 5 + 4 + 9 + 8 = 26, so x = 4.",
+        "a": "Multiply the mean by the count to get the total."
     }
 ];
 
