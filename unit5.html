@@ -452,64 +452,6 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast svg{vertical-align:-2px;margin-inline-end:5px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-body{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-     font-size:15.5px;line-height:1.9;color:#12211F;background:#F5F1E8;letter-spacing:0}
-.app{max-width:700px;background:#F5F1E8;padding-bottom:56px}
-.brand{padding:0;border-bottom:1px solid rgba(15,61,62,.10);border-radius:0;overflow:visible;position:sticky;top:0;z-index:60;width:100vw;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 350px))}
-.brand::after{display:none}
-.brand-row{padding:13px 0;gap:11px;align-items:center}
-.mark{width:34px;height:34px;border-radius:11px;font-size:17px;border:0}
-.brand-name{font-size:13px;font-weight:600;letter-spacing:.005em}
-.brand-sub{font-size:10px;letter-spacing:.16em;margin-top:2px}
-.brand-strip{margin-top:0;padding:0 0 12px;gap:7px;font-size:11px}
-.brand-strip>span:not(.sep):not(.strip-end){background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-     padding:4px 9px;border-radius:999px;line-height:1.4}
-.brand-strip .sep{display:none}
-.brand-strip .live{background:transparent;border:0;padding:0}
-.strip-end{margin-inline-start:auto}
-.card{background:#fff;border:1px solid rgba(15,61,62,.08);border-radius:20px;
-      box-shadow:0 3px 14px rgba(15,61,62,.045);padding:22px 20px;margin-bottom:14px}
-.kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#155B58;
-        background:#EFF5F3;border:1px solid #DFEAE7;padding:5px 11px;border-radius:999px;margin-bottom:14px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-h2{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;gap:9px}
-h3{font-size:15.5px;font-weight:700;letter-spacing:-.005em}
-.ar-title{font-size:14px;color:#5F6F6D;margin:0 0 16px}
-.lead{font-size:15.5px;line-height:1.95;color:#2C3A38}
-p{color:#2C3A38}
-b,strong{color:#0F1E1D}
-.chip{font-size:11.5px;font-weight:600;color:#3F5451;background:#F6F8F7;border:1px solid rgba(15,61,62,.09);
-      padding:5px 11px;border-radius:999px}
-.meta-row{gap:6px}
-.note{background:linear-gradient(180deg,#FCF8EF,#F8F2E4);border:1px solid #ECE0C8;border-radius:16px;color:#4A3F2A;font-size:13.5px}
-.tip{color:#8A7A57}
-.muted{color:#5F6F6D}
-.opts{gap:9px}
-.opt{border:1px solid rgba(15,61,62,.10);background:#fff;border-radius:14px;padding:12px 14px;
-     font-size:14px;font-weight:600;color:#22312F;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
-.opt:hover{border-color:rgba(15,61,62,.22);box-shadow:0 4px 14px rgba(15,61,62,.07)}
-.reveal-btn{border-radius:999px;padding:9px 16px;font-size:12.5px;border-color:rgba(15,61,62,.16)}
-.cta{border-radius:999px;padding:14px 32px;font-size:15px;letter-spacing:.01em}
-a{color:#155B58}
-footer{background:#071426;color:rgba(255,255,255,.62);margin-top:26px;padding:26px 20px;text-align:center}
-footer .fn{color:#fff;font-weight:600}
-footer .ph{color:#E4CE9B}
-@media(max-width:560px){
-  .app{max-width:none}
-  h1{font-size:26px} h2{font-size:19px}
-  .card{padding:20px 17px;border-radius:18px}
-}
-
-.brand{background:rgba(7,20,38,.96);backdrop-filter:saturate(1.2) blur(12px);color:#fff;border-bottom:1px solid rgba(228,206,155,.25)}
-.mark{background:linear-gradient(160deg,#F2E2B9,#C6A15B);color:#0B1B33}
-.brand-name{color:#fff}
-.brand-sub{color:#E4CE9B}
-.brand-strip{color:rgba(255,255,255,.75)}
-
-</style>
 </head>
 <body>
 <div class="app">
@@ -556,7 +498,7 @@ footer .ph{color:#E4CE9B}
       <div class="meta-row">
         <span class="chip">Two variables</span>
         <span class="chip">4 lessons</span>
-        <span class="chip">10-question quiz</span>
+        <span class="chip">20-question quiz</span>
       </div>
     </section>
 
@@ -662,6 +604,89 @@ footer .ph{color:#E4CE9B}
       </div>
       <div class="note"><b>Read a point as (x, y):</b> the first number is the input on the horizontal axis, the second is the output on the vertical axis.<span class="tip">النقطة (x, y): الأول مدخل والتاني مخرج</span></div>
     </section>
+
+    <!-- book exercises: tickets and savings -->
+    <section class="card">
+      <div class="kicker">Book exercises &middot; Lessons 1&amp;2</div>
+      <h2>Two more relationships from the book</h2>
+      <p class="lead">In the amusement park you buy tickets and use them in the games. Each game costs a different number of tickets, and the total depends on how many times you ride.<span class="tip">عدد التذاكر بيعتمد على عدد المرات</span></p>
+
+      <h2 style="margin-top:18px">Exercise &middot; tickets for the games</h2>
+      <p class="muted">x = the number of times you ride a game, y = the total number of tickets.</p>
+      <div class="lines" dir="ltr">
+        <div><b>Ferris Wheel</b> &nbsp;3 tickets a ride &nbsp;&rarr;&nbsp; <b>y = 3x</b> &nbsp;&middot;&nbsp; 8 rides: 3 &times; 8 = <b>24</b> tickets</div>
+        <div><b>Swing</b> &nbsp;4 tickets a ride &nbsp;&rarr;&nbsp; <b>y = 4x</b> &nbsp;&middot;&nbsp; 8 rides: 4 &times; 8 = <b>32</b> tickets</div>
+        <div><b>Roller Coaster</b> &nbsp;6 tickets a ride &nbsp;&rarr;&nbsp; <b>y = 6x</b> &nbsp;&middot;&nbsp; 8 rides: 6 &times; 8 = <b>48</b> tickets</div>
+        <div><b>Rotary Cars</b> &nbsp;8 tickets a ride &nbsp;&rarr;&nbsp; <b>y = 8x</b> &nbsp;&middot;&nbsp; 8 rides: 8 &times; 8 = <b>64</b> tickets</div>
+      </div>
+      <div class="note">The number of rides is the <b>independent</b> variable, the number of tickets is the <b>dependent</b> variable, and the price of one ride is the constant that the rule multiplies by.<span class="tip">عدد المرات مستقل، والتذاكر تابعة</span></div>
+
+      <h2 style="margin-top:18px">Esraa saves every month</h2>
+      <div class="lines" dir="ltr">
+        <div>Esraa saves <b>100 pounds</b> every month. x = number of months, y = total saved &nbsp;&rarr;&nbsp; <b>y = 100x</b></div>
+        <div>independent variable: x (the months) &nbsp;&middot;&nbsp; dependent variable: y (the money saved)</div>
+        <div>After 6 months: 100 &times; 6 = <b>600</b> L.E.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Which depends on which?</h2>
+      <div class="lines" dir="ltr">
+        <div>In y = 12x: independent <b>x</b>, dependent <b>y</b>.</div>
+        <div>The electricity bill depends on the amount of electricity used &nbsp;&rarr;&nbsp; independent: the amount of consumption &nbsp;&middot;&nbsp; dependent: the value of the bill.</div>
+        <div>Hits on a target and the points a player scores &nbsp;&rarr;&nbsp; the points depend on the number of hits, so the hits are independent and the points are dependent.</div>
+      </div>
+    </section>
+
+    <!-- unit summary -->
+    <section class="card" id="summary">
+      <div class="kicker">Unit 5 summary &middot; كل الوحدة في صفحة</div>
+      <h2>Summary card</h2>
+      <p class="lead">Two variables, a rule, an equation, a table and a graph: the same relationship seen five ways.<span class="tip">نفس العلاقة بخمس صور</span></p>
+
+      <h2 style="margin-top:18px">The two variables</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Independent variable:</b> its value is not determined by any other variable, so any value can be assigned to it. It is the <b>input</b>, usually called x.</div>
+        <div><b>Dependent variable:</b> the outcome, determined by the independent variable. It is the <b>output</b>, usually called y.</div>
+        <div><b>Constant:</b> a value that does not change, such as the price of one pen.</div>
+        <div>Ask yourself: which one changes <b>because</b> the other changed? That one is dependent.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Rule to equation</h2>
+      <div class="lines" dir="ltr">
+        <div>Multiply by 3 &nbsp;&rarr;&nbsp; y = 3x &nbsp;&middot;&nbsp; Add 5 &nbsp;&rarr;&nbsp; y = x + 5</div>
+        <div>Divide by 8 &nbsp;&rarr;&nbsp; y = x &divide; 8 &nbsp;&middot;&nbsp; Subtract 7 &nbsp;&rarr;&nbsp; y = x &minus; 7</div>
+        <div>Multiply by 5, then subtract 2 &nbsp;&rarr;&nbsp; y = 5x &minus; 2</div>
+        <div>Add 3, then divide by 7 &nbsp;&rarr;&nbsp; y = (x + 3) &divide; 7</div>
+        <div>Add 1, then multiply by 5 &nbsp;&rarr;&nbsp; y = (x + 1) &times; 5</div>
+      </div>
+      <div class="note"><b>Parentheses:</b> when adding or subtracting comes before multiplying or dividing, put the sum or difference in parentheses.<span class="tip">الجمع أو الطرح قبل الضرب أو القسمة لازم أقواس</span></div>
+
+      <h2 style="margin-top:18px">Table to rule</h2>
+      <div class="lines" dir="ltr">
+        <div>One input and one output are not enough. Compare two or three pairs before you decide the rule.</div>
+        <div>x 1, 3, 5, 7 &nbsp;&middot;&nbsp; y 4, 6, 8, 10 &nbsp;&rarr;&nbsp; y = x + 3</div>
+        <div>x 8, 16, 24, 32 &nbsp;&middot;&nbsp; y 2, 4, 6, 8 &nbsp;&rarr;&nbsp; y = x &divide; 4</div>
+        <div>x 3, 5, 7, 8 &nbsp;&middot;&nbsp; y 10, 16, 22, 25 &nbsp;&rarr;&nbsp; y = 3x + 1</div>
+        <div>x 5, 9, 13, 21 &nbsp;&middot;&nbsp; y 2, 4, 6, 10 &nbsp;&rarr;&nbsp; y = (x &minus; 1) &divide; 2</div>
+      </div>
+
+      <h2 style="margin-top:18px">Equation to a value</h2>
+      <div class="lines" dir="ltr">
+        <div>y = 2x and x = 2.3 &nbsp;&rarr;&nbsp; y = 2 &times; 2.3 = 4.6</div>
+        <div>y = x + 6 and x = 1/5 &nbsp;&rarr;&nbsp; y = 6 1/5</div>
+        <div>y = 3x + 4 and x = 5 &nbsp;&rarr;&nbsp; y = 19</div>
+        <div>y = 5(x + 2) and x = 5 &nbsp;&rarr;&nbsp; y = 35</div>
+      </div>
+
+      <h2 style="margin-top:18px">Graph</h2>
+      <div class="lines" dir="ltr">
+        <div>Independent (input) variable on the <b>x-axis</b>, which is horizontal.</div>
+        <div>Dependent (output) variable on the <b>y-axis</b>, which is vertical.</div>
+        <div>A point is written <b>(x, y)</b>: input first, output second.</div>
+        <div>y = 3x &nbsp;&rarr;&nbsp; (1, 3), (2, 6), (3, 9), (4, 12)</div>
+        <div>y = 50x &nbsp;&rarr;&nbsp; (10, 500), (15, 750), (20, 1000), (30, 1500)</div>
+      </div>
+      <div class="note"><b>Exam habits:</b> name the independent variable first, then the dependent one, then write the equation from the rule, then use it to find the value.<span class="tip">المستقل الأول، بعده التابع، وبعدها المعادلة</span></div>
+    </section>
     <!-- snap your work -->
     <section class="card" id="snap">
       <h2>Show your work</h2>
@@ -691,7 +716,7 @@ footer .ph{color:#E4CE9B}
     <section class="card quiz" id="quiz">
       <h2>Unit 5 Quiz</h2>
       <div class="quiz-top">
-        <span class="qcount" id="qcount">0 / 10 answered</span>
+        <span class="qcount" id="qcount">0 / 20 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
@@ -708,7 +733,7 @@ footer .ph{color:#E4CE9B}
             <circle id="ringbar" cx="43" cy="43" r="34" fill="none" stroke="#C6A15B" stroke-width="7"
                     stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
           </svg>
-          <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
+          <div class="val"><b id="scoreval">0/20</b><span>SCORE</span></div>
         </div>
         <div class="score-txt">
           <h3 id="restitle">Your result</h3>
@@ -1032,124 +1057,244 @@ footer .ph{color:#E4CE9B}
   /* ================= quiz data ================= */
     var QUIZ = [
     {
-        "q": "In the equation y = 12x, the independent variable is ...",
+        "q": "The price of one kilogram of bananas is 9 pounds and x kilograms cost y pounds. The equation is ...",
         "opts": [
-            "y",
-            "x",
-            "12",
-            "12x"
-        ],
-        "correct": 1,
-        "m": "x is the input you choose, so it is independent; y depends on it.",
-        "a": "The independent variable is the input."
-    },
-    {
-        "q": "If the value of the electricity bill depends on the amount of electricity consumption, the independent variable is ...",
-        "opts": [
-            "the value of the electricity bill",
-            "the amount of consumption",
-            "the price of one unit",
-            "the month"
-        ],
-        "correct": 1,
-        "m": "The bill depends on how much electricity was used, so consumption is independent.",
-        "a": "The variable that the other one depends on is independent."
-    },
-    {
-        "q": "Esraa saves 100 pounds every month. The equation for the money saved y after x months is ...",
-        "opts": [
-            "y = 100 + x",
-            "y = 100x",
-            "x = 100y",
-            "y = x &divide; 100"
-        ],
-        "correct": 1,
-        "m": "Each month adds 100 pounds, so y = 100x.",
-        "a": "Saving the same amount each month is a multiplication."
-    },
-    {
-        "q": "The rule is &ldquo;multiply by 2, then add 5&rdquo;. The equation is ...",
-        "opts": [
-            "y = 2x + 5",
-            "y = 2(x + 5)",
-            "y = 5x + 2",
-            "y = 5(x + 2)"
+            "y = 9x",
+            "x = 9y",
+            "y = x + 9",
+            "y = 9 &divide; x"
         ],
         "correct": 0,
-        "m": "Multiply by 2 first, then add 5: y = 2x + 5.",
-        "a": "The multiplication comes first, then the addition."
+        "m": "Each kilogram adds 9 pounds, so y = 9x.",
+        "a": "كل كيلو بـ ٩ جنيه"
     },
     {
-        "q": "The rule is &ldquo;add 3, then divide by 7&rdquo;. The equation is ...",
+        "q": "The price of 5 kilograms of bananas at 9 pounds a kilogram is ...",
         "opts": [
-            "y = x &divide; 7 + 3",
-            "y = (x + 3) &divide; 7",
-            "y = 7(x + 3)",
-            "y = x + 3 &divide; 7"
+            "14 pounds",
+            "45 pounds",
+            "9 pounds",
+            "50 pounds"
         ],
         "correct": 1,
-        "m": "The sum must be done before the division, so it goes in parentheses.",
-        "a": "Use parentheses when adding before dividing."
+        "m": "9 &times; 5 = 45 pounds.",
+        "a": "اضرب السعر في الوزن"
     },
     {
-        "q": "In the table x: 1, 3, 5, 7 and y: 4, 6, 8, 10, the rule is ...",
+        "q": "Sameh is 6 years younger than Ahmed. With Sameh x and Ahmed y, the equation is ...",
         "opts": [
-            "multiply by 4",
-            "add 3",
-            "subtract 3",
-            "divide by 2"
+            "y = x &minus; 6",
+            "y = 6x",
+            "y = x + 6",
+            "x = y + 6"
+        ],
+        "correct": 2,
+        "m": "Ahmed is 6 years older, so y = x + 6.",
+        "a": "أحمد أكبر بـ ٦ سنين"
+    },
+    {
+        "q": "If Sameh is 12 years old and Ahmed is 6 years older, then Ahmed is ...",
+        "opts": [
+            "6 years old",
+            "12 years old",
+            "18 years old",
+            "72 years old"
+        ],
+        "correct": 2,
+        "m": "12 + 6 = 18 years old.",
+        "a": "اجمع ٦ على ١٢"
+    },
+    {
+        "q": "A Ferris Wheel ride costs 3 tickets. For x rides the equation is ...",
+        "opts": [
+            "y = x + 3",
+            "y = 3x",
+            "y = x &divide; 3",
+            "y = 3 + 3"
         ],
         "correct": 1,
-        "m": "Each output is the input plus 3, so y = x + 3.",
-        "a": "Compare one input with its output: 1 &rarr; 4."
+        "m": "Each ride costs 3 tickets, so y = 3x.",
+        "a": "كل مرة بـ ٣ تذاكر"
     },
     {
-        "q": "If y = 3x + 1 and x = 4, then y = ...",
+        "q": "How many tickets do 8 Roller Coaster rides need, if one ride is 6 tickets?",
         "opts": [
+            "14",
+            "48",
+            "68",
+            "86"
+        ],
+        "correct": 1,
+        "m": "6 &times; 8 = 48 tickets.",
+        "a": "٦ × ٨"
+    },
+    {
+        "q": "Esraa saves 100 pounds every month. The equation for the total saved is ...",
+        "opts": [
+            "y = 100x",
+            "y = x + 100",
+            "y = 100 &divide; x",
+            "y = x"
+        ],
+        "correct": 0,
+        "m": "The total is 100 pounds for every month, so y = 100x.",
+        "a": "١٠٠ جنيه كل شهر"
+    },
+    {
+        "q": "Esraa saves 100 pounds a month. After 6 months she has saved ...",
+        "opts": [
+            "106 L.E.",
+            "600 L.E.",
+            "1,000 L.E.",
+            "16 L.E."
+        ],
+        "correct": 1,
+        "m": "100 &times; 6 = 600 L.E.",
+        "a": "١٠٠ × ٦"
+    },
+    {
+        "q": "In the equation y = 12x, the dependent variable is ...",
+        "opts": [
+            "x",
+            "y",
             "12",
-            "13",
-            "7",
-            "16"
+            "both x and y"
         ],
         "correct": 1,
-        "m": "3 &times; 4 = 12, then 12 + 1 = 13.",
-        "a": "Multiply first, then add."
+        "m": "y is the output, so it depends on x.",
+        "a": "التابع هو المخرج"
     },
     {
-        "q": "On a coordinate plane, the independent variable is represented on the ...",
+        "q": "The electricity bill depends on how much electricity you use. The independent variable is ...",
         "opts": [
-            "y-axis, vertically",
-            "x-axis, horizontally",
-            "origin only",
-            "y-axis, horizontally"
+            "the value of the bill",
+            "the amount of electricity consumption",
+            "the month",
+            "the meter reading"
         ],
         "correct": 1,
-        "m": "The independent (input) variable goes on the horizontal x-axis.",
-        "a": "Input goes horizontally."
+        "m": "The consumption is the input; the bill is the output.",
+        "a": "الاستهلاك هو المدخل"
     },
     {
-        "q": "The points of the relationship y = 3x for x = 1, 2, 3 are ...",
+        "q": "A player scores points when he hits the target. Which one is dependent?",
         "opts": [
-            "(3, 1), (6, 2), (9, 3)",
-            "(1, 3), (2, 6), (3, 9)",
-            "(1, 3), (3, 1), (2, 6)",
-            "(3, 3), (6, 6), (9, 9)"
+            "the number of hits",
+            "the number of points",
+            "both",
+            "neither"
         ],
         "correct": 1,
-        "m": "A point is (x, y): (1, 3), (2, 6), (3, 9).",
-        "a": "Write the input first, then the output."
+        "m": "The points depend on the number of hits, so the points are dependent.",
+        "a": "النقط بتعتمد على الإصابات"
     },
     {
-        "q": "If y = 50x and x = 30, then y = ...",
+        "q": "The rule is \"multiply by 8\". The equation is ...",
         "opts": [
-            "80",
-            "1,500",
-            "1,000",
-            "500"
+            "y = x + 8",
+            "y = 8x",
+            "y = x &divide; 8",
+            "y = 8 &minus; x"
         ],
         "correct": 1,
-        "m": "50 &times; 30 = 1,500.",
-        "a": "Substitute x = 30 in y = 50x."
+        "m": "Multiply the input by 8: y = 8x.",
+        "a": "القاعدة: اضرب في ٨"
+    },
+    {
+        "q": "The rule is \"add 9\". The equation is ...",
+        "opts": [
+            "y = 9x",
+            "y = x + 9",
+            "y = x &minus; 9",
+            "y = 9 &divide; x"
+        ],
+        "correct": 1,
+        "m": "Add 9 to the input: y = x + 9.",
+        "a": "القاعدة: اجمع ٩"
+    },
+    {
+        "q": "The rule is \"multiply by 3, then add 7\". The equation is ...",
+        "opts": [
+            "y = 3(x + 7)",
+            "y = 3x + 7",
+            "y = 7x + 3",
+            "y = (x + 3) &times; 7"
+        ],
+        "correct": 1,
+        "m": "Multiply first, then add: y = 3x + 7.",
+        "a": "الضرب الأول وبعده الجمع"
+    },
+    {
+        "q": "The rule is \"subtract 3, then divide by 2\". The equation is ...",
+        "opts": [
+            "y = x &divide; 2 &minus; 3",
+            "y = (x &minus; 3) &divide; 2",
+            "y = 2(x &minus; 3)",
+            "y = x &minus; 3 &divide; 2"
+        ],
+        "correct": 1,
+        "m": "The subtraction must happen first, so it goes in parentheses: y = (x &minus; 3) &divide; 2.",
+        "a": "الطرح الأول، فلازم أقواس"
+    },
+    {
+        "q": "A table shows x: 2, 3, 4, 5 and y: 8, 12, 16, 20. The rule is ...",
+        "opts": [
+            "add 6",
+            "multiply by 4",
+            "divide by 4",
+            "subtract 6"
+        ],
+        "correct": 1,
+        "m": "Each y is 4 times its x, so y = 4x.",
+        "a": "كل مخرج ٤ أضعاف المدخل"
+    },
+    {
+        "q": "A table shows x: 3, 5, 7, 8 and y: 10, 16, 22, 25. The equation is ...",
+        "opts": [
+            "y = 3x + 1",
+            "y = x + 7",
+            "y = 2x + 4",
+            "y = 3x &minus; 1"
+        ],
+        "correct": 0,
+        "m": "Multiply by 3 and add 1: 3&times;3+1=10, 3&times;5+1=16.",
+        "a": "اضرب في ٣ واجمع ١"
+    },
+    {
+        "q": "If y = 3x + 4 and x = 5, then y = ...",
+        "opts": [
+            "15",
+            "19",
+            "23",
+            "35"
+        ],
+        "correct": 1,
+        "m": "3 &times; 5 + 4 = 19.",
+        "a": "عوّض وبعدين اضرب واجمع"
+    },
+    {
+        "q": "If y = 5(x + 2) and x = 5, then y = ...",
+        "opts": [
+            "27",
+            "35",
+            "17",
+            "25"
+        ],
+        "correct": 1,
+        "m": "5 &times; (5 + 2) = 5 &times; 7 = 35.",
+        "a": "ابدأ بالأقواس"
+    },
+    {
+        "q": "On a coordinate plane, the independent variable is drawn on the ...",
+        "opts": [
+            "x-axis, which is horizontal",
+            "y-axis, which is vertical",
+            "x-axis, which is vertical",
+            "y-axis, which is horizontal"
+        ],
+        "correct": 0,
+        "m": "The independent (input) variable goes on the horizontal x-axis; the dependent goes on the vertical y-axis.",
+        "a": "المستقل على الأفقي x"
     }
 ];
 
