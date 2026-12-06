@@ -452,64 +452,6 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast svg{vertical-align:-2px;margin-inline-end:5px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-body{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-     font-size:15.5px;line-height:1.9;color:#12211F;background:#F5F1E8;letter-spacing:0}
-.app{max-width:700px;background:#F5F1E8;padding-bottom:56px}
-.brand{padding:0;border-bottom:1px solid rgba(15,61,62,.10);border-radius:0;overflow:visible;position:sticky;top:0;z-index:60;width:100vw;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 350px))}
-.brand::after{display:none}
-.brand-row{padding:13px 0;gap:11px;align-items:center}
-.mark{width:34px;height:34px;border-radius:11px;font-size:17px;border:0}
-.brand-name{font-size:13px;font-weight:600;letter-spacing:.005em}
-.brand-sub{font-size:10px;letter-spacing:.16em;margin-top:2px}
-.brand-strip{margin-top:0;padding:0 0 12px;gap:7px;font-size:11px}
-.brand-strip>span:not(.sep):not(.strip-end){background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-     padding:4px 9px;border-radius:999px;line-height:1.4}
-.brand-strip .sep{display:none}
-.brand-strip .live{background:transparent;border:0;padding:0}
-.strip-end{margin-inline-start:auto}
-.card{background:#fff;border:1px solid rgba(15,61,62,.08);border-radius:20px;
-      box-shadow:0 3px 14px rgba(15,61,62,.045);padding:22px 20px;margin-bottom:14px}
-.kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#155B58;
-        background:#EFF5F3;border:1px solid #DFEAE7;padding:5px 11px;border-radius:999px;margin-bottom:14px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-h2{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;gap:9px}
-h3{font-size:15.5px;font-weight:700;letter-spacing:-.005em}
-.ar-title{font-size:14px;color:#5F6F6D;margin:0 0 16px}
-.lead{font-size:15.5px;line-height:1.95;color:#2C3A38}
-p{color:#2C3A38}
-b,strong{color:#0F1E1D}
-.chip{font-size:11.5px;font-weight:600;color:#3F5451;background:#F6F8F7;border:1px solid rgba(15,61,62,.09);
-      padding:5px 11px;border-radius:999px}
-.meta-row{gap:6px}
-.note{background:linear-gradient(180deg,#FCF8EF,#F8F2E4);border:1px solid #ECE0C8;border-radius:16px;color:#4A3F2A;font-size:13.5px}
-.tip{color:#8A7A57}
-.muted{color:#5F6F6D}
-.opts{gap:9px}
-.opt{border:1px solid rgba(15,61,62,.10);background:#fff;border-radius:14px;padding:12px 14px;
-     font-size:14px;font-weight:600;color:#22312F;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
-.opt:hover{border-color:rgba(15,61,62,.22);box-shadow:0 4px 14px rgba(15,61,62,.07)}
-.reveal-btn{border-radius:999px;padding:9px 16px;font-size:12.5px;border-color:rgba(15,61,62,.16)}
-.cta{border-radius:999px;padding:14px 32px;font-size:15px;letter-spacing:.01em}
-a{color:#155B58}
-footer{background:#071426;color:rgba(255,255,255,.62);margin-top:26px;padding:26px 20px;text-align:center}
-footer .fn{color:#fff;font-weight:600}
-footer .ph{color:#E4CE9B}
-@media(max-width:560px){
-  .app{max-width:none}
-  h1{font-size:26px} h2{font-size:19px}
-  .card{padding:20px 17px;border-radius:18px}
-}
-
-.brand{background:rgba(7,20,38,.96);backdrop-filter:saturate(1.2) blur(12px);color:#fff;border-bottom:1px solid rgba(228,206,155,.25)}
-.mark{background:linear-gradient(160deg,#F2E2B9,#C6A15B);color:#0B1B33}
-.brand-name{color:#fff}
-.brand-sub{color:#E4CE9B}
-.brand-strip{color:rgba(255,255,255,.75)}
-
-</style>
 </head>
 <body>
 <div class="app">
@@ -525,7 +467,7 @@ footer .ph{color:#E4CE9B}
     <div class="brand-strip">
       <span>الصف السادس الابتدائي</span><span class="sep"></span>
       <span>الوحدة 2</span><span class="sep"></span>
-      <span>3 دروس</span>
+      <span>٦ دروس</span>
       <span class="strip-end">
       <span class="live"><i></i> نشط</span>
       <button class="mute" id="muteBtn" aria-pressed="false" aria-label="كتم الصوت">
@@ -550,13 +492,13 @@ footer .ph{color:#E4CE9B}
 
     <!-- unit head -->
     <section class="card">
-      <div class="kicker">Unit 2 &middot; Concepts 2.1&ndash;2.3 &middot; 3 lessons</div>
+      <div class="kicker">Unit 2 &middot; Concepts 2.1&ndash;2.3 &middot; 6 lessons</div>
       <h1>Rational Numbers</h1>
       <p class="ar-title">الأعداد النسبية</p>
       <div class="meta-row">
         <span class="chip">Number line and integers</span>
-        <span class="chip">3 lessons</span>
-        <span class="chip">10-question quiz</span>
+        <span class="chip">6 lessons</span>
+        <span class="chip">20-question quiz</span>
       </div>
     </section>
 
@@ -572,24 +514,62 @@ footer .ph{color:#E4CE9B}
       </div>
       <div class="note"><b>The set of natural numbers:</b> they are the counting numbers in addition to zero.<br>0, 1, 2, 3, 4, 5, 6, 7, ...<span class="tip">الأعداد الطبيعية = أعداد العد + الصفر</span></div>
       <div class="note"><b>The set of integers:</b> they are numbers that do not contain decimals or fractional parts.<br><b>Negative numbers</b> are numbers less than zero, preceded by a (&minus;) sign. Ex. &minus;5, &minus;58, &minus;212<br><b>Zero</b> &ldquo;0&rdquo; is neither positive nor negative.<br><b>Positive numbers</b> are numbers greater than zero and are written without a sign. Ex. 25, 2, 157</div>
-      <h2 style="margin-top:18px">Write an integer for each situation</h2>
+      <h2 style="margin-top:18px">Integers in real life</h2>
       <div class="lines" dir="ltr">
-        <div>The value of the profit is 25 Egyptian pounds &nbsp;&rarr;&nbsp; <b>25</b></div>
-        <div>The value of the loss is 3 pounds &nbsp;&rarr;&nbsp; <b>&minus;3</b></div>
-        <div>The temperature is 10 degrees below zero &nbsp;&rarr;&nbsp; <b>&minus;10</b></div>
-        <div>The drop is 19 meters underground &nbsp;&rarr;&nbsp; <b>&minus;19</b></div>
-        <div>Move 4 steps back &nbsp;&rarr;&nbsp; <b>&minus;4</b></div>
+        <div>A car starts from the point &ldquo;0&rdquo;. Moving <b>forward</b> gives positive integers, moving <b>backward</b> gives negative integers. 5 Km forward = 5, and 5 Km back = &minus;5.</div>
+        <div><b>Temperature:</b> minus 6&deg; is written &minus;6, and 31&deg; is written 31. Temperatures above zero are positive integers, and temperatures below zero are negative integers.</div>
+        <div><b>Sea level:</b> places above sea level are positive numbers, the sea surface is the number &ldquo;0&rdquo;, and places below sea level are negative numbers.</div>
       </div>
       <p class="muted">Keywords: to the left, backward, down, loss, below sea level, sub zero, withdraw, deep are <b>negative</b>. To the right, forward, up, profit, above sea level, over zero, deposit, high are <b>positive</b>.<span class="tip">كلمات تدل على السالب وكلمات تدل على الموجب</span></p>
+      <h2 style="margin-top:18px">Exercise 1 &middot; Write an integer for each situation</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) The value of the profit is 25 Egyptian pounds &nbsp;&rarr;&nbsp; <b>25</b></div>
+        <div>(b) The value of the loss is 3 pounds &nbsp;&rarr;&nbsp; <b>&minus;3</b></div>
+        <div>(c) The temperature is 10 degrees below zero &nbsp;&rarr;&nbsp; <b>&minus;10</b></div>
+        <div>(d) The building&rsquo;s height is 12 meters &nbsp;&rarr;&nbsp; <b>12</b></div>
+        <div>(e) The drop is 19 meters underground &nbsp;&rarr;&nbsp; <b>&minus;19</b></div>
+        <div>(f) Move 4 steps back &nbsp;&rarr;&nbsp; <b>&minus;4</b></div>
+      </div>
       <h2 style="margin-top:18px">Representing integers on a number line</h2>
       <p class="muted">Each integer can be represented by only one point on the number line, with consecutive numbers at equal distances. Negative numbers are written to the <b>left</b> of zero, and positive numbers to the <b>right</b> of zero. Integers extend without ending to the left and to the right of zero.</p>
+      <div class="lines" dir="ltr">
+        <div>Positive integers: 1, 2, 3, 4, 5, 6, 7, 8, ...</div>
+        <div>Negative integers: &minus;1, &minus;2, &minus;3, &minus;4, &minus;5, &minus;6, &minus;7, &minus;8, ...</div>
+      </div>
+      <div class="note"><b>Example:</b> write the numbers indicated by the symbols on the horizontal and the vertical number lines.<br>A &rarr; &minus;4 &nbsp;&middot;&nbsp; B &rarr; &minus;2 &nbsp;&middot;&nbsp; C &rarr; 5 &nbsp;&middot;&nbsp; D &rarr; 1 &nbsp;&middot;&nbsp; E &rarr; &minus;5 &nbsp;&middot;&nbsp; F &rarr; 4 &nbsp;&middot;&nbsp; G &rarr; 0 &nbsp;&middot;&nbsp; H &rarr; 2 &nbsp;&middot;&nbsp; I &rarr; &minus;1</div>
+      <h2 style="margin-top:18px">Exercise 2 &middot; Freezing points on a vertical number line</h2>
+      <div class="lines" dir="ltr">
+        <div>Olive oil: &minus;5 &deg;C &nbsp;&rarr;&nbsp; <b>&minus;5</b></div>
+        <div>Fresh water: 0 &deg;C &nbsp;&rarr;&nbsp; <b>0</b></div>
+        <div>Sea water: &minus;2 &deg;C &nbsp;&rarr;&nbsp; <b>&minus;2</b></div>
+        <div>Peanut oil: 3 &deg;C &nbsp;&rarr;&nbsp; <b>3</b></div>
+        <div>Orange juice: &minus;6 &deg;C &nbsp;&rarr;&nbsp; <b>&minus;6</b></div>
+      </div>
       <h2 style="margin-top:18px">Comparing integers using a number line</h2>
       <div class="lines" dir="ltr">
         <div>On a horizontal line: the <b>greater</b> number is to the right, the <b>smaller</b> number is to the left.</div>
         <div>On a vertical line: the <b>greater</b> number is above, the <b>smaller</b> number is below.</div>
         <div>So that: ... &lt; &minus;5 &lt; &minus;4 &lt; &minus;3 &lt; &minus;2 &lt; &minus;1 &lt; 0 &lt; 1 &lt; 2 &lt; 3 &lt; 4 &lt; 5 &lt; ...</div>
       </div>
-      <div class="note"><b>Important notes:</b><br>The numbers increase from left to right, and decrease from right to left.<br>Any positive number is <b>greater than</b> any negative number.<br>Zero is <b>less than</b> any positive number and <b>greater than</b> any negative number.<br>Negative integers &lt; 0 &lt; positive integers.<br>The smallest positive number is 1. The largest negative number is &minus;1.<span class="tip">الصفر أصغر من أي موجب وأكبر من أي سالب</span></div>
+      <div class="note"><b>Example:</b> using the number line &mdash; &minus;4 comes just after &minus;5, and &minus;4 is next to &minus;5. 4 comes just before 5, and 4 is the previous number of 5. &minus;6 comes just before &minus;5. 6 comes just after 5.<span class="tip">اللي على اليمين أكبر دايمًا</span></div>
+      <h2 style="margin-top:18px">Exercise 3 &middot; Complete</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) <b>&minus;2</b> comes just after &minus;3.</div>
+        <div>(b) 6 comes just after <b>5</b>.</div>
+        <div>(c) &minus;7 is next to <b>&minus;8</b>.</div>
+        <div>(d) <b>8</b> is next to 7.</div>
+        <div>(e) <b>&minus;10</b> comes just before &minus;9.</div>
+        <div>(f) 0 comes just before <b>1</b>.</div>
+        <div>(g) &minus;2 is the previous number of <b>&minus;1</b>.</div>
+        <div>(h) &minus;1 is the previous number of <b>0</b>.</div>
+      </div>
+      <div class="note"><b>Important notes:</b><br>The numbers <b>increase</b> from left to right and from bottom to top.<br>The numbers <b>decrease</b> from right to left and from top to bottom.<br>Any positive number is <b>greater than</b> any negative number.<br>Zero is <b>less than</b> any positive number and <b>greater than</b> any negative number.<br><b>Negative integers &lt; 0 &lt; positive integers</b><br>The smallest positive number is 1, and the largest positive number cannot be specified.<br>The largest negative number is &minus;1, and the smallest negative number cannot be specified.<br>Zero is the smallest non-negative number and the largest non-positive number.<span class="tip">الصفر أصغر من أي موجب وأكبر من أي سالب</span></div>
+      <h2 style="margin-top:18px">Exercise 4 &middot; Compare using (&lt;, =, or &gt;)</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) 8 <b>&lt;</b> 9 &nbsp;&middot;&nbsp; (b) &minus;5 <b>&gt;</b> &minus;7 &nbsp;&middot;&nbsp; (c) &minus;6 <b>&lt;</b> 5</div>
+        <div>(d) 9 <b>&gt;</b> &minus;4 &nbsp;&middot;&nbsp; (e) 3 <b>&gt;</b> &minus;3 &nbsp;&middot;&nbsp; (f) 9 <b>&gt;</b> 0</div>
+        <div>(g) 0 <b>&gt;</b> &minus;10 &nbsp;&middot;&nbsp; (h) &minus;6 <b>=</b> &minus;6 &nbsp;&middot;&nbsp; (i) 7 <b>=</b> 7</div>
+      </div>
       <h2 style="margin-top:18px">Opposite numbers (additive inverse)</h2>
       <p class="lead">On the number line, any two numbers at the same distance from &ldquo;0&rdquo; and at two opposite locations from it are called <b>opposite numbers</b> (additive inverse).<span class="tip">نفس المسافة من الصفر وفي اتجاهين متعاكسين</span></p>
       <div class="lines" dir="ltr">
@@ -597,24 +577,58 @@ footer .ph{color:#E4CE9B}
         <div>4 and &minus;4 are opposite numbers, and they are the additive inverse of each other.</div>
         <div>The opposite of 0 is 0.</div>
       </div>
+      <h2 style="margin-top:18px">Exercise 5 &middot; Write the opposite of each number</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) &minus;7 &rarr; <b>7</b> &nbsp;&middot;&nbsp; (b) 6 &rarr; <b>&minus;6</b> &nbsp;&middot;&nbsp; (c) &minus;15 &rarr; <b>15</b></div>
+        <div>(d) 12 &rarr; <b>&minus;12</b> &nbsp;&middot;&nbsp; (e) 0 &rarr; <b>0</b> &nbsp;&middot;&nbsp; (f) &minus;45 &rarr; <b>45</b></div>
+      </div>
     </section>
 
     <!-- lesson 2 -->
     <section class="card">
       <div class="kicker">Lessons 3&amp;4 &middot; Concept 2.2</div>
       <h2>Investigate Rational Numbers</h2>
-      <p class="lead"><b>Rational numbers</b> are all numbers that can be put in the form <b>a/b</b>, where &ldquo;a&rdquo; is an integer and &ldquo;b&rdquo; is an integer that is not equal to zero.<span class="tip">كل عدد يكتب في صورة كسر a/b</span></p>
+      <p class="lead"><b>Rational numbers</b> are all numbers that can be put in the form <b>a/b</b>, where &ldquo;a&rdquo; is an integer and &ldquo;b&rdquo; is an integer that is not equal to zero.<span class="tip">كل عدد يكتب في صورة كسر a/b والمقام مش صفر</span></p>
       <div class="note"><b>All fractions and mixed numbers are rational numbers.</b><br>3/4 &nbsp;&middot;&nbsp; 5/8 &nbsp;&middot;&nbsp; 3 2/5 = 17/5 &nbsp;&middot;&nbsp; 3 1/4 = 13/4</div>
       <div class="note"><b>All decimals are rational numbers.</b><br>0.8 = 8/10 &nbsp;&middot;&nbsp; 0.23 = 23/100 &nbsp;&middot;&nbsp; 2.5 = 25/10 &nbsp;&middot;&nbsp; 24.08 = 2,408/100</div>
       <div class="note"><b>All integers are rational numbers.</b><br>3 = 3/1 &nbsp;&middot;&nbsp; &minus;5 = &minus;15/3 &nbsp;&middot;&nbsp; &minus;12 = &minus;12/1 &nbsp;&middot;&nbsp; 8 = 32/4 &nbsp;&middot;&nbsp; 0 = 0/1</div>
+      <h2 style="margin-top:18px">Exercise 1 &middot; Write each number in the form a/b</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) 0.75 &rarr; <b>75/100</b> &nbsp;&middot;&nbsp; (b) &minus;45 &rarr; <b>&minus;45/1</b> &nbsp;&middot;&nbsp; (c) 4 &rarr; <b>4/1</b></div>
+        <div>(d) 0 &rarr; <b>0/1</b> &nbsp;&middot;&nbsp; (e) 3 1/5 &rarr; <b>16/5</b> &nbsp;&middot;&nbsp; (f) &minus;1.5 &rarr; <b>&minus;15/10</b></div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 2 &middot; Write &ldquo;belongs&rdquo; or &ldquo;does not belong&rdquo;</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) &minus;3/7 <b>does not belong</b> to the set of integers.</div>
+        <div>(b) 0 <b>belongs</b> to the set of natural numbers.</div>
+        <div>(c) &minus;4 <b>does not belong</b> to the set of counting numbers.</div>
+        <div>(d) 0 <b>belongs</b> to the set of rational numbers.</div>
+      </div>
       <h2 style="margin-top:18px">Inclusion and subsets</h2>
       <div class="lines" dir="ltr">
         <div>The set of counting numbers <b>is a subset</b> of the set of natural numbers, the set of integers and the set of rational numbers.</div>
         <div>The set of natural numbers <b>is a subset</b> of the set of integers and the set of rational numbers.</div>
         <div>The set of integers <b>is a subset</b> of the set of rational numbers.</div>
         <div>Counting numbers &sub; Natural numbers &sub; Integers &sub; Rational numbers</div>
+        <div>Rational numbers = integers + non-integers (fractions and decimals)</div>
       </div>
-      <div class="note"><b>Note:</b> the best subset is the smallest set that the number belongs to.<br>&minus;2 belongs to the integers and the rationals, so its best subset is <b>integers</b>. &nbsp;3.5 is only rational, so its best subset is <b>rational numbers</b>.<span class="tip">أفضل مجموعة هي أصغر مجموعة ينتمي لها العدد</span></div>
+      <h2 style="margin-top:18px">Exercise 3 &middot; Write &ldquo;a subset&rdquo; or &ldquo;not a subset&rdquo;</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) The set of integers is <b>not a subset</b> of the set of counting numbers.</div>
+        <div>(b) The set of natural numbers is <b>a subset</b> of the set of integers.</div>
+        <div>(c) The set of counting numbers is <b>a subset</b> of the set of rational numbers.</div>
+        <div>(d) The set of rational numbers is <b>not a subset</b> of the set of natural numbers.</div>
+      </div>
+      <div class="note"><b>Note:</b> the best subset is the smallest set that the number belongs to.<span class="tip">أفضل مجموعة هي أصغر مجموعة ينتمي لها العدد</span></div>
+      <h2 style="margin-top:18px">Exercise 4 &middot; Classify each number and give its best subset</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) 5 &rarr; counting, natural, integers, rational &nbsp;&middot;&nbsp; best subset: <b>counting numbers</b></div>
+        <div>(b) 0 &rarr; natural, integers, rational &nbsp;&middot;&nbsp; best subset: <b>natural numbers</b></div>
+        <div>(c) &minus;7 &rarr; integers, rational &nbsp;&middot;&nbsp; best subset: <b>integers</b></div>
+        <div>(d) 3.5 &rarr; rational only &nbsp;&middot;&nbsp; best subset: <b>rational numbers</b></div>
+        <div>(e) 3/(4 &minus; 4) &rarr; <b>none</b>, because 4 &minus; 4 = 0 and we cannot divide by zero</div>
+        <div>(f) &minus;2 1/3 &rarr; rational only &nbsp;&middot;&nbsp; best subset: <b>rational numbers</b></div>
+      </div>
       <h2 style="margin-top:18px">Representing rational numbers on a number line</h2>
       <p class="muted">To find the position of a rational number on the number line, find the <b>two integers</b> between which the fraction or the decimal lies.</p>
       <div class="lines" dir="ltr">
@@ -623,17 +637,43 @@ footer .ph{color:#E4CE9B}
         <div>&minus;5.5 lies between the two integers &minus;5 and &minus;6.</div>
         <div>6 3/4 lies between the two integers 6 and 7.</div>
       </div>
+      <h2 style="margin-top:18px">Exercise 5 &middot; Put the numbers in their places on the number line</h2>
+      <div class="lines" dir="ltr">
+        <div>4 1/2, 2.5, &minus;2 1/3, &minus;7.25, &minus;5.5, 7 3/4</div>
+        <div>From left to right: <b>&minus;7.25</b> &middot; <b>&minus;5.5</b> &middot; <b>&minus;2 1/3</b> &middot; <b>2.5</b> &middot; <b>4 1/2</b> &middot; <b>7 3/4</b></div>
+      </div>
+      <div class="note"><b>Note:</b> we can find the additive inverse of a rational number the same way.<br>The additive inverse of 6.3 is &minus;6.3 (&minus;63/10).<br>The additive inverse of &minus;5/8 is 5/8.<span class="tip">عكس العدد النسبي = نفس العدد بإشارة مخالفة</span></div>
+      <h2 style="margin-top:18px">Exercise 6 &middot; Write the opposite (additive inverse)</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) &minus;0.8 &rarr; <b>0.8</b> &nbsp;&middot;&nbsp; (b) &minus;3/4 &rarr; <b>3/4</b> &nbsp;&middot;&nbsp; (c) 2.5 &rarr; <b>&minus;2.5</b></div>
+        <div>(d) 0 &rarr; <b>0</b> &nbsp;&middot;&nbsp; (e) 0.6 &rarr; <b>&minus;0.6</b> &nbsp;&middot;&nbsp; (f) 3 1/7 &rarr; <b>&minus;3 1/7</b></div>
+      </div>
       <h2 style="margin-top:18px">Comparing two rational numbers</h2>
       <div class="steps">
         <li data-n="1"><span class="step-t">If the two numbers are different in sign</span><span class="step-b">Then the positive number is greater than the negative number. &nbsp;0.5 &gt; &minus;15/8 &nbsp;&middot;&nbsp; &minus;1.5 &lt; 1/8</span></li>
         <li data-n="2"><span class="step-t">If the two numbers have the same sign</span><span class="step-b">Use a <b>common denominator</b>, then compare the numerators. &nbsp;3/5 and 3/7 &rarr; 21/35 &gt; 15/35, so 3/5 &gt; 3/7<span class="tip">وحّد المقامات الأول</span></span></li>
         <li data-n="3"><span class="step-t">Careful with two negative numbers</span><span class="step-b">&minus;5/6 and &minus;3/4 &rarr; &minus;10/12 &lt; &minus;9/12, so &minus;5/6 &lt; &minus;3/4</span></li>
       </div>
+      <h2 style="margin-top:18px">Exercise 7 &middot; Compare using (&lt;, =, or &gt;)</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) &minus;6/7 <b>&lt;</b> &minus;3/7 &nbsp;&middot;&nbsp; (b) &minus;13/10 <b>&lt;</b> 1/8 &nbsp;&middot;&nbsp; (c) 5/12 <b>&lt;</b> 7/12</div>
+        <div>(d) &minus;4/7 <b>&lt;</b> &minus;1/2 &nbsp;&middot;&nbsp; (e) 3/5 <b>&lt;</b> 2/3 &nbsp;&middot;&nbsp; (f) &minus;2/3 <b>&lt;</b> &minus;2/7</div>
+        <div>(g) 0.9 <b>=</b> 9/10 &nbsp;&middot;&nbsp; (h) 1.4 <b>&gt;</b> 14/100 &nbsp;&middot;&nbsp; (i) &minus;3 1/4 <b>&lt;</b> 1 &nbsp;&middot;&nbsp; (j) &minus;1/3 <b>&lt;</b> 0</div>
+      </div>
       <h2 style="margin-top:18px">Ordering rational numbers</h2>
       <p class="muted">To arrange rational numbers we follow the same comparison rules. Look at the integer parts first, then put the numbers in the form a/b and find common denominators if you need to. Arrange the negative numbers first, then the positive numbers.<span class="tip">رتب السوالب الأول وبعدها الموجب</span></p>
       <div class="lines" dir="ltr">
         <div>2.1, 1.4, &minus;3 1/4, &minus;1 7/8, &minus;2 1/2 &nbsp;&rarr;&nbsp; &minus;3 1/4 &lt; &minus;2 1/2 &lt; &minus;1 7/8 &lt; 1.4 &lt; 2.1</div>
         <div>&minus;0.3, 0.7, &minus;1/2, 3/4, 2/5 &nbsp;&rarr;&nbsp; &minus;1/2 &lt; &minus;0.3 &lt; 2/5 &lt; 0.7 &lt; 3/4</div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 8 &middot; Arrange ascending and descending</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) 3 5/9, 5 3/8, 0.6, &minus;4, 2 3/7</div>
+        <div>Ascending: &minus;4, 0.6, 2 3/7, 3 5/9, 5 3/8</div>
+        <div>Descending: 5 3/8, 3 5/9, 2 3/7, 0.6, &minus;4</div>
+        <div>(b) 0.3, &minus;0.2, 1/4, &minus;1/4, 1/2</div>
+        <div>Ascending: &minus;1/4, &minus;0.2, 1/4, 0.3, 1/2</div>
+        <div>Descending: 1/2, 0.3, 1/4, &minus;0.2, &minus;1/4</div>
       </div>
     </section>
 
@@ -648,17 +688,68 @@ footer .ph{color:#E4CE9B}
         <div>The distance between 4 and 0 is 4 units &nbsp;&rarr;&nbsp; <b>| 4 | = 4</b></div>
         <div>The distance between &minus;4 and 0 is 4 units &nbsp;&rarr;&nbsp; <b>| &minus;4 | = 4</b></div>
       </div>
-      <div class="note"><b>Notes:</b> | &minus;4 | = 4, but &minus; | &minus;4 | = &minus;4.<br>The absolute value is never negative, because a distance is never negative.<span class="tip">القيمة المطلقة ما بتكونش سالبة أبدًا</span></div>
+      <div class="note"><b>Notes:</b> | &minus;4 | = 4, but &minus; | &minus;4 | = &minus;4.<br>The absolute value is never negative, because a distance is never negative.<span class="tip">خد بالك من الإشارة اللي برّه القوس</span></div>
+      <h2 style="margin-top:18px">Exercise 1 &middot; Find the value</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) | &minus;10 | = <b>10</b> &nbsp;&middot;&nbsp; (b) | 4 | = <b>4</b> &nbsp;&middot;&nbsp; (c) | &minus;2/3 | = <b>2/3</b></div>
+        <div>(d) | 4/7 | = <b>4/7</b> &nbsp;&middot;&nbsp; (e) | 2.05 | = <b>2.05</b> &nbsp;&middot;&nbsp; (f) | &minus;12.5 | = <b>12.5</b></div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 2 &middot; Find the value of x</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) If | 9 | = x, then x = <b>9</b></div>
+        <div>(b) If | &minus;15 | = x, then x = <b>15</b></div>
+        <div>(c) If &minus; | 1.2 | = x, then x = <b>&minus;1.2</b></div>
+        <div>(d) If | &minus;2 | + | &minus;9 | = x, then x = 2 + 9 = <b>11</b></div>
+        <div>(e) If | x | = 6, then x = <b>6</b> or x = <b>&minus;6</b></div>
+      </div>
+      <div class="note"><b>Important notes:</b><br>The absolute value of any number is a <b>positive number</b>, except zero.<br>The absolute value of zero is <b>zero</b>: | 0 | = 0.<br>Opposite numbers on a number line have the <b>same</b> absolute values.<br>The highest possible absolute value is the <b>farthest</b> from zero.<br>The smaller possible absolute value is <b>closer</b> to zero.</div>
       <h2 style="margin-top:18px">Comparing absolute values</h2>
       <p class="muted">Compare the distances, not the signs. Take the absolute value of each number first, then use &lt;, = or &gt;.</p>
       <div class="lines" dir="ltr">
-        <div>| &minus;7 | = 7 and | 5 | = 5 &nbsp;&rarr;&nbsp; | &minus;7 | &gt; | 5 |</div>
-        <div>| &minus;3 | = 3 and | 3 | = 3 &nbsp;&rarr;&nbsp; | &minus;3 | = | 3 |</div>
-        <div>| &minus;2 | = 2 and | &minus;9 | = 9 &nbsp;&rarr;&nbsp; | &minus;2 | &lt; | &minus;9 |</div>
+        <div>| &minus;3 | ... | 3 | &nbsp;&rarr;&nbsp; 3 = 3 &nbsp;&rarr;&nbsp; <b>| &minus;3 | = | 3 |</b></div>
+        <div>&minus; | 5 | ... | &minus;5 | &nbsp;&rarr;&nbsp; &minus;5 &lt; 5 &nbsp;&rarr;&nbsp; <b>&minus; | 5 | &lt; | &minus;5 |</b></div>
+        <div>&minus; | &minus;4 | ... | &minus;7 | &nbsp;&rarr;&nbsp; &minus;4 &lt; 7 &nbsp;&rarr;&nbsp; <b>&minus; | &minus;4 | &lt; | &minus;7 |</b></div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 3 &middot; Compare using (&lt;, =, or &gt;)</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) &minus;1.4 <b>&lt;</b> | &minus;1.4 | &nbsp;&middot;&nbsp; (b) | &minus;4 | <b>&gt;</b> &minus; | &minus;4 | &nbsp;&middot;&nbsp; (c) | &minus;2.71 | <b>&gt;</b> 2.7</div>
+        <div>(d) | &minus;8.2 | <b>&gt;</b> &minus;7.9 &nbsp;&middot;&nbsp; (e) &minus; | 9 3/5 | <b>&lt;</b> | &minus;9 3/4 | &nbsp;&middot;&nbsp; (f) 5 5/6 <b>=</b> | &minus;35/6 |</div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 4 &middot; Arrange in an ascending order</h2>
+      <div class="lines" dir="ltr">
+        <div>2.5, &minus;3.4, | &minus;5.3 |, &minus;4, | 0.8 |</div>
+        <div>The order: <b>&minus;4</b>, <b>&minus;3.4</b>, <b>| 0.8 |</b>, <b>2.5</b>, <b>| &minus;5.3 |</b></div>
+      </div>
+      <h2 style="margin-top:18px">Exercise 5 &middot; Answer the following</h2>
+      <div class="lines" dir="ltr">
+        <div>(a) It is &minus;5 &deg;C in freezer (A) and &minus;22 &deg;C in freezer (B). Which freezer has the lower temperature? &nbsp;&rarr;&nbsp; <b>Freezer (B)</b></div>
+        <div>(b) Lake (A) has a positional distance of &minus;16 meters, and lake (B) has &minus;6 m. Which lake is farther below sea level? &nbsp;&rarr;&nbsp; <b>Lake (A)</b>, because | &minus;16 | &gt; | &minus;6 |</div>
+        <div>(c) Which is the greater rational number: &minus;4.88 or &minus;4.8? &nbsp;&rarr;&nbsp; <b>&minus;4.8</b>, because it is closer to zero</div>
       </div>
       <h2 style="margin-top:18px">Absolute value in real life</h2>
-      <div class="note">Money: a loss of 200 pounds is &minus;200, and its absolute value is 200, which is the amount of the loss.<br>Temperature: &minus;6&deg; is 6 degrees below zero, so its absolute value is 6.<span class="tip">في الفلوس والحرارة بنتكلم عن المقدار</span></div>
+      <div class="note">Money: a loss of 200 pounds is &minus;200, and its absolute value is 200, which is the amount of the loss.<br>Temperature: &minus;6&deg; is 6 degrees below zero, so its absolute value is 6.<br>Sea level: a depth of &minus;16 m means 16 m below sea level.<span class="tip">في الفلوس والحرارة بنتكلم عن المقدار</span></div>
     </section>
+
+    <!-- unit summary -->
+    <section class="card" id="summary">
+      <div class="kicker">Unit 2 &middot; Summary card</div>
+      <h2>The whole unit on one card</h2>
+      <p class="lead">Revision before the quiz or the exam: the rules of Unit 2 in short.<span class="tip">كارت المراجعة قبل الامتحان</span></p>
+      <div class="lines" dir="ltr">
+        <div><b>The ladder:</b> Counting &sub; Natural &sub; Integers &sub; Rational numbers.</div>
+        <div><b>Natural numbers</b> = counting numbers + zero. <b>Integers</b> = negative numbers + zero + positive numbers, with no decimals or fractions.</div>
+        <div><b>Rational number</b> = a/b, where a and b are integers and b &ne; 0. Every fraction, every decimal and every integer is rational.</div>
+        <div><b>Best subset</b> = the smallest set the number belongs to.</div>
+        <div><b>Number line:</b> greater is to the right (or above), smaller is to the left (or below). Integers extend without ending both ways.</div>
+        <div><b>Zero</b> is neither positive nor negative: it is the smallest non-negative number and the largest non-positive number. The largest negative number is &minus;1, and the smallest positive number is 1.</div>
+        <div><b>Opposite (additive inverse):</b> same distance from 0, opposite side. The opposite of 0 is 0. The opposite of a/b is &minus;a/b.</div>
+        <div><b>Comparing:</b> a positive number is greater than any negative number; zero is greater than any negative and less than any positive; with the same sign, unify the denominators and compare the numerators; between two negatives, the one nearer zero is greater.</div>
+        <div><b>Ordering:</b> put the numbers in the form a/b, unify the denominators, arrange the negatives first, then the positives.</div>
+        <div><b>Absolute value</b> = the distance from zero, written | x |. It is never negative: | &minus;4 | = 4 and | 0 | = 0. Opposites have equal absolute values, and &minus; | &minus;4 | = &minus;4.</div>
+        <div><b>Real life:</b> profit and deposit are positive, loss and withdraw are negative; above sea level is positive, below sea level is negative; above zero temperature is positive, below zero is negative.</div>
+      </div>
+    </section>
+
     <!-- snap your work -->
     <section class="card" id="snap">
       <h2>Show your work</h2>
@@ -688,7 +779,7 @@ footer .ph{color:#E4CE9B}
     <section class="card quiz" id="quiz">
       <h2>Unit 2 Quiz</h2>
       <div class="quiz-top">
-        <span class="qcount" id="qcount">0 / 10 answered</span>
+        <span class="qcount" id="qcount">0 / 20 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
@@ -705,7 +796,7 @@ footer .ph{color:#E4CE9B}
             <circle id="ringbar" cx="43" cy="43" r="34" fill="none" stroke="#C6A15B" stroke-width="7"
                     stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
           </svg>
-          <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
+          <div class="val"><b id="scoreval">0/20</b><span>SCORE</span></div>
         </div>
         <div class="score-txt">
           <h3 id="restitle">Your result</h3>
@@ -1029,124 +1120,144 @@ footer .ph{color:#E4CE9B}
   /* ================= quiz data ================= */
     var QUIZ = [
     {
-        "q": "Which of these is a natural number but not a counting number?",
-        "opts": [
-            "0",
-            "1",
-            "&minus;1",
-            "0.5"
-        ],
+        "q": "The greatest non-positive integer is ...",
+        "opts": ["0", "&minus;1", "1", "&minus;10"],
         "correct": 0,
-        "m": "Natural numbers are the counting numbers in addition to zero, so 0 is natural but not counting.",
-        "a": "Counting numbers start at 1. Natural numbers start at 0."
+        "m": "Non-positive means zero or negative, and zero is greater than every negative integer.",
+        "a": "The non-positive integers are 0, &minus;1, &minus;2, ... and the greatest of them is 0."
+    },
+    {
+        "q": "A temperature that is 4 &deg;C below zero is written as ...",
+        "opts": ["4", "&minus;4", "0", "1/4"],
+        "correct": 1,
+        "m": "Below zero means a negative integer, so 4 degrees below zero is &minus;4.",
+        "a": "Below zero is negative, above zero is positive."
+    },
+    {
+        "q": "The opposite of &minus;3 is ...",
+        "opts": ["3", "&minus;3", "0", "1/3"],
+        "correct": 0,
+        "m": "The opposite of a number is at the same distance from 0 on the other side, so the opposite of &minus;3 is 3.",
+        "a": "Change the sign only."
+    },
+    {
+        "q": "&minus;4 &gt; ...",
+        "opts": ["&minus;7", "0", "&minus;3", "2"],
+        "correct": 0,
+        "m": "&minus;4 is to the right of &minus;7 on the number line, so &minus;4 &gt; &minus;7.",
+        "a": "Between two negatives, the nearer to zero is greater."
+    },
+    {
+        "q": "The integer that comes just before &minus;3 is ...",
+        "opts": ["&minus;4", "4", "&minus;2", "2"],
+        "correct": 0,
+        "m": "Going left from &minus;3 on the number line gives &minus;4, so &minus;4 comes just before &minus;3.",
+        "a": "Just before means one step to the left."
+    },
+    {
+        "q": "&minus;25 ... 12",
+        "opts": ["&gt;", "=", "&lt;", "&ge;"],
+        "correct": 2,
+        "m": "Any negative number is less than any positive number, so &minus;25 &lt; 12.",
+        "a": "السالب أصغر من الموجب دايمًا."
+    },
+    {
+        "q": "Arrange 3, &minus;6, &minus;3, 0, 6 in an ascending order.",
+        "opts": ["&minus;6, &minus;3, 0, 3, 6", "&minus;3, &minus;6, 0, 3, 6", "0, 3, 6, &minus;6, &minus;3", "6, 3, 0, &minus;3, &minus;6"],
+        "correct": 0,
+        "m": "Ascending means from the smallest to the greatest: &minus;6 &lt; &minus;3 &lt; 0 &lt; 3 &lt; 6.",
+        "a": "Ascending = من الأصغر للأكبر."
     },
     {
         "q": "&ldquo;&minus;1.9&rdquo; is a/an ...",
-        "opts": [
-            "counting number",
-            "natural number",
-            "integer",
-            "rational number"
-        ],
+        "opts": ["counting number", "natural number", "integer", "rational number"],
         "correct": 3,
         "m": "&minus;1.9 is a decimal, and every decimal can be written as a fraction a/b, so it is rational.",
         "a": "It is not an integer, because it has a decimal part."
     },
     {
         "q": "The opposite of &minus;8/9 is ...",
-        "opts": [
-            "8/9",
-            "&minus;8/9",
-            "9/8",
-            "1 1/8"
-        ],
+        "opts": ["8/9", "&minus;8/9", "9/8", "1 1/8"],
         "correct": 0,
         "m": "The opposite of a number has the same distance from 0 and the other sign.",
         "a": "Change the sign only, do not flip the fraction."
     },
     {
+        "q": "2/3 ... &minus;2/3",
+        "opts": ["&gt;", "=", "&lt;", "&ge;"],
+        "correct": 0,
+        "m": "2/3 is positive and &minus;2/3 is negative, so 2/3 is greater.",
+        "a": "الموجب أكبر من السالب."
+    },
+    {
         "q": "The rational number &minus;5 lies between the two integers ...",
-        "opts": [
-            "&minus;4 and &minus;5",
-            "&minus;3 and &minus;4",
-            "&minus;4 and &minus;6",
-            "5 and 6"
-        ],
+        "opts": ["&minus;4, &minus;5", "&minus;3, &minus;4", "&minus;4, &minus;6", "5, 6"],
         "correct": 2,
         "m": "&minus;5 is between &minus;4 and &minus;6 on the number line.",
-        "a": "Find the two integers that &minus;5 lies between, one on each side."
+        "a": "Find the two integers on the two sides of the number."
     },
     {
         "q": "The additive inverse of 5.9 is ...",
-        "opts": [
-            "5.9",
-            "&minus;5.9",
-            "1/5.9",
-            "0"
-        ],
-        "correct": 1,
-        "m": "5.9 + (&minus;5.9) = 0, so &minus;5.9 is the additive inverse.",
-        "a": "The additive inverse is the opposite number."
+        "opts": ["&minus;5.9", "5.9", "0.59", "1/5.9"],
+        "correct": 0,
+        "m": "The additive inverse of a positive number is the same number with a minus sign.",
+        "a": "المعكوس الجمعي = نفس العدد بإشارة مخالفة."
+    },
+    {
+        "q": "Which negative integer is greater than &minus;2?",
+        "opts": ["&minus;1", "&minus;3", "&minus;4", "&minus;5"],
+        "correct": 0,
+        "m": "&minus;1 is to the right of &minus;2 on the number line, so &minus;1 &gt; &minus;2.",
+        "a": "كل ما تقرب من الصفر، السالب يكبر."
     },
     {
         "q": "All integers are ... numbers.",
-        "opts": [
-            "rational",
-            "natural",
-            "counting",
-            "negative"
-        ],
+        "opts": ["rational", "natural", "counting", "none of these"],
         "correct": 0,
-        "m": "Every integer can be written as a fraction with denominator 1, for example 3 = 3/1.",
-        "a": "The integers are a subset of the rational numbers."
+        "m": "Every integer can be written as a fraction with denominator 1, for example &minus;5 = &minus;5/1, so every integer is rational.",
+        "a": "الأعداد الصحيحة كلها نسبية، والعكس مش صحيح."
     },
     {
-        "q": "Which number is the greatest?",
-        "opts": [
-            "&minus;1",
-            "&minus;7",
-            "&minus;0.5",
-            "&minus;3"
-        ],
-        "correct": 2,
-        "m": "&minus;0.5 is the closest to zero, so it is the greatest of the negative numbers.",
-        "a": "On the number line, the greatest number is the one furthest to the right."
-    },
-    {
-        "q": "Compare: 3/5 ... 3/7",
-        "opts": [
-            "&gt;",
-            "&lt;",
-            "=",
-            "cannot compare"
-        ],
+        "q": "The additive inverse of 0 is ...",
+        "opts": ["0", "1", "&minus;1", "it has no inverse"],
         "correct": 0,
-        "m": "3/5 = 21/35 and 3/7 = 15/35, so 3/5 &gt; 3/7.",
-        "a": "Use a common denominator, then compare the numerators."
+        "m": "Zero is neither positive nor negative, so its additive inverse is itself.",
+        "a": "الصفر معكوسه الجمعي هو نفسه."
     },
     {
-        "q": "Compare: &minus;5/6 ... &minus;3/4",
-        "opts": [
-            "&gt;",
-            "&lt;",
-            "=",
-            "cannot compare"
-        ],
-        "correct": 1,
-        "m": "&minus;5/6 = &minus;10/12 and &minus;3/4 = &minus;9/12, so &minus;5/6 &lt; &minus;3/4.",
-        "a": "For two negative numbers, the one with the smaller absolute value is greater."
+        "q": "Arrange &minus;3 1/5, &minus;7 1/2, &minus;3.8, &minus;7, 7.7 in a descending order.",
+        "opts": ["7.7, &minus;3 1/5, &minus;3.8, &minus;7, &minus;7 1/2", "7.7, &minus;3.8, &minus;3 1/5, &minus;7, &minus;7 1/2", "&minus;7 1/2, &minus;7, &minus;3.8, &minus;3 1/5, 7.7", "7.7, &minus;7, &minus;7 1/2, &minus;3.8, &minus;3 1/5"],
+        "correct": 0,
+        "m": "Descending means from the greatest to the smallest: 7.7 &gt; &minus;3 1/5 &gt; &minus;3.8 &gt; &minus;7 &gt; &minus;7 1/2.",
+        "a": "&minus;3.2 أكبر من &minus;3.8، و&minus;7 أكبر من &minus;7.5."
     },
     {
-        "q": "| &minus;4 | = ...",
-        "opts": [
-            "&minus;4",
-            "4",
-            "0",
-            "8"
-        ],
-        "correct": 1,
-        "m": "The distance between &minus;4 and 0 is 4 units.",
-        "a": "The absolute value is always 0 or positive."
+        "q": "| &minus;10 | = ...",
+        "opts": ["10", "&minus;10", "0", "1/10"],
+        "correct": 0,
+        "m": "The absolute value is the distance from zero, and the distance between &minus;10 and 0 is 10 units.",
+        "a": "القيمة المطلقة دايمًا موجبة أو صفر."
+    },
+    {
+        "q": "&minus; | &minus;4 | = ...",
+        "opts": ["&minus;4", "4", "0", "1/4"],
+        "correct": 0,
+        "m": "First | &minus;4 | = 4, then the minus sign outside the bars makes it &minus;4.",
+        "a": "الإشارة اللي برّه القوس بتفضل زي ما هي."
+    },
+    {
+        "q": "If | x | = 6, then x = ...",
+        "opts": ["6 or &minus;6", "6 only", "&minus;6 only", "0"],
+        "correct": 0,
+        "m": "Both 6 and &minus;6 are 6 units away from zero, so x can be 6 or &minus;6.",
+        "a": "المسافة 6 من الصفر ليها اتجاهين."
+    },
+    {
+        "q": "Arrange 2.5, &minus;3.4, | &minus;5.3 |, &minus;4, | 0.8 | in an ascending order.",
+        "opts": ["&minus;4, &minus;3.4, | 0.8 |, 2.5, | &minus;5.3 |", "&minus;4, &minus;3.4, 2.5, | 0.8 |, | &minus;5.3 |", "| &minus;5.3 |, 2.5, | 0.8 |, &minus;3.4, &minus;4", "&minus;3.4, &minus;4, | 0.8 |, 2.5, | &minus;5.3 |"],
+        "correct": 0,
+        "m": "| &minus;5.3 | = 5.3 and | 0.8 | = 0.8, so the order is &minus;4 &lt; &minus;3.4 &lt; 0.8 &lt; 2.5 &lt; 5.3.",
+        "a": "حل القيمة المطلقة الأول وبعدين رتب."
     }
 ];
 
