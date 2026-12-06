@@ -452,64 +452,6 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast svg{vertical-align:-2px;margin-inline-end:5px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-body{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-     font-size:15.5px;line-height:1.9;color:#12211F;background:#F5F1E8;letter-spacing:0}
-.app{max-width:700px;background:#F5F1E8;padding-bottom:56px}
-.brand{padding:0;border-bottom:1px solid rgba(15,61,62,.10);border-radius:0;overflow:visible;position:sticky;top:0;z-index:60;width:100vw;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 350px))}
-.brand::after{display:none}
-.brand-row{padding:13px 0;gap:11px;align-items:center}
-.mark{width:34px;height:34px;border-radius:11px;font-size:17px;border:0}
-.brand-name{font-size:13px;font-weight:600;letter-spacing:.005em}
-.brand-sub{font-size:10px;letter-spacing:.16em;margin-top:2px}
-.brand-strip{margin-top:0;padding:0 0 12px;gap:7px;font-size:11px}
-.brand-strip>span:not(.sep):not(.strip-end){background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-     padding:4px 9px;border-radius:999px;line-height:1.4}
-.brand-strip .sep{display:none}
-.brand-strip .live{background:transparent;border:0;padding:0}
-.strip-end{margin-inline-start:auto}
-.card{background:#fff;border:1px solid rgba(15,61,62,.08);border-radius:20px;
-      box-shadow:0 3px 14px rgba(15,61,62,.045);padding:22px 20px;margin-bottom:14px}
-.kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#155B58;
-        background:#EFF5F3;border:1px solid #DFEAE7;padding:5px 11px;border-radius:999px;margin-bottom:14px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-h2{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;gap:9px}
-h3{font-size:15.5px;font-weight:700;letter-spacing:-.005em}
-.ar-title{font-size:14px;color:#5F6F6D;margin:0 0 16px}
-.lead{font-size:15.5px;line-height:1.95;color:#2C3A38}
-p{color:#2C3A38}
-b,strong{color:#0F1E1D}
-.chip{font-size:11.5px;font-weight:600;color:#3F5451;background:#F6F8F7;border:1px solid rgba(15,61,62,.09);
-      padding:5px 11px;border-radius:999px}
-.meta-row{gap:6px}
-.note{background:linear-gradient(180deg,#FCF8EF,#F8F2E4);border:1px solid #ECE0C8;border-radius:16px;color:#4A3F2A;font-size:13.5px}
-.tip{color:#8A7A57}
-.muted{color:#5F6F6D}
-.opts{gap:9px}
-.opt{border:1px solid rgba(15,61,62,.10);background:#fff;border-radius:14px;padding:12px 14px;
-     font-size:14px;font-weight:600;color:#22312F;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
-.opt:hover{border-color:rgba(15,61,62,.22);box-shadow:0 4px 14px rgba(15,61,62,.07)}
-.reveal-btn{border-radius:999px;padding:9px 16px;font-size:12.5px;border-color:rgba(15,61,62,.16)}
-.cta{border-radius:999px;padding:14px 32px;font-size:15px;letter-spacing:.01em}
-a{color:#155B58}
-footer{background:#071426;color:rgba(255,255,255,.62);margin-top:26px;padding:26px 20px;text-align:center}
-footer .fn{color:#fff;font-weight:600}
-footer .ph{color:#E4CE9B}
-@media(max-width:560px){
-  .app{max-width:none}
-  h1{font-size:26px} h2{font-size:19px}
-  .card{padding:20px 17px;border-radius:18px}
-}
-
-.brand{background:rgba(7,20,38,.96);backdrop-filter:saturate(1.2) blur(12px);color:#fff;border-bottom:1px solid rgba(228,206,155,.25)}
-.mark{background:linear-gradient(160deg,#F2E2B9,#C6A15B);color:#0B1B33}
-.brand-name{color:#fff}
-.brand-sub{color:#E4CE9B}
-.brand-strip{color:rgba(255,255,255,.75)}
-
-</style>
 </head>
 <body>
 <div class="app">
@@ -556,7 +498,7 @@ footer .ph{color:#E4CE9B}
       <div class="meta-row">
         <span class="chip">Questions and data</span>
         <span class="chip">5 lessons</span>
-        <span class="chip">10-question quiz</span>
+        <span class="chip">20-question quiz</span>
       </div>
     </section>
 
@@ -723,6 +665,110 @@ footer .ph{color:#E4CE9B}
       </div>
       <div class="note">Some questions can be answered from one graph only, some from two, and some from all three.<span class="tip">فيه أسئلة تتحل من رسمة واحدة بس وفيه من اتنين</span></div>
     </section>
+
+    <!-- book exercises: graphs -->
+    <section class="card">
+      <div class="kicker">Book exercises &middot; Lessons 2&amp;3</div>
+      <h2>Grades of 32 students, in intervals of 5</h2>
+      <p class="lead">The book gives the grades of 32 students as a frequency table from 25 to 49, then asks you to regroup it into intervals of 5. Each interval holds five possible values, and the frequencies must still add up to the number of students.<span class="tip">لما نجمّع في فترات، مجموع التكرارات ما يتغيرش</span></p>
+      <div class="lines" dir="ltr">
+        <div>25&ndash;29 &rarr; <b>7</b> &nbsp;&middot;&nbsp; 30&ndash;34 &rarr; <b>4</b> &nbsp;&middot;&nbsp; 35&ndash;39 &rarr; <b>6</b> &nbsp;&middot;&nbsp; 40&ndash;44 &rarr; <b>5</b> &nbsp;&middot;&nbsp; 45&ndash;49 &rarr; <b>10</b></div>
+        <div>Check: 7 + 4 + 6 + 5 + 10 = <b>32</b> students.</div>
+        <div>The tallest bar is 45&ndash;49 and the shortest is 30&ndash;34, so most of the class scored from 45 to 49.</div>
+      </div>
+      <div class="note">An interval of 5 means five possible values, and no value may fall in two intervals.<span class="tip">كل قيمة تنتمي لفترة واحدة بس</span></div>
+
+      <h2 style="margin-top:18px">Which graph answers the question?</h2>
+      <div class="lines" dir="ltr">
+        <div>How many families consist of 4 people? &nbsp;&rarr;&nbsp; <b>dot plot</b></div>
+        <div>How many sixth-grade students are there in the classes of your school? &nbsp;&rarr;&nbsp; <b>bar graph</b></div>
+        <div>How many students are from 130 cm to 150 cm tall? &nbsp;&rarr;&nbsp; <b>histogram</b></div>
+      </div>
+
+      <h2 style="margin-top:18px">Read a histogram back into an interval table</h2>
+      <p class="muted">A histogram with intervals 0&ndash;19, 20&ndash;39, 40&ndash;59, 60&ndash;79, 80&ndash;99 gives the table:</p>
+      <div class="lines" dir="ltr">
+        <div>0&ndash;19 &rarr; <b>6</b> &nbsp;&middot;&nbsp; 20&ndash;39 &rarr; <b>6</b> &nbsp;&middot;&nbsp; 40&ndash;59 &rarr; <b>7</b> &nbsp;&middot;&nbsp; 60&ndash;79 &rarr; <b>10</b> &nbsp;&middot;&nbsp; 80&ndash;99 &rarr; <b>2</b> &nbsp;&middot;&nbsp; total <b>31</b></div>
+        <div>The most frequent interval is 60&ndash;79, and the least frequent is 80&ndash;99.</div>
+      </div>
+    </section>
+
+    <!-- book exercises: box plots and applications -->
+    <section class="card">
+      <div class="kicker">Book exercises &middot; Lessons 4&amp;5</div>
+      <h2>Read the 5-point summary from a box plot</h2>
+      <p class="lead">The book draws a box plot on a number line from 0 to 19 and asks for the five numbers. Read each one straight down from the dot or the edge of the box.<span class="tip">اقرأ كل نقطة من خط الأعداد اللي تحتها</span></p>
+      <div class="lines" dir="ltr">
+        <div>minimum <b>1</b> &nbsp;&middot;&nbsp; Q1 <b>5</b> &nbsp;&middot;&nbsp; median <b>8</b> &nbsp;&middot;&nbsp; Q3 <b>11</b> &nbsp;&middot;&nbsp; maximum <b>13</b></div>
+        <div>The box runs from 5 to 11, so the middle half of the data sits between 5 and 11.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Draw the box plot for 3, 11, 7, 2, 3, 8, 7</h2>
+      <div class="lines" dir="ltr">
+        <div>Order: 2, 3, 3, <b>7</b>, 7, 8, 11 &nbsp;&rarr;&nbsp; median <b>7</b></div>
+        <div>Lower values 2, 3, 3 &nbsp;&rarr;&nbsp; Q1 <b>3</b> &nbsp;&middot;&nbsp; upper values 7, 8, 11 &nbsp;&rarr;&nbsp; Q3 <b>8</b></div>
+        <div>minimum <b>2</b> &nbsp;&middot;&nbsp; Q1 <b>3</b> &nbsp;&middot;&nbsp; median <b>7</b> &nbsp;&middot;&nbsp; Q3 <b>8</b> &nbsp;&middot;&nbsp; maximum <b>11</b></div>
+      </div>
+      <div class="lines" dir="ltr">
+        <div>One more box plot from the book: minimum <b>1</b> &nbsp;&middot;&nbsp; Q1 <b>4</b> &nbsp;&middot;&nbsp; median <b>9</b> &nbsp;&middot;&nbsp; Q3 <b>13</b> &nbsp;&middot;&nbsp; maximum <b>17</b></div>
+      </div>
+
+      <h2 style="margin-top:18px">Match the question to the best graph</h2>
+      <div class="lines" dir="ltr">
+        <div>What is the most frequent value? &nbsp;&rarr;&nbsp; <b>dot plot</b></div>
+        <div>What is the most frequent interval? &nbsp;&rarr;&nbsp; <b>histogram</b></div>
+        <div>What is the upper quartile? &nbsp;&rarr;&nbsp; <b>box plot</b></div>
+      </div>
+
+      <h2 style="margin-top:18px">Write your own questions</h2>
+      <p class="muted">The book shows the number of days a group of students were absent, drawn as a histogram, a dot plot and a box plot, then asks you to write two questions for each graph. Many answers are correct; here are some.</p>
+      <div class="lines" dir="ltr">
+        <div><b>Dot plot:</b> How many students were absent 4 days? &nbsp;&middot;&nbsp; What is the most frequent number of absent days?</div>
+        <div><b>Histogram:</b> How many students were absent from 10 to 12 days? &nbsp;&middot;&nbsp; Which interval has the fewest students?</div>
+        <div><b>Box plot:</b> What is the median number of absent days? &nbsp;&middot;&nbsp; What is the upper quartile?</div>
+      </div>
+      <div class="note">A single value or the most frequent value: the dot plot. An interval: the histogram. The median or a quartile: the box plot.<span class="tip">قيمة مفردة: دوت بلوت. فترة: هيستوجرام. وسيط أو ربيع: بوكس بلوت</span></div>
+    </section>
+
+    <!-- unit summary -->
+    <section class="card" id="summary">
+      <div class="kicker">Unit 6 summary &middot; كل الوحدة في صفحة</div>
+      <h2>Summary card</h2>
+      <p class="lead">Questions become data, data becomes a graph, and a graph answers the question it was built for.<span class="tip">السؤال ← بيانات ← رسمة ← إجابة</span></p>
+
+      <h2 style="margin-top:18px">Questions and data</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Statistical question:</b> many possible answers, so the answer changes from one person to another.</div>
+        <div><b>Non-statistical question:</b> only one answer.</div>
+        <div><b>Numerical data:</b> numbers that measure something: weight, height, age, temperature, number of hours.</div>
+        <div><b>Categorical data:</b> words that describe something: favorite color, favorite food, blood type, place of birth.</div>
+      </div>
+
+      <h2 style="margin-top:18px">The three graphs</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Dot plot:</b> one dot for each value above a number line. Shows every single value and the most frequent one.</div>
+        <div><b>Bar graph:</b> bars with equal gaps; each bar is one category or one value; the bars can be rearranged.</div>
+        <div><b>Histogram:</b> numerical data only; each bar is an interval; the bars touch because the intervals are continuous; the bars cannot be rearranged.</div>
+      </div>
+      <div class="note"><b>Interval table:</b> regroup the values into equal intervals, then the sum of the frequencies must equal the total number of data items.<span class="tip">مجموع التكرارات = عدد البيانات</span></div>
+
+      <h2 style="margin-top:18px">Median and the 5-point summary</h2>
+      <div class="lines" dir="ltr">
+        <div><b>Median:</b> arrange the values in order, then take the middle one. With an even number of values, take half the sum of the two middle values.</div>
+        <div><b>5-point summary:</b> minimum &middot; Q1 (lower quartile) &middot; Q2 (median) &middot; Q3 (upper quartile) &middot; maximum.</div>
+        <div><b>Q1</b> is the median of the values below the median, and <b>Q3</b> is the median of the values above it.</div>
+        <div><b>Box plot:</b> a number line with a box from Q1 to Q3, a line inside at the median, and whiskers to the minimum and the maximum.</div>
+      </div>
+
+      <h2 style="margin-top:18px">Choosing the graph</h2>
+      <div class="lines" dir="ltr">
+        <div>Individual values and how many there are &nbsp;&rarr;&nbsp; <b>dot plot</b></div>
+        <div>Peaks, gaps and intervals &nbsp;&rarr;&nbsp; <b>histogram</b></div>
+        <div>A large number of data in five numbers &nbsp;&rarr;&nbsp; <b>box plot</b></div>
+        <div>Maximum, minimum and median &nbsp;&rarr;&nbsp; dot plot or box plot &nbsp;&middot;&nbsp; total number of values &nbsp;&rarr;&nbsp; dot plot or histogram</div>
+      </div>
+      <div class="note"><b>Exam habits:</b> read the question first, name the graph that shows the answer, arrange the data in order before any median or quartile, and check the sum of the frequencies.<span class="tip">رتب البيانات الأول، وبعدها احسب الوسيط والأرباع</span></div>
+    </section>
     <!-- snap your work -->
     <section class="card" id="snap">
       <h2>Show your work</h2>
@@ -752,7 +798,7 @@ footer .ph{color:#E4CE9B}
     <section class="card quiz" id="quiz">
       <h2>Unit 6 Quiz</h2>
       <div class="quiz-top">
-        <span class="qcount" id="qcount">0 / 10 answered</span>
+        <span class="qcount" id="qcount">0 / 20 answered</span>
         <span class="streak" id="streak"><svg width="11" height="13" viewBox="0 0 24 24" fill="#E08A3C" aria-hidden="true"><path d="M12 2s1.2 3.4-1.1 5.9C8.3 10.5 6 12.3 6 15.2A6 6 0 0 0 18 15c0-2.2-1-4-2-5.3 0 1.5-.9 2.3-1.9 2.3-1.3 0-2.2-1.2-2.2-2.7 0-2.2.9-3.6.9-5.3C12.8 3 12 2 12 2z"/></svg><b id="streakNum">0</b></span>
       </div>
       <div class="bar"><i id="barfill"></i></div>
@@ -769,7 +815,7 @@ footer .ph{color:#E4CE9B}
             <circle id="ringbar" cx="43" cy="43" r="34" fill="none" stroke="#C6A15B" stroke-width="7"
                     stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
           </svg>
-          <div class="val"><b id="scoreval">0/10</b><span>SCORE</span></div>
+          <div class="val"><b id="scoreval">0/20</b><span>SCORE</span></div>
         </div>
         <div class="score-txt">
           <h3 id="restitle">Your result</h3>
@@ -1093,124 +1139,244 @@ footer .ph{color:#E4CE9B}
   /* ================= quiz data ================= */
     var QUIZ = [
     {
-        "q": "&ldquo;How many books do the class students read in a year?&rdquo; is a ...",
+        "q": "Which of these is a statistical question?",
         "opts": [
-            "non-statistical question",
-            "statistical question",
-            "numerical data set",
-            "categorical question"
+            "How old are you?",
+            "How old are the students in your class?",
+            "What is the name of your school?",
+            "How many students are in the class?"
         ],
         "correct": 1,
-        "m": "The answer changes from one student to another, so the question has many possible answers.",
-        "a": "Many possible answers means a statistical question."
+        "m": "A statistical question has many possible answers, because the answer changes from one student to another.",
+        "a": "السؤال الإحصائي له إجابات كتير"
     },
     {
-        "q": "&ldquo;What are the favorite colors of the students in your class?&rdquo; gives ...",
+        "q": "&ldquo;What is the name of your school?&rdquo; is a ... question.",
         "opts": [
-            "numerical data",
-            "categorical data",
-            "a single answer",
-            "a 5-point summary"
+            "statistical",
+            "non-statistical",
+            "categorical statistical",
+            "numerical statistical"
         ],
         "correct": 1,
-        "m": "Colors are described with words, so the data is categorical.",
-        "a": "Words, not numbers, means categorical data."
+        "m": "It has only one answer, so it is non-statistical.",
+        "a": "إجابة واحدة بس = غير إحصائي"
     },
     {
-        "q": "All the following are categorical data, except ...",
+        "q": "&ldquo;How many letters are in the first name of each student?&rdquo; gives ... data.",
         "opts": [
-            "birth places",
-            "names",
-            "lengths",
-            "colors"
+            "numerical",
+            "categorical",
+            "non-statistical",
+            "no"
         ],
-        "correct": 2,
-        "m": "A length is a measurement written as a number, so it is numerical data.",
-        "a": "Look for the one measured with numbers."
+        "correct": 0,
+        "m": "Counting letters gives numbers, so the data are numerical.",
+        "a": "عدد الحروف = أرقام"
     },
     {
-        "q": "A graph whose bars touch each other and each bar represents an interval is a ...",
+        "q": "&ldquo;What are the favorite colors of the students?&rdquo; gives ... data.",
+        "opts": [
+            "numerical",
+            "categorical",
+            "non-statistical",
+            "both numerical and categorical"
+        ],
+        "correct": 1,
+        "m": "Colors are words that describe, so the data are categorical.",
+        "a": "الألوان كلمات = وصفي"
+    },
+    {
+        "q": "In a dot plot, each individual piece of data is shown as ...",
+        "opts": [
+            "a bar",
+            "a dot above the number line",
+            "an interval",
+            "a box"
+        ],
+        "correct": 1,
+        "m": "A dot plot puts one dot for each piece of data above a number line, so you can count the data exactly.",
+        "a": "كل قيمة نقطة"
+    },
+    {
+        "q": "A histogram is used to represent ...",
+        "opts": [
+            "categorical data only",
+            "numerical data only",
+            "any kind of data",
+            "only the median"
+        ],
+        "correct": 1,
+        "m": "A histogram shows numerical data, one bar for each interval, and the bars touch each other.",
+        "a": "الهيستوجرام لأرقام بس"
+    },
+    {
+        "q": "&ldquo;How many students got grades from 80 to 89?&rdquo; is best answered with a ...",
         "opts": [
             "bar graph",
-            "dot plot",
             "histogram",
+            "dot plot",
             "box plot"
         ],
-        "correct": 2,
-        "m": "In a histogram the bars have no gaps because the intervals are continuous.",
-        "a": "No gaps between bars means histogram."
+        "correct": 1,
+        "m": "The question names an interval of numbers, and a histogram has one bar for each interval.",
+        "a": "السؤال عن فترة = هيستوجرام"
     },
     {
-        "q": "A dot plot is used to represent repeated numerical data on a ...",
+        "q": "The weights of 40 students regrouped into intervals of 3 kg give 35&ndash;37 &rarr; 6, 38&ndash;40 &rarr; 15, 41&ndash;43 &rarr; 13, 44&ndash;46 &rarr; 6. The sum of the frequencies is ...",
         "opts": [
-            "vertical axis with a scale",
-            "horizontal number line",
-            "box with whiskers",
-            "pair of touching bars"
+            "36",
+            "40",
+            "46",
+            "13"
         ],
         "correct": 1,
-        "m": "Each dot sits above its value on a horizontal number line.",
-        "a": "Dots sit above numbers on a line."
+        "m": "6 + 15 + 13 + 6 = 40, which equals the number of students.",
+        "a": "مجموع التكرارات = عدد الطلبة"
     },
     {
-        "q": "The median of the data set 3, 5, 8, 3, 7 is ...",
+        "q": "The grades of 32 students in intervals of 5 give 25&ndash;29 &rarr; 7, 30&ndash;34 &rarr; 4, 35&ndash;39 &rarr; 6, 40&ndash;44 &rarr; 5, 45&ndash;49 &rarr; 10. Which interval has the most students?",
         "opts": [
-            "3",
-            "5",
-            "7",
-            "8"
+            "25&ndash;29",
+            "35&ndash;39",
+            "40&ndash;44",
+            "45&ndash;49"
         ],
-        "correct": 1,
-        "m": "In order: 3, 3, 5, 7, 8. The middle value is 5.",
-        "a": "Arrange the values first, then take the middle one."
+        "correct": 3,
+        "m": "The frequency 10 is the largest, and it belongs to 45&ndash;49.",
+        "a": "أكبر تكرار = ١٠"
     },
     {
-        "q": "The median of the data set 7, 9, 3, 4, 4, 6 is ...",
+        "q": "The median of 5, 9, 9, 2, 4 is ...",
         "opts": [
             "4",
-            "4.5",
             "5",
-            "6"
-        ],
-        "correct": 2,
-        "m": "In order: 3, 4, 4, 6, 7, 9. The median is (4 + 6) &divide; 2 = 5.",
-        "a": "With an even number of values, average the two middle values."
-    },
-    {
-        "q": "Which graph is best to answer &ldquo;What is the upper quartile?&rdquo;",
-        "opts": [
-            "histogram",
-            "box plot",
-            "bar graph",
-            "dot plot of one value"
+            "9",
+            "2"
         ],
         "correct": 1,
-        "m": "The quartiles are part of the 5-point summary, which the box plot shows.",
-        "a": "Quartiles belong to the 5-point summary."
+        "m": "In order: 2, 4, 5, 9, 9. The middle value is 5.",
+        "a": "رتب الأول: ٢، ٤، ٥، ٩، ٩"
     },
     {
-        "q": "For the data set 2, 7, 10, 0, 2, 5, 6, 6, 12, 1, the minimum value is ...",
+        "q": "The median of 2, 0, 5, 8, 11, 6, 5, 7 is ...",
+        "opts": [
+            "5",
+            "5.5",
+            "6",
+            "6.5"
+        ],
+        "correct": 1,
+        "m": "In order: 0, 2, 5, 5, 6, 7, 8, 11. The two middle values are 5 and 6, so (5 + 6) &divide; 2 = 5.5.",
+        "a": "عدد زوجي: خد متوسط الرقمين"
+    },
+    {
+        "q": "For 2, 7, 10, 0, 2, 5, 6, 6, 12, 1 the lower quartile Q1 is ...",
+        "opts": [
+            "2",
+            "5.5",
+            "6",
+            "7"
+        ],
+        "correct": 0,
+        "m": "In order: 0, 1, 2, 2, 5, 6, 6, 7, 10, 12. The median is (5 + 6) &divide; 2 = 5.5, and the median of the lower values 0, 1, 2, 2, 5 is 2.",
+        "a": "الربيع الأول = وسيط النص الأول"
+    },
+    {
+        "q": "For 2, 7, 10, 0, 2, 5, 6, 6, 12, 1 the upper quartile Q3 is ...",
+        "opts": [
+            "2",
+            "6",
+            "7",
+            "10"
+        ],
+        "correct": 2,
+        "m": "The upper values are 6, 6, 7, 10, 12, and their median is 7.",
+        "a": "الربيع الثالث = وسيط النص التاني"
+    },
+    {
+        "q": "For 15, 17, 13, 11, 12, 9, 0, 12, 18, 4, 7, 1, 0 the median is ...",
+        "opts": [
+            "9",
+            "11",
+            "12",
+            "14"
+        ],
+        "correct": 1,
+        "m": "In order: 0, 0, 1, 4, 7, 9, 11, 12, 12, 13, 15, 17, 18. The middle value is 11.",
+        "a": "١٣ قيمة، الوسيط السابعة"
+    },
+    {
+        "q": "For the same set 15, 17, 13, 11, 12, 9, 0, 12, 18, 4, 7, 1, 0 the lower quartile Q1 is ...",
+        "opts": [
+            "1",
+            "2.5",
+            "4",
+            "7"
+        ],
+        "correct": 1,
+        "m": "The lower values are 0, 0, 1, 4, 7, 9, so Q1 = (1 + 4) &divide; 2 = 2.5.",
+        "a": "(١ + ٤) ÷ ٢"
+    },
+    {
+        "q": "For 3, 11, 7, 2, 3, 8, 7 the upper quartile Q3 is ...",
+        "opts": [
+            "3",
+            "7",
+            "8",
+            "11"
+        ],
+        "correct": 2,
+        "m": "In order: 2, 3, 3, 7, 7, 8, 11. The upper values are 7, 8, 11, and their median is 8.",
+        "a": "النص العلوي: ٧، ٨، ١١"
+    },
+    {
+        "q": "A box plot shows minimum 1, Q1 5, median 8, Q3 11 and maximum 13. The middle half of the data lies between ...",
+        "opts": [
+            "1 and 13",
+            "5 and 11",
+            "8 and 13",
+            "1 and 8"
+        ],
+        "correct": 1,
+        "m": "The box runs from Q1 to Q3, so the middle half of the data is between 5 and 11.",
+        "a": "العلبة من Q1 لـ Q3"
+    },
+    {
+        "q": "&ldquo;What is the most frequent interval?&rdquo; is best answered with a ...",
+        "opts": [
+            "dot plot",
+            "histogram",
+            "box plot",
+            "bar graph of names"
+        ],
+        "correct": 1,
+        "m": "An interval appears on the histogram, where each bar is one interval and the tallest bar is the most frequent.",
+        "a": "الفترة على الهيستوجرام"
+    },
+    {
+        "q": "&ldquo;What is the upper quartile?&rdquo; is best answered with a ...",
+        "opts": [
+            "dot plot",
+            "histogram",
+            "box plot",
+            "frequency table"
+        ],
+        "correct": 2,
+        "m": "The quartiles are two of the five numbers in a box plot, so you can read Q3 straight off it.",
+        "a": "الأرباع على البوكس بلوت"
+    },
+    {
+        "q": "The same 15 films are drawn as a dot plot, a histogram and a box plot. Exactly how many movies are 100 minutes long?",
         "opts": [
             "0",
             "1",
-            "2",
-            "12"
+            "4",
+            "15"
         ],
         "correct": 0,
-        "m": "The smallest value in the set is 0.",
-        "a": "The minimum is the smallest number, not the first one written."
-    },
-    {
-        "q": "An interval table gives 35&ndash;37: 6, 38&ndash;40: 15, 41&ndash;43: 13, 44&ndash;46: 6. The interval with the greatest frequency is ...",
-        "opts": [
-            "35&ndash;37",
-            "38&ndash;40",
-            "41&ndash;43",
-            "44&ndash;46"
-        ],
-        "correct": 1,
-        "m": "The frequency 15 is the largest, and it belongs to 38&ndash;40.",
-        "a": "The greatest frequency means the tallest bar."
+        "m": "No dot sits on 100, so the answer is 0, and only the dot plot can show that.",
+        "a": "مفيش نقطة عند ١٠٠"
     }
 ];
 
